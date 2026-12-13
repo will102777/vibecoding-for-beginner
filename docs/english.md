@@ -19,7 +19,7 @@ Now an AI breaks music playback. Your playlist note is unsaved. Undo first, or p
 
 **Weekend toy?** Aim for a visible result in ten minutes, not a time guarantee. Download and extract this branch, then open `skills/vibecoding-for-beginner/assets/quick-demo.html`. Click twice to check that the counter reaches 2. Or ask the coach to create one mock-data screen in a new, separate scratch folder. No Git lesson, dependencies, accounts or real-project edits are needed for that preview.
 
-A small project does not need CR, AC, T and ADR numbers. Keep one goal, one check and one recovery point. When moving to a real project, protect existing work and verify the baseline and recovery skills first.
+A small project does not need CR, AC, T and ADR numbers. Keep one goal, one check and one recovery point. At Part 2, choose “Learn Git” or “Skip for now.” Skip at any point and leave the practice work as it is. For real project changes, first protect existing work and verify a baseline, or continue in a checked separate copy. Skipping the lesson does not record Git as learned.
 
 ## Try the offline rescue
 

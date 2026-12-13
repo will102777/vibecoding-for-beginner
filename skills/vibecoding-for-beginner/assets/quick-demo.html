@@ -6,7 +6,8 @@
 <style>
 body{font:1.15rem/1.65 system-ui,sans-serif;color:#142725;background:#f7faf9;margin:2rem auto;padding:0 1rem;max-width:37rem}
 button{font:inherit;border:2px solid #0c6054;background:#fff;color:#093e36;border-radius:.45rem;padding:.45rem .8rem;min-height:44px}
-button:focus-visible,summary:focus-visible{outline:3px solid #a63800;outline-offset:3px} output{font-weight:bold}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a63800;outline-offset:3px} output{font-weight:bold}
+nav a{display:inline-block;padding:.35rem .65rem;margin:.15rem .3rem .15rem 0;line-height:1.7;color:#093e36;border:1px solid #94aea8;border-radius:.35rem}
 section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
 </style>
 <main>
@@ -14,17 +15,37 @@ section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
 <h1 id="zh">先讓按鈕動起來</h1>
 <p>離線玩具，不改作品、不存資料。預測一下：按兩次會看到多少？</p>
 <button type="button" data-add="zh-count">加 1</button> <output id="zh-count" aria-label="次數">0</output>
-<p><strong>第 2／3 階段：畫面已出現。</strong> 第 3 步還沒驗證：按兩次，確認從 0 變成 2。下一次想更改自己的作品時，再做 Git 保護。</p>
+<p><strong>第 2／3 階段：畫面已出現。</strong> 第 3 步還沒驗證：按兩次，確認從 0 變成 2。</p>
+<h2>第二部分：要學 Git 嗎？</h2>
+<p>可現在學，也可以學到一半再跳過。沒學的部分不會算成已完成。</p>
+<nav aria-label="Git 選項"><a href="../../../practice.html#start">學 Git</a><a href="#continue-zh">先跳過，繼續作品</a></nav>
+<p>只複製了技能資料夾？可用<a href="../references/git-vscode.md">技能內的 VS Code 教案</a>。</p>
+<details id="continue-zh"><summary>繼續作品的第一步</summary>
+<p>先做一個你看得到的改動：把計數按鈕的文字換成你想要的詞。用獨立副本修改，原檔留著；改完按兩次，確認還是 2。之後想練 Git，再回來選「學 Git」。</p></details>
 </section>
 <section lang="en" aria-labelledby="en">
 <h2 id="en">Make a button work</h2>
 <p>An offline toy. It never edits your project or saves data. Predict the number after two clicks.</p>
 <button type="button" data-add="en-count">Add 1</button> <output id="en-count" aria-label="Count">0</output>
-<p><strong>Stage 2 of 3: Preview visible.</strong> Stage 3 is not verified. Click twice and check that 0 becomes 2. Use a protected Git starting point before editing a real project.</p>
+<p><strong>Stage 2 of 3: Preview visible.</strong> Stage 3 is not verified. Click twice and check that 0 becomes 2.</p>
+<h2>Part 2: Learn Git now?</h2>
+<p>You can start or skip at any point. Skipped practice is not marked complete.</p>
+<nav aria-label="Git options"><a href="../../../practice.html#en">Learn Git</a><a href="#continue-en">Skip for now and keep building</a></nav>
+<p>Installed just the skill? Use its <a href="../references/en/git-vscode.md">VS Code walkthrough</a>.</p>
+<details id="continue-en"><summary>Next step for your project</summary>
+<p>Make one visible change: rename the counter button in a separate copy and leave the original alone. Click twice to confirm it still reaches 2. Come back to “Learn Git” if you want to practice later.</p></details>
 </section>
 <noscript>這個玩具需要 JavaScript 才能計數。 JavaScript is needed to count.</noscript>
 </main>
 <script>
+function showNextStep() {
+  const id = location.hash.slice(1);
+  const step = ['continue-zh', 'continue-en'].includes(id) && document.getElementById(id);
+  if (step) { step.open = true; step.querySelector('summary').focus(); }
+}
+addEventListener('hashchange', showNextStep);
+showNextStep();
+addEventListener("pageshow", showNextStep);
 for (const button of document.querySelectorAll('button[data-add]')) {
   const output = document.getElementById(button.dataset.add);
   button.addEventListener('click', () => { output.value = String(Number(output.value) + 1); });

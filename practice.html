@@ -47,10 +47,10 @@ footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
 <p id="intro">AI 改錯了字，你來救。先玩五關，再換一個例子動手試。不用登入或打指令。</p>
 </header>
 <noscript>
-<p>瀏覽器沒有啟用 JavaScript。可以先讀這題，不用安裝任何東西。</p>
+<p>瀏覽器沒有啟用 JavaScript。可以先讀這題，不用安裝任何東西。<a href="skills/vibecoding-for-beginner/assets/quick-demo.html#continue-zh">先跳過 Git</a></p>
 <p>打開資料夾，發現裡面有一份還沒交的作業。可以清空來練習嗎？</p>
 <details><summary>看答案</summary>不要清空。另建空資料夾，保住作業。<p><a href="#desktop-zh">到電腦上練習，從第一步開始</a></p></details>
-<section lang="en"><h2>Rescue one broken line</h2><p>JavaScript is off. Try this instead: your practice folder contains unfinished homework. Is it OK to empty it?</p>
+<section lang="en"><h2>Rescue one broken line</h2><p>JavaScript is off. <a href="skills/vibecoding-for-beginner/assets/quick-demo.html#continue-en">Skip Git for now</a> or try this: your practice folder contains unfinished homework. Is it OK to empty it?</p>
 <details><summary>Check your answer</summary>No. Keep your work and create a separate empty folder.<p><a href="#desktop-en">Start the desktop exercise</a></p></details></section>
 </noscript>
 <section id="game" hidden aria-labelledby="heading">
@@ -63,10 +63,10 @@ footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
 <button id="retry" type="button" aria-describedby="feedback" hidden></button>
 <button id="next" type="button" data-next hidden aria-describedby="feedback"></button>
 <button id="restart" type="button" hidden></button>
-<footer><a id="desktop" href="#desktop-zh">在電腦上跟著做：先建空資料夾</a></footer>
+<footer><a id="skip-git" href="skills/vibecoding-for-beginner/assets/quick-demo.html#continue-zh">先跳過 Git，繼續作品</a><br><a id="desktop" href="#desktop-zh">在電腦上跟著做：先建空資料夾</a></footer>
 </section>
 <article id="desktop-zh" lang="zh-Hant" tabindex="-1" aria-labelledby="zh-start">
-<nav><a href="#start">回到模擬</a><a href="#desktop-en" lang="en">English guide</a></nav>
+<nav><a href="#start">回到模擬</a><a href="skills/vibecoding-for-beginner/assets/quick-demo.html#continue-zh">先跳過 Git</a><a href="#desktop-en" lang="en">English guide</a></nav>
 <h2 id="zh-start">第一步：另建一個空資料夾</h2>
 <p>到「文件」裡，找一個不在任何作品或下載包內的位置。用滑鼠右鍵選「新建資料夾」，取名 <code>git-practice</code>。如果同名已存在，取另一個新名字。<strong>不要清空舊的。</strong></p>
 <details><summary>我想用滑鼠：VS Code 五步</summary>
@@ -138,7 +138,7 @@ footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
 <a href="#start">回到模擬</a>
 </article>
 <article id="desktop-en" lang="en" tabindex="-1" aria-labelledby="en-start">
-<nav><a href="#start">Back to practice</a><a href="#desktop-zh" lang="zh-Hant">繁體中文教學</a></nav>
+<nav><a href="#start">Back to practice</a><a href="skills/vibecoding-for-beginner/assets/quick-demo.html#continue-en">Skip Git for now</a><a href="#desktop-zh" lang="zh-Hant">繁體中文教學</a></nav>
 <h2 id="en-start">Step 1: Create a new empty folder</h2>
 <p>In Documents, outside every project and the download, right-click and choose New Folder. Name it <code>git-practice</code>. If that name exists, choose a fresh name. <strong>Never empty the old folder.</strong></p>
 <details><summary>Prefer to click? Five VS Code steps</summary>
@@ -382,6 +382,8 @@ function draw(moveFocus=true){
   set('retry',['再試一次，回到選項','Try again: return to choices']);
   set('restart',['從第一關重玩','Restart from question 1']);
   set('desktop',['在電腦上跟著做：先建空資料夾','On a computer: create a new folder']);
+  el('skip-git').href='skills/vibecoding-for-beginner/assets/quick-demo.html#continue-'+(english?'en':'zh');
+  set('skip-git',['先跳過 Git，繼續作品','Skip Git for now and keep building']);
   el('desktop').href=english?'#desktop-en':'#desktop-zh';
   el('choices').replaceChildren();el('record').replaceChildren();
   for(const id of ['record','retry','next','restart'])el(id).hidden=true;

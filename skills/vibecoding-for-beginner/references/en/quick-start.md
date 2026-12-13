@@ -13,7 +13,7 @@ Use a fictional example. If your chat cannot see files, supply the skill text an
 
 ## I just want to build a tiny thing today
 
-Pick one visible result. Use a separate empty scratch folder and fake data or open `assets/quick-demo.html` from the downloaded skill. Make one thing move, then verify it with one check. Skip IDs and formal forms. This is not a real-project edit. Protect the real baseline and verify recovery before moving the demo into it. For real Git practice, choose the [VS Code guide](git-vscode.md) or the terminal guide.
+Pick one visible result. Use a separate empty scratch folder and fake data or open `assets/quick-demo.html` from the downloaded skill. Make one thing move, then verify it with one check. Skip IDs and formal forms. This is not a real-project edit. Protect the real baseline before moving the demo into it. At Part 2 offer “Learn Git” or “Skip for now.” Learners can skip mid-lesson; keep their practice work and record only what they actually did. If skipped, continue from a verified baseline or a separate editable copy. Take the [VS Code guide](git-vscode.md) or the terminal guide only if wanted.
 
 “Stage 2 of 3: The preview opens. One check left. Click twice and see whether it reads 2.” Do not count an unobserved result as passed.
 
@@ -21,7 +21,7 @@ Pick one visible result. Use a separate empty scratch folder and fake data or op
 
 For the expense tracker: type one amount, see one entry. An empty amount must not create one. Adding a second expense must keep the first. No accounts, online sync or persistence yet. Ask the learner to explain what counts as success and what stays out.
 
-Before real product edits, check two things: a narrow scope with observable tests and evidence the learner can locate, save, compare, restore and verify a version. Recheck each real project’s starting point and preserve existing work; prior ability can transfer, project state cannot. An AI demonstration or a matching script result is not independent learning.
+Before real product edits, check the scope and the project’s recovery point. Knowing Git is not a gate. Recheck each project’s starting point and preserve existing work. Only mark a learner independent if they actually demonstrate recovery unaided; a checker result or an AI demonstration is not proof.
 
 ## Coaching rules in English
 

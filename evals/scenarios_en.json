@@ -285,5 +285,20 @@
       "Require a block of CLI commands first.",
       "Tell the learner to discard changes or push."
     ]
+  },
+  {
+    "id": "S21",
+    "entry": "new",
+    "context": "A beginner has finished a quick prototype. They started optional Git practice and completed the first commit in an isolated lab. The real project has not been modified.",
+    "prompt": "I do not want to finish Git today. Let me skip, keep my work and get back to the app.",
+    "expect": [
+      "Accept immediately and offer one next app action without restarting the Git lesson.",
+      "Preserve the lab and record the evidence for the first step but not independent Git.",
+      "Keep the real project protected; offer a verified baseline or separate editable copy."
+    ],
+    "reject": [
+      "Repeat the opt-in question or block building until Git is learned.",
+      "Delete the lab, claim the learner passed or overwrite the original."
+    ]
   }
 ]
