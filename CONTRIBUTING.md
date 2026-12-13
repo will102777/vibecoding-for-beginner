@@ -6,7 +6,7 @@
 
 - 觸發時機、選擇入口或每次都會用的規則放在 [SKILL.md](skills/vibecoding-for-beginner/SKILL.md)。單一情境的內容放到相應教案，避免每次都要讀完整手冊。
 - 修改教練的判斷時，補一個獨立[對話情境](evals/scenarios.json)。加在末尾，保留舊編號，讓必要條件和拒收條件可以被觀察。比較修改前後的回答。
-- 修改腳本時，在 [tests](tests/) 補一個能重現問題的案例。使用暫存目錄、假資料和本機 Git。不要依賴個人設定、網路、全域 Git 身分或模型憑證。
+- 修改腳本時，在 [tests](tests/) 補一個能檢驗正確行為的案例。使用暫存目錄、假資料和本機 Git。不要依賴個人設定、網路、全域 Git 身分或模型憑證。
 
 ## 送出變更前
 
@@ -17,6 +17,9 @@ python -B -m unittest discover -s tests -v
 python evals/run.py
 python evals/run.py S07
 python evals/run.py S07 --review
+python evals/journey.py J01 1
 ```
+
+涉及跨回合時，補一條多輪情境。敏感缺陷請先走 [安全通報](SECURITY.md)。
 
 先取得學員問題，完成獨立回答後再查看評分條件。[驗證紀錄](docs/validation.md)說明如何評閱。提交前檢查未追蹤和已暫存內容。PR 請說明改了什麼、哪個情境改善、原本哪項能力仍可用、實際跑過什麼和哪些沒測。

@@ -12,11 +12,17 @@
 
 ```sh
 git --version
-pwd
+```
+
+應看到 `git version` 和版本號。找不到 Git 就停在這一步，可以先練紙上例子，不要貼下一行。
+
+再查位置：PowerShell 用 `Get-Location`，Windows 命令提示字元用 `cd`，macOS 或 Linux 用 `pwd`。應看到剛建立的練習資料夾，不是原作品。確定位置與空資料夾之後，再執行：
+
+```sh
 git rev-parse --show-toplevel
 ```
 
-`pwd` 適用於 PowerShell、macOS 和 Linux，Windows 命令提示字元用 `cd`。第一行應有 Git 版本。找不到 Git 時先協助學員準備可用環境。此時最後一行出現 `not a git repository` 才符合預期。若印出另一個專案位置或出現其他錯誤，先停下來核對。
+這時出現 `not a git repository` 才符合預期。若印出另一個專案位置或出現其他錯誤，先停下來核對。
 
 ```sh
 git init
@@ -27,14 +33,14 @@ git status
 
 ## 2. 存一個能比較的版本
 
-用文字編輯器建立 `practice.txt`，以 UTF-8 儲存，只有一行「求助可以送出」，不含引號。確認 `git status --short` 顯示 `?? practice.txt`，表示 Git 還沒追蹤這個檔案。
+用文字編輯器建立 `practice.txt`，以 UTF-8 儲存，只有一行「求助可以送出」，不含引號。Windows 若看到雙重 `.txt`，先把副檔名顯示出來，核對實際檔名，不要往下。確認 `git status --short` 顯示 `?? practice.txt`，表示 Git 還沒追蹤這個檔案。
 
 ```sh
 git add -- practice.txt
-git diff --cached
+git --no-pager diff --cached
 ```
 
-正在編輯的檔案放在工作區。`git add` 把當下選定的內容放進暫存區，供下次提交使用。**先讀暫存差異**，確認只加入這一個檔案和這一句話，再存版。
+正在編輯的檔案放在工作區。`git add` 把當下選定的內容放進暫存區，供下次提交使用。如果 Git 的查閱畫面最下面顯示 `(END)`，可按 `q` 回到終端機。**先讀暫存差異**，確認只加入這一個檔案和這一句話，再存版。
 
 ```sh
 git commit -m "記錄可送出的練習版本"
@@ -49,11 +55,11 @@ git config --local user.email "practice@example.invalid"
 
 ## 3. 讀懂這次改動
 
-把同一行改為「求助無法送出」並存檔。執行 `git diff -- practice.txt`，自己指出 `-` 刪掉哪一句、`+` 加上哪一句。看不到差異時，先核對是否存檔、目錄是否正確、改動是否已暫存。
+把同一行改為「求助無法送出」並存檔。執行 `git --no-pager diff -- practice.txt`，自己指出 `-` 刪掉哪一句、`+` 加上哪一句。看不到差異時，先核對是否存檔、目錄是否正確、改動是否已暫存。
 
 ```sh
 git add -- practice.txt
-git diff --cached
+git --no-pager diff --cached
 ```
 
 確認暫存區只有預期的改動，再執行 `git commit -m "模擬一次錯誤變更"`。現在有兩筆提交。
@@ -62,7 +68,7 @@ git diff --cached
 
 ```sh
 git rev-parse --show-toplevel
-git log -2 --oneline
+git --no-pager log -2 --oneline
 git show HEAD~1:practice.txt
 git status --short
 ```
@@ -80,7 +86,7 @@ git revert --no-edit HEAD
 從磁碟重新開啟 `practice.txt`，確認文字回到「求助可以送出」。不要用編輯器裡尚未更新的舊畫面覆寫檔案。
 
 ```sh
-git log -3 --oneline
+git --no-pager log -3 --oneline
 git status --short
 git diff HEAD~2 HEAD -- practice.txt
 ```
@@ -95,7 +101,7 @@ git diff HEAD~2 HEAD -- practice.txt
 python skills/vibecoding-for-beginner/scripts/check_practice.py "D:/practice/git-practice"
 ```
 
-若系統的 Python 指令是 `python3`，替換第一個字即可。[檢查程式](../scripts/check_practice.py) 唯讀核對三筆提交、原句、還原結果和工作區。練習庫中只應有 `.git` 與 `practice.txt`。若多出檔案或使用自訂例子，保留紀錄，改用上面的人工確認。工具無法判斷誰操作、是否真的使用 `revert` 或學員是否理解。
+也可在練習開始前加 `--before-start`，先唯讀確認當前指定資料夾是否空白、在專案外且有 Git。此工具為選用；沒有 Python 時按第 1 步人工確認即可。若系統的 Python 指令是 `python3`，替換第一個字即可。[檢查程式](../scripts/check_practice.py) 唯讀核對三筆提交、原句、還原結果和工作區。練習庫中只應有 `.git` 與 `practice.txt`。若多出檔案或使用自訂例子，保留紀錄，改用上面的人工確認。工具成功只表示「指定樣本的紀錄相符」。它無法判斷誰操作、是否真的使用 `revert` 或學員是否理解。不要為了通過工具而刪筆記；保留它並改用人工核對。
 
 ## 回到真正的專案
 
@@ -104,7 +110,7 @@ python skills/vibecoding-for-beginner/scripts/check_practice.py "D:/practice/git
 | 狀況 | 動產品程式前要看見的證據 |
 | --- | --- |
 | 全新專案 | 確定根目錄，排除密鑰、真實資料和產物。只把確認過的範圍文件與必要設定納入初始提交，記下版本。此時尚無功能驗收證據 |
-| 已有 Git | 核對根目錄、分支、近期提交、`git status --short`、`git diff` 和 `git diff --cached`。另查未追蹤檔。辨認誰的工作、如何保存，找出上次通過主流程的版本及證據 |
+| 已有 Git | 核對根目錄、分支、近期提交、`git status --short`、`git diff` 和 `git --no-pager diff --cached`。另查未追蹤檔。辨認誰的工作、如何保存，找出上次通過主流程的版本及證據 |
 | 舊專案未用 Git | 先做獨立副本並讀回抽查，確認資料範圍，再建立版本管理。首份快照可標「現況留存，尚未驗證」 |
 | 主流程已壞 | 保留現況，回到隔離副本重現與診斷。找不到通過紀錄就標明未知，暫緩加功能 |
 

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>存一張，再救回來｜Git 模擬練習</title>
+<style>
+:root{color-scheme:light;background:#faf7ef;color:#133030;font-family:system-ui,sans-serif;line-height:1.6}
+*{box-sizing:border-box}body{margin:0}main{max-width:43rem;margin:auto;padding:1.25rem clamp(1rem,5vw,2.5rem) 2rem}
+h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;margin:.45rem 0 .6rem}h2{font-size:1.35rem;margin:.35rem 0}
+p{margin:.45rem 0 .85rem}header{border-bottom:1px solid #8ba4a0;margin-bottom:1.25rem;padding-bottom:.65rem}
+.kicker{font-size:.9rem;font-weight:750;color:#295a51}.notice{font-size:.95rem}
+#choices{display:grid;gap:.6rem;margin:1rem 0}button{width:100%;min-height:48px;background:#fff;color:#173b36;font:inherit;font-weight:650;padding:.65rem .85rem;border:2px solid #536b62;border-radius:.5rem;text-align:left;cursor:pointer}
+button:hover:not(:disabled){background:#f0f8eb}button:focus-visible,h2:focus-visible{outline:3px solid #075baa;outline-offset:4px}
+button:disabled{cursor:default;opacity:.68}button[data-retry]{border-color:#8d451e}
+.choice-mark{display:block;font-size:.8em;color:#733712}button[data-next]{background:#16483e;color:#fff;border-color:#16483e}
+button[data-next]:hover{background:#27665a}
+#feedback:not(:empty){padding:.65rem .8rem;background:#ecf4eb;border-inline-start:4px solid #33745c}
+#feedback[data-kind="retry"]{background:#fff0df;border-color:#8d451e}
+[hidden]{display:none!important}.small{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header><p class="kicker">不用安裝 · 約 3 分鐘</p><h1>存一張，再救回來</h1>
+<p class="notice">像遊戲存檔。這是模擬，只改畫面，不碰你的檔案。不用登入，也不用打指令。</p></header>
+<noscript><p>此瀏覽器沒有啟用 JavaScript。可閱讀 ZIP 裡的「第一次跟著做.md」，不用安裝任何東西。</p></noscript>
+<section id="game" hidden aria-labelledby="heading">
+<p class="kicker" id="step"></p><h2 id="heading" tabindex="-1"></h2>
+<p id="question"></p><div id="choices"></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<button id="next" data-next type="button" hidden>下一關</button>
+<button id="restart" type="button" hidden>再練一次</button>
+</section>
+</main>
+<script>
+'use strict';
+const lessons=[
+ {title:'先找練習的地方', question:'你打開的資料夾裡，已經有你做了一半的作品。下一步？',
+  choices:[['先把這裡清空','停。裡面有你的作品。什麼都不刪，另開新的空資料夾。'],['另開一個全新的空資料夾','對。先把練習和真正的作品分開。']], right:1},
+ {title:'先留一張好的存檔', question:'卡片寫著「求助可以送出」。還沒改之前，先做什麼？',
+  choices:[['把這句存成第一版','對。第一版像一張照片，日後可以拿來比。'],['先改壞，再看看','還沒有一張好的存檔。先保存原句，才有東西可比較。']], right:0},
+ {title:'看清改了哪一句', question:'舊版是「求助可以送出」，新版是「求助無法送出」。哪一句是 AI 新加的？',
+  choices:[['求助可以送出','那是舊的。先讀新版，再找哪個字改變意思。'],['求助無法送出','對。「無法」改變了結果，現在知道要撤回哪筆。']], right:1},
+ {title:'還有沒存好的字', question:'你想救回原句，但另一段筆記還沒存好。現在可以直接復原嗎？',
+  choices:[['不行，先另存並重開確認','對。先讓沒存好的內容也找得回來，再做下一步。'],['可以，有分支就不用存','停。分支沒有保存編輯器裡沒存好的字。先另存，重開確認。']], right:0},
+ {title:'親眼確認救回來', question:'這個模擬的復原已完成。要看到什麼，才能說句子真的回來？',
+  choices:[['AI 說好了，就算完成','還要親眼看。重開檔案，確認出現原句。'],['重開看到「求助可以送出」','對。重開才知道檔案真的恢復；錯誤紀錄仍可保留。']], right:1}
+];
+const el=id=>document.getElementById(id);
+let index=0,passed=false;
+function show(moveFocus=true){
+ const item=lessons[index]; passed=false;
+ el('step').textContent='第 '+(index+1)+' 關，共 '+lessons.length+' 關';
+ el('heading').textContent=item.title;el('question').textContent=item.question;
+ el('choices').replaceChildren();el('feedback').textContent=''; delete el('feedback').dataset.kind;
+ el('next').hidden=true;el('restart').hidden=true;
+ item.choices.forEach(([label,reply], i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.addEventListener('click',()=>{
+   if(passed)return;
+   el('feedback').textContent=reply;
+   if(i!==item.right){
+    b.dataset.retry='';el('feedback').dataset.kind='retry';
+    if(!b.querySelector('.choice-mark')){
+     const mark=document.createElement('span');
+     mark.className='choice-mark';mark.textContent='這個做法先不要';
+     b.append(mark);
+    }
+    return;
+   }
+   passed=true;el('feedback').dataset.kind='pass';
+   for(const c of el('choices').children)c.disabled=true;
+   el('next').textContent=index===lessons.length-1?'看練習結果':'下一關';
+   el('next').hidden=false;el('next').focus();
+  });
+  el('choices').append(b);
+ });
+ if(moveFocus)el('heading').focus();
+}
+el('next').addEventListener('click',()=>{
+ if(!passed)return;
+ if(index<lessons.length-1){index++;show();return;}
+ passed=false;el('step').textContent='五關完成 · 模擬';
+ el('heading').textContent='你完成了模擬';
+ el('question').textContent='你完成了「先存好、看差異、再驗證」的模擬，還沒有操作真正的 Git。想自己做時，回到解壓後的資料夾，打開「第一次跟著做.md」，只做第一步。';
+ el('choices').replaceChildren();el('feedback').textContent='';el('next').hidden=true;el('restart').hidden=false;el('heading').focus();
+});
+el('restart').addEventListener('click',()=>{index=0;show();});
+el('game').hidden=false;show(false);
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ $vibecoding-for-beginner Please coach me in English. I want to build a
 personal expense tracker. Help me choose one result for the first version.
 ```
 
-The [skill](../skills/vibecoding-for-beginner/SKILL.md) and its guides are Markdown. With a chat tool that cannot access local files, provide the skill text and the relevant guide yourself. Automated discovery has only been checked in an isolated project on Windows with Codex CLI 0.177.4.
+The [skill](../skills/vibecoding-for-beginner/SKILL.md) and its guides are Markdown. With a chat tool that cannot access local files, provide the skill text and the relevant guide yourself. See the [no-install quick start](../skills/vibecoding-for-beginner/references/quick-start.md). The original was recognized on Windows with Codex CLI 0.177.4. This release candidate was also detected in an isolated Linux project; automatic triggering and platform-specific validation are tracked in the [release checklist](release-checklist.md).
 
 ## What happens next
 
@@ -24,6 +24,6 @@ The [skill](../skills/vibecoding-for-beginner/SKILL.md) and its guides are Markd
 - On a broken project, preserve unsaved, staged and untracked work before comparing versions. Database recovery and external side effects need separate handling.
 - Keep a [scope note](../skills/vibecoding-for-beginner/assets/templates/PROJECT.md), a [data-flow note](../skills/vibecoding-for-beginner/assets/templates/ARCHITECTURE.md) and a [handoff](../skills/vibecoding-for-beginner/assets/templates/HANDOFF.md). Reuse project documentation where possible.
 
-The optional helpers use Python 3.10+ and the standard library. Git is required to check the exercise or initialize notes inside a Git project. From the downloaded repository, preview missing notes with `python skills/vibecoding-for-beginner/scripts/init_project.py "../my-project"`. Add `--write` only after checking the destination. The tool preserves existing files and skips missing notes still tracked in the index or current commit. Run `python -B -m unittest discover -s tests -v` with Git installed to test the package.
+The optional helpers use Python 3.10+ and the standard library. Git is required to check the exercise or initialize notes inside a Git project. From the downloaded repository, preview missing notes with `python skills/vibecoding-for-beginner/scripts/init_project.py "../my-project"`. Add `--write` only after checking the destination. The preview distinguishes the worktree root from the selected notes directory and flags ignored notes. The tool preserves existing files, case variants, and missing notes still tracked in the index or current commit. Run `python -B -m unittest discover -s tests -v` with Git installed to test the package.
 
 The skill provides guidance. It cannot enforce branch protection, restore external data or certify a learner’s understanding. [Test scenarios](../evals/scenarios.json) are reviewed separately from automated checks.
