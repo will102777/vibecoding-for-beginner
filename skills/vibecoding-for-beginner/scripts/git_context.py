@@ -6,15 +6,24 @@ import subprocess
 from lesson_text import text
 
 
-def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+def _run_git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
     env.update(GIT_ALLOW_PROTOCOL="", GIT_NO_LAZY_FETCH="1",
                GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0")
     return subprocess.run(
-        ["git", "--no-optional-locks", "-c", "core.fsmonitor=false",
-         "-C", str(root), *args], env=env, stdin=subprocess.DEVNULL,
+        ["git", *args], env=env, stdin=subprocess.DEVNULL,
         capture_output=True, check=check, timeout=10,
     )
+
+
+def check_git_available() -> None:
+    # Version is a standalone query, not a command on the practice worktree.
+    _run_git("--version")
+
+
+def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return _run_git("--no-optional-locks", "-c", "core.fsmonitor=false",
+                    "-C", str(root), *args, check=check)
 
 
 def has_git_marker(directory: Path) -> bool:

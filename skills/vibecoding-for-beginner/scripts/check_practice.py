@@ -7,7 +7,7 @@ import sys
 # The read-only modes must not create bytecode inside the skill folder.
 sys.dont_write_bytecode = True
 
-from git_context import git as run_git, worktree_root
+from git_context import check_git_available, git as run_git, worktree_root
 from lesson_text import parser as make_parser, text
 
 
@@ -103,7 +103,7 @@ def before_start(directory: Path) -> None:
     if worktree_root(directory) is not None:
         raise Mismatch(text("這個空資料夾還在真專案裡。請到作品之外另建一個新的空資料夾。",
                             "This empty folder is inside another project. Create a new folder outside it."))
-    run_git(directory, "--version")
+    check_git_available()
 
 
 def main() -> int:
@@ -123,7 +123,7 @@ def main() -> int:
         if args.before_start:
             before_start(directory)
             print(text("沒有改檔。這個資料夾是空的，沒有偵測到 Git 工作區，Git 可用。請自行核對終端機顯示的是專案外的這個資料夾，再到五步教案第 1 步。",
-                            "No files changed. Empty folder; no Git worktree detected. Check the path yourself; it must be outside your real project."))
+                            "No files changed. Empty folder; no Git worktree detected; Git is available. Check the path yourself; it must be outside your real project."))
             return 0
         check(directory)
     except Mismatch as exc:
