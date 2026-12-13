@@ -69,6 +69,12 @@ footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
 <nav><a href="#start">回到模擬</a><a href="#desktop-en" lang="en">English guide</a></nav>
 <h2 id="zh-start">第一步：另建一個空資料夾</h2>
 <p>到「文件」裡，找一個不在任何作品或下載包內的位置。用滑鼠右鍵選「新建資料夾」，取名 <code>git-practice</code>。如果同名已存在，取另一個新名字。<strong>不要清空舊的。</strong></p>
+<details><summary>我想用滑鼠：VS Code 五步</summary>
+<p>先裝好 Git 和 VS Code，只開一個在所有作品之外的新空資料夾。看到舊資料或別的倉庫先停。</p>
+<ol><li>File → Open Folder 開空資料夾。Source Control → Initialize Repository。</li><li>新建 <code>practice.txt</code>，存「求助可以送出」。Changes 點檔案旁 ＋，從 Staged Changes 核對後按 Commit，不選同步或發佈。若要求帳號資料，先停請教練協助設定練習庫的虛構署名。</li><li>改成「求助無法送出」。存檔、點 Changes 比對、只暫存這一檔，再 Commit。</li><li>在 Source Control Graph 點較早一筆找原句，從 Explorer 打開目前檔案、貼回原句並新增第三筆 Commit。不要按 Discard 或 Reset。</li><li>關閉再打開，核對原句、三筆提交與沒有待提交項目。跟做不是獨立完成。</li></ol>
+<p>例如：你找出第二筆錯在哪裡了，已達第 3／5 步。剩復原和驗證。現在只找上一版原句。</p>
+</details>
+<p><a href="skills/vibecoding-for-beginner/assets/quick-demo.html">只想先看一個會動的玩具？試試計數按鈕</a></p>
 <p>選好教學語言後，兩個版本都用同一種語言的例句。終端機是一個用文字跟電腦說話的視窗。展開你用的系統，只做一行，按 Enter 看結果。</p>
 <details><summary>Windows：從檔案總管開啟</summary>
 <p>打開新資料夾。選「檢視 → 顯示」的「隱藏的項目」與「副檔名」。舊版可直接在「檢視」頁籤勾選。裡面有任何東西就換一個空資料夾。</p>
@@ -135,6 +141,12 @@ footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
 <nav><a href="#start">Back to practice</a><a href="#desktop-zh" lang="zh-Hant">繁體中文教學</a></nav>
 <h2 id="en-start">Step 1: Create a new empty folder</h2>
 <p>In Documents, outside every project and the download, right-click and choose New Folder. Name it <code>git-practice</code>. If that name exists, choose a fresh name. <strong>Never empty the old folder.</strong></p>
+<details><summary>Prefer to click? Five VS Code steps</summary>
+<p>Install Git and VS Code first. Work only in a new empty folder outside your projects. Stop if you see existing work or another repository.</p>
+<ol><li>Use File → Open Folder, then Source Control → Initialize Repository.</li><li>Save <code>practice.txt</code> with “Help request sent” (no quotes). Click + in Changes, review in Staged Changes, and choose plain Commit. If asked for an identity, stop and ask for help setting a fictional identity locally in this lab.</li><li>Save “Help request failed” instead. Review the diff, stage only that file and commit again.</li><li>Open the earlier commit in Source Control Graph and find the good line. Open the current file from Explorer, copy back the line, and add a third commit. Never use Discard or Reset.</li><li>Close and reopen. Confirm the good line, three commits and no pending changes. This counts as guided practice.</li></ol>
+<p>Example: You found the wrong line: step 3 of 5. Restore and verification remain. For now, just find the original line.</p>
+</details>
+<p><a href="skills/vibecoding-for-beginner/assets/quick-demo.html#en">Want to see something work first? Try the counter</a></p>
 <p>Use the same language for both sample sentences. A terminal is a window where you type instructions to your computer. Open your system below. Try one line at a time, pressing Enter after each.</p>
 <details><summary>Windows: File Explorer</summary>
 <p>Open your new folder. Turn on both View → Show → Hidden items and File name extensions. Older versions have checkboxes on the View tab. If you see anything in this folder, use a different empty one.</p>

@@ -2,6 +2,8 @@
 
 [繁體中文](../git-practice.md) · [English coaching guide](quick-start.md)
 
+Prefer clicking to typing? Follow the [five VS Code steps](git-vscode.md) for equivalent practice.
+
 Use only your own disposable practice folder. Git will keep the mistaken change in history and add a new one that reverses it. Git does not save notes you never put in a commit or undo changes to external data.
 
 **Phone or no Git?** Imagine you find homework in a folder meant for practice. Should you delete it to make space?

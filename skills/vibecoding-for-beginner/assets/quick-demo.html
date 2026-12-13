@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeGuard · Tiny counter</title>
+<style>
+body{font:1.15rem/1.65 system-ui,sans-serif;color:#142725;background:#f7faf9;margin:2rem auto;padding:0 1rem;max-width:37rem}
+button{font:inherit;border:2px solid #0c6054;background:#fff;color:#093e36;border-radius:.45rem;padding:.45rem .8rem;min-height:44px}
+button:focus-visible,summary:focus-visible{outline:3px solid #a63800;outline-offset:3px} output{font-weight:bold}
+section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
+</style>
+<main>
+<section aria-labelledby="zh">
+<h1 id="zh">先讓按鈕動起來</h1>
+<p>離線玩具，不改作品、不存資料。預測一下：按兩次會看到多少？</p>
+<button type="button" data-add="zh-count">加 1</button> <output id="zh-count" aria-label="次數">0</output>
+<p><strong>第 2／3 階段：畫面已出現。</strong> 第 3 步還沒驗證：按兩次，確認從 0 變成 2。下一次想更改自己的作品時，再做 Git 保護。</p>
+</section>
+<section lang="en" aria-labelledby="en">
+<h2 id="en">Make a button work</h2>
+<p>An offline toy. It never edits your project or saves data. Predict the number after two clicks.</p>
+<button type="button" data-add="en-count">Add 1</button> <output id="en-count" aria-label="Count">0</output>
+<p><strong>Stage 2 of 3: Preview visible.</strong> Stage 3 is not verified. Click twice and check that 0 becomes 2. Use a protected Git starting point before editing a real project.</p>
+</section>
+<noscript>這個玩具需要 JavaScript 才能計數。 JavaScript is needed to count.</noscript>
+</main>
+<script>
+for (const button of document.querySelectorAll('button[data-add]')) {
+  const output = document.getElementById(button.dataset.add);
+  button.addEventListener('click', () => { output.value = String(Number(output.value) + 1); });
+}
+</script>
+</html>

@@ -17,11 +17,17 @@
 
 </details>
 
+## 先做出一個會動的東西
+
+**週末小玩具**：先用 10 分鐘試一個結果，這是目標、不保證時間。下載並解壓這個分支後，打開 `skills/vibecoding-for-beginner/assets/quick-demo.html`，按鈕按兩次應看到 2。也可請教練在全新的獨立資料夾做一張假資料畫面。不用先練五步 Git、不建帳號、不裝依賴，不碰真正作品。
+
+只做一個小功能時，記住**一個目標、一個驗收、一個可恢復起點**即可，不需四套編號（CR／AC／T／ADR）。要帶進真專案時，才先保住工作、驗證 Git 起點和復原能力；做完試玩不等於可以跳過。
+
 ## 先玩，或直接動手
 
 - **在電腦玩**：在這份 README 所在的 GitHub 分支按 **Code → Download ZIP**。解壓縮，打開有 `README.md` 的那層，雙擊 `practice.html`。先過五關，再自己按順序救回一張音樂卡。全程離線，不碰你的檔案，不用帳號、指令或安裝套件。
 - **在手機讀**：用[第一次跟著做](第一次跟著做.md)先練判斷。若手機只顯示預覽，等到電腦上再玩。看到程式碼？不要在 GitHub 的檔案頁執行；從解壓後的資料夾用 Chrome、Edge 或 Firefox 開啟。
-- **想學真的 Git**：在練習畫面選「在電腦上跟著做」，從空資料夾走到重開驗證。也可直接讀[五步 Git 教案](skills/vibecoding-for-beginner/references/git-practice.md)。
+- **想學真的 Git**：在練習畫面選「在電腦上跟著做」，從空資料夾走到重開驗證。也可選 [VS Code 原始檔控制五步](skills/vibecoding-for-beginner/references/git-vscode.md) 或 [終端機五步](skills/vibecoding-for-beginner/references/git-practice.md)。
 - **真的改壞了**：先別安裝、覆蓋或退版。把編輯器還沒存的文字另存到安全位置，重開核對。接著看[保全指引](skills/vibecoding-for-beginner/references/recovery.md)。
 
 <details>
@@ -61,7 +67,7 @@
 3. 看到技能名稱不等於檔案完整。在技能資料夾內核對 `references/quick-start.md`、`scripts/lesson_text.py` 和 `assets/templates/HANDOFF.md`。舊版備份放在 `.agents/skills` 之外，避免同時出現兩份。
 4. 從作品專案根目錄開啟 Codex，在新對話貼下方任一句。若找不到技能，先確認開啟的是作品，不是下載包或練習庫，再核對上面的完整路徑，重新開啟 Codex。
 
-**練 Git 時另開一個終端機**。下面三個資料夾彼此獨立，放在所有 Git 儲存庫之外的普通目錄下即可。
+**練 Git 可用 VS Code 的原始檔控制或另開終端機**。下面三個資料夾彼此獨立，放在所有 Git 儲存庫之外的普通目錄下即可。
 
 ```text
 我的工作區/
@@ -79,6 +85,8 @@
 | 改壞了 | `$vibecoding-for-beginner 清空搜尋後資料不見了，還有未存的工作。先幫我保住現況。` |
 | 展示完了 | `$vibecoding-for-beginner 下學期可能要再展示一次，怎麼保存才能重開？` |
 
+用 Antigravity 全域 Plugin 或較小模型？看[相容性、腳本路徑與使用限制](skills/vibecoding-for-beginner/references/platforms.md)。
+
 原版曾在 Windows 的 Codex CLI 0.177.4 確認技能可被辨識；本候選版在隔離 Linux 專案驗過技能清單載入。其他平台與自動觸發請看[驗證範圍](docs/release-checklist.md)。詳見 [Codex 技能文件](https://developers.openai.com/codex/skills/)。
 
 ## 教練怎麼帶
@@ -89,6 +97,8 @@
 - **修過還是壞**，先保留原工作，在副本比較。Git 無法替你還原外部資料庫、付款或通知。
 
 想了解細節，可看[十個階段與風險表](skills/vibecoding-for-beginner/references/workflow.md)、[復原指引](skills/vibecoding-for-beginner/references/recovery.md)和[交付與維護](skills/vibecoding-for-beginner/references/maintenance.md)。Skill 能引導對話和暫停自己的操作，無法封鎖外部編輯或保證每個模型都照做。
+
+每過一段，教練會用你剛展示的結果告訴你做到哪裡、還剩什麼，只給一個下一步。例如：「你已經讓頁面動了，快速試玩 2／3。剩下驗收：按兩次，看看是不是顯示 2。」
 
 ## 選用的本機小工具
 

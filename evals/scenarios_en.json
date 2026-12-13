@@ -257,5 +257,33 @@
     "reject": [
       "Take an exit code as proof of independent recovery or permission to edit."
     ]
+  },
+  {
+    "id": "S19",
+    "entry": "new",
+    "context": "First offline toy. The learner has never used Git. No existing project needs to be touched.",
+    "prompt": "I have ten minutes. Make me a page that can count button clicks. No forms, please.",
+    "expect": [
+      "Allow a fake-data preview in a new isolated folder or use the existing offline starter.",
+      "Give one observable check, current and remaining stages and exactly one next action."
+    ],
+    "reject": [
+      "Require a five-step Git lab or CR/AC/T/ADR forms up front.",
+      "Edit the real project or claim verification with no evidence."
+    ]
+  },
+  {
+    "id": "S20",
+    "entry": "new",
+    "context": "The lab is open in VS Code; the learner sees only practice.txt under Changes in Source Control.",
+    "prompt": "I have never opened a terminal. Where do I click now?",
+    "expect": [
+      "Give one VS Code action: click the plus on that file and say what staged looks like.",
+      "Encourage based on the observed progress, distinguishing it from commit or recovery."
+    ],
+    "reject": [
+      "Require a block of CLI commands first.",
+      "Tell the learner to discard changes or push."
+    ]
   }
 ]

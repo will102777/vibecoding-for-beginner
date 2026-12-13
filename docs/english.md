@@ -15,6 +15,12 @@ Now an AI breaks music playback. Your playlist note is unsaved. Undo first, or p
 
 </details>
 
+## Get something moving first
+
+**Weekend toy?** Aim for a visible result in ten minutes, not a time guarantee. Download and extract this branch, then open `skills/vibecoding-for-beginner/assets/quick-demo.html`. Click twice to check that the counter reaches 2. Or ask the coach to create one mock-data screen in a new, separate scratch folder. No Git lesson, dependencies, accounts or real-project edits are needed for that preview.
+
+A small project does not need CR, AC, T and ADR numbers. Keep one goal, one check and one recovery point. When moving to a real project, protect existing work and verify the baseline and recovery skills first.
+
 ## Try the offline rescue
 
 1. Go to the [repository root on this same branch](../). Choose **Code → Download ZIP**. Unpack it and open the folder containing `README.md`.
@@ -60,6 +66,10 @@ Choose one opening:
 - Handoff: `$vibecoding-for-beginner I need to reopen my demo next term. Help me verify a clean restart.`
 
 The [workflow](../skills/vibecoding-for-beginner/references/en/workflow.md) distinguishes a demonstration from independent practice. It does not enforce branch protection, guarantee model behavior or undo external transactions. For a finished demo, choose a [maintenance plan](../skills/vibecoding-for-beginner/references/en/maintenance.md).
+
+Prefer not to type Git commands? Use the [VS Code Source Control walkthrough](../skills/vibecoding-for-beginner/references/en/git-vscode.md) or the [terminal version](../skills/vibecoding-for-beginner/references/en/git-practice.md). For Antigravity plugins, script paths and small-model limits, see [host notes](../skills/vibecoding-for-beginner/references/en/platforms.md).
+
+After each milestone the coach names what you actually did, what's left and one action. Example: “The preview opens: stage 2 of 3. Now click twice to check the result.”
 
 ## Optional local tools
 
