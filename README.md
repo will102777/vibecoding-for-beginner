@@ -1,8 +1,20 @@
 # Vibe Coding for Beginners｜AI 改壞程式怎麼救？
 
-**繁體中文** · [English →](docs/english.md) · [教練規則](skills/vibecoding-for-beginner/SKILL.md) · [MIT](LICENSE)
+[繁體中文 ↓](#繁體中文) · [English ↓](#english) · [MIT](LICENSE)
 
-讓 AI 改一行不難。你能指出哪一行錯了，保住手上還沒存的作業，再把好的版本救回來嗎？
+## 繁體中文
+
+給第一次用 AI 寫程式的人。先拆解你要做的畫面、風格和操作，再用離線小作品快速試做。當 AI 改壞東西，你可以學著用 VS Code 或終端機找回版本，也能選「先跳過（讓 Agent 幫你完成）」。每一步都會說明做到了哪裡、還差什麼、下一步要做什麼。
+
+[中文教練規則](skills/vibecoding-for-beginner/SKILL.md) · [開工前拆解](skills/vibecoding-for-beginner/references/design-intake.md) · [VS Code 圖形練習](skills/vibecoding-for-beginner/references/git-vscode.md)
+
+## English
+
+A bilingual Agent Skill for people building with AI for the first time. Map your screens, controls and style before you build, then try a small offline project. If an AI change breaks something, learn to recover it in VS Code or the terminal, or let the agent handle local Git for you. At every step, see what you finished, what's left and what to do next.
+
+[Full English guide](docs/english.md) · [Design checklist](skills/vibecoding-for-beginner/references/en/design-intake.md) · [VS Code walkthrough](skills/vibecoding-for-beginner/references/en/git-vscode.md)
+
+## 在 GitHub 直接試一題
 
 **先試這題，不用下載。** 你想練 Git，卻發現資料夾裡有昨天的作業。要清空它，還是另外建一個？
 
@@ -99,6 +111,8 @@
 想了解細節，可看[十個階段與風險表](skills/vibecoding-for-beginner/references/workflow.md)、[復原指引](skills/vibecoding-for-beginner/references/recovery.md)和[交付與維護](skills/vibecoding-for-beginner/references/maintenance.md)。Skill 能引導對話和暫停自己的操作，無法封鎖外部編輯或保證每個模型都照做。
 
 每過一段，教練會用你剛展示的結果告訴你做到哪裡、還剩什麼，只給一個下一步。例如：「你已經讓頁面動了，快速試玩 2／3。剩下驗收：按兩次，看看是不是顯示 2。」
+
+**有畫面的作品先拆解再開工。** 先列第一版會有哪些畫面、看得到什麼、怎麼操作、各狀態怎麼回饋。風格、視角和操作方式有分歧時，先給選項、推薦與取捨，再定做法。[看拆解清單與手機迷宮範例](skills/vibecoding-for-beginner/references/design-intake.md)。
 
 ## 選用的本機小工具
 

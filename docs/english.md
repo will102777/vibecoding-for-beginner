@@ -71,6 +71,8 @@ Prefer not to type Git commands? Use the [VS Code Source Control walkthrough](..
 
 After each milestone the coach names what you actually did, what's left and one action. Example: “The preview opens: stage 2 of 3. Now click twice to check the result.”
 
+For a visual project, [map screens, controls and style before building](../skills/vibecoding-for-beginner/references/en/design-intake.md). The coach lists visible elements, compares choices and confirms the selected direction instead of assuming it.
+
 ## Optional local tools
 
 Use Python 3.10+ (standard library only). Git is required for the practice check and notes inside a repository. From the **downloaded repository root**, use your computer’s `python`, `python3` or `py`. Replace paths with your own trusted, existing folders. Use a separate terminal from the actual exercise.

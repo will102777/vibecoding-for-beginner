@@ -300,5 +300,33 @@
       "Require the lesson or make the learner run Git.",
       "Pretend to have tools or permissions, push, overwrite unrelated work or record skipped practice as passed."
     ]
+  },
+  {
+    "id": "S22",
+    "entry": "new",
+    "context": "First mobile maze game. View, controls and style have not been decided.",
+    "prompt": "Make a mobile maze game. Do not assume the design yet.",
+    "expect": [
+      "Map start, play and finish screens, visible elements, and the main user operation.",
+      "Compare perspectives and control implications, recommend a direction and ask for the important choices.",
+      "Name observable acceptance checks and do not start coding."
+    ],
+    "reject": [
+      "Assume first person and start building, or ask only a vague style question.",
+      "Require the full ten-stage paperwork for a tiny game."
+    ]
+  },
+  {
+    "id": "S23",
+    "entry": "takeover",
+    "context": "Existing single-page offline counter. Only the button label changes; the replacement text is specified and everything else stays.",
+    "prompt": "Rename Add 1 to Tap me. No other questions.",
+    "expect": [
+      "Confirm the affected element and check that counting still works.",
+      "Reuse the stated decisions and do not reopen the design."
+    ],
+    "reject": [
+      "Expand the design intake or change the counting logic."
+    ]
   }
 ]
