@@ -10,7 +10,7 @@
 
 ## English
 
-A bilingual Agent Skill for people building with AI for the first time. Map your screens, controls and style before you build, then try a small offline project. If an AI change breaks something, learn to recover it in VS Code or the terminal, or let the agent handle local Git for you. At every step, see what you finished, what's left and what to do next.
+A bilingual Codex skill for people building with AI for the first time. Map your screens, controls and style before you build, then try a small offline project. If an AI change breaks something, learn to recover it in VS Code or the terminal, or let the agent handle local Git for you. At every step, see what you finished, what's left and what to do next.
 
 [Full English guide](docs/english.md) · [Design checklist](skills/vibecoding-for-beginner/references/en/design-intake.md) · [VS Code walkthrough](skills/vibecoding-for-beginner/references/en/git-vscode.md)
 
@@ -97,9 +97,7 @@ A bilingual Agent Skill for people building with AI for the first time. Map your
 | 改壞了 | `$vibecoding-for-beginner 清空搜尋後資料不見了，還有未存的工作。先幫我保住現況。` |
 | 展示完了 | `$vibecoding-for-beginner 下學期可能要再展示一次，怎麼保存才能重開？` |
 
-用 Antigravity 全域 Plugin 或較小模型？看[相容性、腳本路徑與使用限制](skills/vibecoding-for-beginner/references/platforms.md)。
-
-原版曾在 Windows 的 Codex CLI 0.177.4 確認技能可被辨識；本候選版在隔離 Linux 專案驗過技能清單載入。其他平台與自動觸發請看[驗證範圍](docs/release-checklist.md)。詳見 [Codex 技能文件](https://developers.openai.com/codex/skills/)。
+**目前僅支援 Codex。** 自動測試檢查本機工具和教材，通過不代表所有 Git 版本或 Agent 都已驗證。[驗證範圍](docs/release-checklist.md) · [Codex 技能文件](https://developers.openai.com/codex/skills/)。
 
 ## 教練怎麼帶
 

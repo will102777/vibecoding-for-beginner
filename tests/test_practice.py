@@ -113,6 +113,44 @@ class PracticeTests(unittest.TestCase):
             self.assertIn("沒有改檔", result.stdout)
             self.assertEqual(list(root.iterdir()), [])
 
+    def test_start_check_uses_standalone_git_version(self):
+        # Emulate a Git executable that accepts the standalone version query
+        # but rejects version checks mixed with worktree options. Exercise the
+        # real CLI entry point and assert the exact Git invocation.
+        probe = """
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+from unittest.mock import patch
+
+script, folder = sys.argv[1:]
+sys.path.insert(0, str(Path(script).parent))
+sys.argv = [script, folder, '--before-start', '--lang', 'en']
+calls = []
+
+def checked_run(argv, **kwargs):
+    calls.append(argv)
+    if argv != ['git', '--version']:
+        raise subprocess.CalledProcessError(129, argv)
+    return subprocess.CompletedProcess(argv, 0, b'git version 2.43.0', b'')
+
+with patch('subprocess.run', side_effect=checked_run):
+    try:
+        runpy.run_path(script, run_name='__main__')
+    except SystemExit:
+        assert calls == [['git', '--version']], calls
+        raise
+"""
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "空 練習"
+            folder.mkdir()
+            result = subprocess.run([sys.executable, "-B", "-c", probe, str(CHECK), str(folder)],
+                                    env=ENV, capture_output=True, encoding="utf-8", timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Git is available", result.stdout)
+            self.assertEqual(list(folder.iterdir()), [])
+
     def test_start_check_rejects_empty_subfolder_of_real_project(self):
         target = self.root / "empty"
         target.mkdir()

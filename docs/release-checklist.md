@@ -23,6 +23,8 @@ This is a coach, not an enforcement system. A correct answer, a simulated rescue
 - 對照：音樂卡完成後同座標連點，早期原型在 Chromium 的兩語系 × 五種尺寸均誤重玩。新版在相同十組完成頁連點三下仍保留結果。 This fixes a reproduced gesture issue; it is not a guarantee about all devices.
 - 有測試技能清單辨識，不代表每個模型都能正確選用。升級後請完整重啟 Codex，技能清單即使顯示已載入，也可能仍保留舊版。沒有架設公開試玩站、追蹤碼或使用者成效統計。 Restart Codex after an upgrade; a listed skill can still be cached. Skill discovery is not proof of coaching quality. No child or beginner success rate is claimed.
 
+**支援範圍 / Support scope:** 僅支援 Codex。三平台 CI 檢查套件與本機小工具，不等於三平台 Codex 對話或所有 Git 版本都已驗證。 Codex only. The OS matrix exercises the package and local tools, not live Codex conversations or every Git version.
+
 ## 發布前 / Before merging
 
 1. 核對 PR 的確切提交和 Linux、Windows、macOS 三組結果。 Check the archive against that commit. Never unpack onto a project with pending changes.

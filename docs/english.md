@@ -67,7 +67,7 @@ Choose one opening:
 
 The [workflow](../skills/vibecoding-for-beginner/references/en/workflow.md) distinguishes a demonstration from independent practice. It does not enforce branch protection, guarantee model behavior or undo external transactions. For a finished demo, choose a [maintenance plan](../skills/vibecoding-for-beginner/references/en/maintenance.md).
 
-Prefer not to type Git commands? Use the [VS Code Source Control walkthrough](../skills/vibecoding-for-beginner/references/en/git-vscode.md) or the [terminal version](../skills/vibecoding-for-beginner/references/en/git-practice.md). For Antigravity plugins, script paths and small-model limits, see [host notes](../skills/vibecoding-for-beginner/references/en/platforms.md).
+Prefer not to type Git commands? Use the [VS Code Source Control walkthrough](../skills/vibecoding-for-beginner/references/en/git-vscode.md) or the [terminal version](../skills/vibecoding-for-beginner/references/en/git-practice.md). **Codex is the only supported agent.** Passing automated checks does not establish compatibility with every Git version. See [validation scope](release-checklist.md).
 
 After each milestone the coach names what you actually did, what's left and one action. Example: “The preview opens: stage 2 of 3. Now click twice to check the result.”
 
