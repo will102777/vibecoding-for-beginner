@@ -2,7 +2,7 @@
 
 ## 本機檢查
 
-本機測試環境為 Windows、Python 3.10.22 與 3.12.7、Git 2.49.0.windows.1。從儲存庫根目錄執行以下測試，需要 Git，無需設定遠端或安裝 Python 套件。
+歷史紀錄（非本次雙語候選版，最新範圍見[發佈前清單](release-checklist.md)）：原本機測試環境為 Windows、Python 3.10.22 與 3.12.7、Git 2.49.0.windows.1。從儲存庫根目錄執行以下測試，需要 Git，無需設定遠端或安裝 Python 套件。
 
 ```sh
 python -B -m unittest discover -s tests -v

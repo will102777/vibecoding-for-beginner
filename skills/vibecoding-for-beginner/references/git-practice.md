@@ -1,5 +1,7 @@
 # 把改壞的一行找回來
 
+[English](en/git-practice.md)
+
 假設 AI 把「求助可以送出」改壞了。你要找出它改動的那一行，還原內容，並留下出錯的紀錄。整個練習都在本機完成，不需要 GitHub 帳號。
 
 **給帶練的人**　一次只帶一步，等學員說出看到的結果再繼續。答錯時指出一個已做對的地方，再給一個提示讓他重試。已能親手展示五個動作的人可直接核對證據，圖形介面的等價操作也可以。
@@ -10,19 +12,25 @@
 
 在下載目錄和所有專案之外新建一個空資料夾，取名 `git-practice`。確認包含隱藏檔在內都是空的，不要在這裡安裝技能。從這個資料夾另開終端機。逐行操作，有錯就停在當步。
 
+- Windows：檔案總管打開新資料夾，在「檢視 → 顯示」勾「隱藏的項目」與「副檔名」。按 Alt + D 在位址列輸入 `powershell`，按 Enter。用 `Get-Location` 核對位置，再用 `Get-ChildItem -Force` 查是否為空。
+- Mac：Finder 選「顯示方式 → 顯示路徑列」，按住 Control 點下方的新資料夾，選「在終端機中打開」。
+- Linux：新資料夾空白處右鍵選「在終端機開啟」。Mac／Linux 沒有選單時，開終端機打 `cd` 加一個空格，拖入新資料夾再按 Enter。用 `pwd` 核對位置，再用 `ls -A` 查是否為空。
+
+位置必須完全正確，且連隱藏檔都沒有。有任何東西就保留，另建新資料夾。
+
 ```sh
 git --version
 ```
 
 應看到 `git version` 和版本號。找不到 Git 就停在這一步，可以先練紙上例子，不要貼下一行。
 
-再查位置：PowerShell 用 `Get-Location`，Windows 命令提示字元用 `cd`，macOS 或 Linux 用 `pwd`。應看到剛建立的練習資料夾，不是原作品。確定位置與空資料夾之後，再執行：
+確定位置與空資料夾之後，再執行：
 
 ```sh
 git rev-parse --show-toplevel
 ```
 
-這時出現 `not a git repository` 才符合預期。若印出另一個專案位置或出現其他錯誤，先停下來核對。
+這時出現 `not a git repository`（繁中 Git：`不是一個 git 版本庫`） 才符合預期。若印出另一個專案位置或出現其他錯誤，先停下來核對。
 
 ```sh
 git init
@@ -33,7 +41,14 @@ git status
 
 ## 2. 存一個能比較的版本
 
-用文字編輯器建立 `practice.txt`，以 UTF-8 儲存，只有一行「求助可以送出」，不含引號。Windows 若看到雙重 `.txt`，先把副檔名顯示出來，核對實際檔名，不要往下。確認 `git status --short` 顯示 `?? practice.txt`，表示 Git 還沒追蹤這個檔案。
+提交會記錄名稱與信箱。請先確認身在剛剛建立的練習庫。以下為虛構署名，只設定這個練習庫，避免沿用真實姓名與信箱。
+
+```sh
+git config --local user.name "Practice"
+git config --local user.email "practice@example.invalid"
+```
+
+用文字編輯器建立 `practice.txt`，以 UTF-8 儲存，只有一行「求助可以送出」，不含引號。Windows 記事本「另存新檔」選「所有檔案」與 UTF-8；Mac 文字編輯先選「格式 → 製作純文字」。Windows 若看到雙重 `.txt`，先把副檔名顯示出來，核對實際檔名，不要往下。確認 `git status --short --untracked-files=all --ignored` 顯示 `?? practice.txt`，表示 Git 還沒追蹤這個檔案。
 
 ```sh
 git add -- practice.txt
@@ -44,13 +59,6 @@ git --no-pager diff --cached
 
 ```sh
 git commit -m "記錄可送出的練習版本"
-```
-
-提交會記錄名稱與信箱。若 Git 要求設定身分，先讓學員選擇練習署名。以下為虛構示例，只設定這個練習庫。設定後重試上面的提交。
-
-```sh
-git config --local user.name "Practice"
-git config --local user.email "practice@example.invalid"
 ```
 
 ## 3. 讀懂這次改動
@@ -69,8 +77,8 @@ git --no-pager diff --cached
 ```sh
 git rev-parse --show-toplevel
 git --no-pager log -2 --oneline
-git show HEAD~1:practice.txt
-git status --short
+git --no-pager show HEAD~1:practice.txt
+git status --short --untracked-files=all --ignored
 ```
 
 `HEAD` 指目前版本，`HEAD~1` 在這裡指它的前一版。`git show` 只讀出舊內容。請先說出哪筆有錯、你預測撤銷後檔案會寫什麼。
@@ -87,8 +95,8 @@ git revert --no-edit HEAD
 
 ```sh
 git --no-pager log -3 --oneline
-git status --short
-git diff HEAD~2 HEAD -- practice.txt
+git status --short --untracked-files=all --ignored
+git --no-pager diff HEAD~2 HEAD -- practice.txt
 ```
 
 應看到三筆提交，後兩個指令都沒有輸出。請學員用自己的話解釋為什麼第二筆還在，內容卻回來了。若只看到 AI 執行，最多記「已示範」。照著指令完成可記「已跟做」。能在另一個空白練習庫換一句話自行重做並解釋，才記「可獨立完成」。
@@ -110,7 +118,7 @@ python skills/vibecoding-for-beginner/scripts/check_practice.py "D:/practice/git
 | 狀況 | 動產品程式前要看見的證據 |
 | --- | --- |
 | 全新專案 | 確定根目錄，排除密鑰、真實資料和產物。只把確認過的範圍文件與必要設定納入初始提交，記下版本。此時尚無功能驗收證據 |
-| 已有 Git | 核對根目錄、分支、近期提交、`git status --short`、`git diff` 和 `git --no-pager diff --cached`。另查未追蹤檔。辨認誰的工作、如何保存，找出上次通過主流程的版本及證據 |
+| 已有 Git | 核對根目錄、分支、近期提交、`git status --short --untracked-files=all`、`git diff` 和 `git --no-pager diff --cached`。另查未追蹤檔。辨認誰的工作、如何保存，找出上次通過主流程的版本及證據 |
 | 舊專案未用 Git | 先做獨立副本並讀回抽查，確認資料範圍，再建立版本管理。首份快照可標「現況留存，尚未驗證」 |
 | 主流程已壞 | 保留現況，回到隔離副本重現與診斷。找不到通過紀錄就標明未知，暫緩加功能 |
 

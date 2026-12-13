@@ -23,3 +23,9 @@ python evals/journey.py J01 1
 涉及跨回合時，補一條多輪情境。敏感缺陷請先走 [安全通報](SECURITY.md)。
 
 先取得學員問題，完成獨立回答後再查看評分條件。[驗證紀錄](docs/validation.md)說明如何評閱。提交前檢查未追蹤和已暫存內容。PR 請說明改了什麼、哪個情境改善、原本哪項能力仍可用、實際跑過什麼和哪些沒測。
+
+## Contributing in English
+
+Report one action that led to a bad decision. Use a fictional example, necessary context, the expected response and the actual outcome. Remove private paths, account details, credentials and original conversation links. For sensitive concerns, use the [private reporting guidance](SECURITY.md).
+
+Keep a single skill ID. Update the matching guide in each language and test both routes. If behavior changes, add a case to the end of the relevant evaluation file, preserve old IDs and keep prompts separate from grading criteria. For scripts use disposable local repositories, not personal settings, network calls or model credentials. Run the commands above with Git and Python 3.10+. In a PR, identify what improved, what stayed intact, what you tested and what remains unverified.

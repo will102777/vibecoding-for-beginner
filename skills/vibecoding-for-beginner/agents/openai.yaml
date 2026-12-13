@@ -1,4 +1,4 @@
 interface:
-  display_name: "vibecoding for beginner"
-  short_description: "帶新手用 AI 做專案，練習 Git、驗收改動與救回可用版本"
-  default_prompt: "用 $vibecoding-for-beginner 帶我從目前進度開始，先分辨我是在規劃、接手、搶救或維護，再給一個可核對的下一步。"
+  display_name: "Vibe Coding for Beginners"
+  short_description: "新手 Git 復原與驗收 · Review and undo AI edits"
+  default_prompt: "用 $vibecoding-for-beginner 依我的語言帶我走下一步。Coach me in my language, one verifiable step at a time."

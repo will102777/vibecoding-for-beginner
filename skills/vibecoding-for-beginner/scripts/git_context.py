@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 import subprocess
 
+from lesson_text import text
+
 
 def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
@@ -28,17 +30,20 @@ def has_git_marker(directory: Path) -> bool:
 
 def worktree_root(directory: Path) -> Path | None:
     if (directory / "HEAD").is_file() and (directory / "objects").is_dir() and (directory / "refs").is_dir():
-        raise ValueError("此目錄是 Git 資料目錄，請指定專案工作區。")
+        raise ValueError(text("此目錄是 Git 資料目錄，請指定專案工作區。",
+                            "This is a Git data directory. Choose the working folder instead."))
     if not any(has_git_marker(path) for path in (directory, *directory.parents)):
         return None
     result = git(directory, "rev-parse", "--show-toplevel")
     root = Path(os.fsdecode(result.stdout.removesuffix(b"\n").removesuffix(b"\r"))).resolve(strict=True)
     if not directory.resolve().is_relative_to(root):
-        raise ValueError("Git 回報的工作區不包含指定目錄，請核對位置。")
+        raise ValueError(text("Git 回報的工作區不包含指定目錄，請核對位置。",
+                            "The selected directory is outside the reported Git worktree. Check the location."))
     # Git discovery may skip a broken marker and report a higher, healthy repo.
     for candidate in (directory, *directory.parents):
         if candidate.resolve() == root:
             break
         if has_git_marker(candidate):
-            raise ValueError("指定目錄與 Git 根目錄間另有無法識別的 Git 資料，已停止。")
+            raise ValueError(text("指定目錄與 Git 根目錄間另有無法識別的 Git 資料，已停止。",
+                            "Unrecognized Git data between the selected directory and the project root. Stopped."))
     return root if not directory.samefile(root) else directory

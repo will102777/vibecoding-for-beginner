@@ -1,27 +1,39 @@
-![vibecoding for beginner • 用 Git 存一版、改壞一行、再把它救回來](docs/flow.svg)
+# Vibe Coding for Beginners｜AI 改壞程式怎麼救？
 
-# vibecoding for beginner
+**繁體中文** · [English →](docs/english.md) · [教練規則](skills/vibecoding-for-beginner/SKILL.md) · [MIT](LICENSE)
 
-給第一次用 AI 寫程式的人。這個繁體中文 Agent Skill 帶你從「幫我做一個 App」開始：定好這版要做什麼、看懂 AI 動了哪裡，最後親手驗收。改壞時，先保住沒存的工作，再決定怎麼找回上一版。
+讓 AI 改一行不難。你能指出哪一行錯了，保住手上還沒存的作業，再把好的版本救回來嗎？
 
-[開始練 Git](skills/vibecoding-for-beginner/references/git-practice.md) · [看一段完整對話](skills/vibecoding-for-beginner/references/examples.md) · [查看 SKILL.md](skills/vibecoding-for-beginner/SKILL.md) · [English](docs/english.md) · [MIT](LICENSE)
-
-## 從這裡開始
-
-**第一次？先玩 3 分鐘，不用打指令。** 用 GitHub 頁面上的 **Code → Download ZIP** 下載你正在看的分支，再解壓縮。打開解壓後的資料夾，找到 `practice.html`，用瀏覽器開啟。第一關會問你：「資料夾裡已經有作品，下一步怎麼做？」這是模擬，不會動作品、登入或連線。
-
-如果點開後看到一串程式碼，你可能還在 GitHub 上，或是用文字編輯器打開了。請從解壓後的資料夾用 Chrome、Edge 或 Firefox 開啟。手機若只能看到檔案預覽、按鈕不能點，可以先讀[第一次跟著做](第一次跟著做.md)，有電腦再玩。
-
-**舊作品改壞了？** 先不要安裝或還原。把編輯器沒存好的內容另存，再看[保全指引](skills/vibecoding-for-beginner/references/recovery.md)。
+**先試這題，不用下載。** 你想練 Git，卻發現資料夾裡有昨天的作業。要清空它，還是另外建一個？
 
 <details>
-<summary>先看一眼：第一關長這樣</summary>
+<summary>看答案，換一題</summary>
 
-<img src="docs/practice-preview.png" alt="離線 Git 模擬第一關：原資料夾還有作品時，要另開新的空資料夾" width="390">
+另建一個空資料夾。原本的作業留著，練習和作品分開。
+
+再想想：AI 改壞了音樂播放功能，你的歌單筆記還沒存。先按復原，還是先保住筆記？
+
+**先保筆記。** 用「另存新檔」存到不同位置，再打開副本，親眼看到內容才繼續。Git 裡的舊版不會保留你剛打的字。這裡只是紙上練習，還不算會操作 Git。
 
 </details>
 
-## 先試一個問題
+## 先玩，或直接動手
+
+- **在電腦玩**：在這份 README 所在的 GitHub 分支按 **Code → Download ZIP**。解壓縮，打開有 `README.md` 的那層，雙擊 `practice.html`。先過五關，再自己按順序救回一張音樂卡。全程離線，不碰你的檔案，不用帳號、指令或安裝套件。
+- **在手機讀**：用[第一次跟著做](第一次跟著做.md)先練判斷。若手機只顯示預覽，等到電腦上再玩。看到程式碼？不要在 GitHub 的檔案頁執行；從解壓後的資料夾用 Chrome、Edge 或 Firefox 開啟。
+- **想學真的 Git**：在練習畫面選「在電腦上跟著做」，從空資料夾走到重開驗證。也可直接讀[五步 Git 教案](skills/vibecoding-for-beginner/references/git-practice.md)。
+- **真的改壞了**：先別安裝、覆蓋或退版。把編輯器還沒存的文字另存到安全位置，重開核對。接著看[保全指引](skills/vibecoding-for-beginner/references/recovery.md)。
+
+<details>
+<summary>看練習畫面</summary>
+
+<img src="docs/practice-preview.png" alt="離線練習第一關：在有作業的資料夾裡，你會怎麼做？" width="390">
+
+</details>
+
+## 不只救檔，還要驗收 AI 的修改
+
+這是一份能放進 Codex 的雙語 Agent Skill。它會先問你第一版要做到什麼，再陪你讀 Git 差異、測一次正常和異常情況，最後把下一步留下來。[看一段完整對話](skills/vibecoding-for-beginner/references/examples.md)。
 
 > **你**　搜尋功能做好了，輸入「下廚」能找到兩筆。可以交了嗎？
 >
@@ -44,13 +56,10 @@
 
 **正在搶救專案？** 先用上面的免安裝方式和[復原指引](skills/vibecoding-for-beginner/references/recovery.md)，先別在故障專案中新增檔案或執行程式。
 
-1. [下載 ZIP](https://github.com/will102777/vibecoding-for-beginner/archive/refs/heads/main.zip) 並解壓縮，或用下面的指令下載。
-2. 將下載目錄裡的 `skills/vibecoding-for-beginner` **整個資料夾**複製到你的作品專案裡的 `.agents/skills/`。缺目錄可先建立，若已有同名版本，請先比較檔案。完成後應看見 `.agents/skills/vibecoding-for-beginner/SKILL.md`。
-3. 從那個專案開啟 Codex，在新對話輸入下列任一句。若沒找到技能，檢查是否多包了一層資料夾，再重新開啟 Codex。
-
-```sh
-git clone https://github.com/will102777/vibecoding-for-beginner.git
-```
+1. **沿用剛才解壓的資料夾**。若還沒下載，回到這份 README 所在的分支，選 **Code → Download ZIP** 並解壓縮。不必再抓別的版本。
+2. 到你要使用教練的作品裡，建立 `.agents`，在裡面建立 `skills`。把下載包裡的 `skills/vibecoding-for-beginner` **整個資料夾**複製進去。若已有同名版本，先比較，不覆蓋。完成後應看見 `.agents/skills/vibecoding-for-beginner/SKILL.md`。
+3. 看到技能名稱不等於檔案完整。在技能資料夾內核對 `references/quick-start.md`、`scripts/lesson_text.py` 和 `assets/templates/HANDOFF.md`。舊版備份放在 `.agents/skills` 之外，避免同時出現兩份。
+4. 從作品專案根目錄開啟 Codex，在新對話貼下方任一句。若找不到技能，先確認開啟的是作品，不是下載包或練習庫，再核對上面的完整路徑，重新開啟 Codex。
 
 **練 Git 時另開一個終端機**。下面三個資料夾彼此獨立，放在所有 Git 儲存庫之外的普通目錄下即可。
 
@@ -61,7 +70,7 @@ git clone https://github.com/will102777/vibecoding-for-beginner.git
 └── git-practice/              全新的空資料夾，只用來練 Git，不安裝技能
 ```
 
-解壓縮 GitHub 下載檔時，第一個目錄也可能叫 `vibecoding-for-beginner-main`。找到裡面有 `README.md` 和 `skills/` 的那層就對了。
+解壓縮 GitHub 下載檔時，第一個目錄也可能是 `vibecoding-for-beginner-` 加上分支名稱。找到裡面有 `README.md` 和 `skills/` 的那層就對了。
 
 | 你的狀況 | 可以直接貼上的第一句 |
 | --- | --- |
@@ -105,6 +114,8 @@ python skills/vibecoding-for-beginner/scripts/check_practice.py "../git-practice
 ```
 
 檢查不更改練習文字、暫存項目或提交。即使符合，也請你說明第二次改了什麼、第三次為什麼能把內容救回來，並換個例子自己做一次。兩個工具都不會推送專案或呼叫模型。
+
+**切換英文**：兩個工具都可加 `--lang en`。這會選用英文筆記範本或[英文 Git 教案](skills/vibecoding-for-beginner/references/en/git-practice.md)的指定句子，不會翻譯或覆蓋既有文件。每次預覽、寫入和檢查都要選對語言。
 
 ## 測試與貢獻
 

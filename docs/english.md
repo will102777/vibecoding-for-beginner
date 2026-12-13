@@ -1,29 +1,101 @@
-# vibecoding for beginner
+# Vibe Coding for Beginners: undo a bad AI change
 
-A Traditional Chinese coaching skill for people building their first project with AI. Learn to define one useful outcome, review a change, save a known version and recover when a feature breaks.
+[繁體中文](../README.md) · **English** · [Coaching guide](../skills/vibecoding-for-beginner/references/en/quick-start.md) · [MIT](../LICENSE)
 
-[繁體中文](../README.md) · [Skill instructions](../skills/vibecoding-for-beginner/SKILL.md) · [MIT](../LICENSE)
+Can you tell what the AI changed, protect an unsaved note, and prove the working version is back? Try one question now. No sign-up, commands or downloads.
 
-## Try it
+**You open a practice folder, but it contains yesterday’s homework. Empty it or start somewhere else?**
 
-[Download the repository](https://github.com/will102777/vibecoding-for-beginner/archive/refs/heads/main.zip) and unpack it. Copy the entire `skills/vibecoding-for-beginner` directory into `.agents/skills/` in your own project. Check for an existing copy before replacing anything. Open Codex in that project and start a new conversation.
+<details>
+<summary>Check your answer and try another</summary>
 
-Keep the download, your project and the empty `git-practice` folder separate. Use a second terminal for the Git exercise. Leave the exercise folder free of skill files. To rescue a broken project, start with the text instructions without installing anything in it. Retain an untouched backup and use a separate test copy. Check where all writes go and disable production connections, scheduled jobs and outbound sends in the test environment before running anything.
+Keep your homework. Create a new empty folder outside your projects.
 
-```text
-$vibecoding-for-beginner Please coach me in English. I want to build a
-personal expense tracker. Help me choose one result for the first version.
+Now an AI breaks music playback. Your playlist note is unsaved. Undo first, or protect the note? Use **Save As** with another name and location. Reopen the copy and check the words. An old Git version does not know what you just typed.
+
+</details>
+
+## Try the offline rescue
+
+1. Go to the [repository root on this same branch](../). Choose **Code → Download ZIP**. Unpack it and open the folder containing `README.md`.
+2. Open `practice.html` in your browser. Select **English** at the top. You can also append `#en` to the local page address. Five questions lead to a music-card rescue where you choose the order of actions. It cannot read or change your files and makes no network requests.
+3. Select **On a computer** on the practice page for real Git instructions. The [same exercise in English](../skills/vibecoding-for-beginner/references/en/git-practice.md) also works as a text guide. On mobile or without JavaScript, read the first question above. A preview showing source code is not the running exercise.
+
+**Already broke a real project?** Do not install anything into it or roll it back yet. Save unsaved text separately and open the copy to check it. Follow the [recovery guide](../skills/vibecoding-for-beginner/references/en/recovery.md) before running anything.
+
+<details>
+<summary>See the first question in English</summary>
+
+<img src="practice-preview-en.png" alt="First offline question: what if the folder already contains unfinished work?" width="390">
+
+</details>
+
+## What the coach does
+
+This bilingual Codex agent skill helps you choose one result, review a Git diff and check an AI edit. Example: search for “cooking” in five sample requests. Finding two results does not prove that clearing the search restores all five.
+
+| Action | Open | Search | No match | Clear |
+| --- | --- | --- | --- | --- |
+| Expected IDs | ABCDE | AB | none | ABCDE |
+| One simulated failure | ABCDE | AB | none | **AB** |
+
+Check the original records, filtered list and displayed items in that order. Five rows with a duplicate are still wrong. [Follow the complete example](../skills/vibecoding-for-beginner/references/en/examples.md).
+
+## Use it without installing
+
+Follow the [English coaching guide](../skills/vibecoding-for-beginner/references/en/quick-start.md). A text-only assistant needs the contents of the [canonical skill](../skills/vibecoding-for-beginner/SKILL.md) and whichever English guide is relevant. Use fictional examples. Never paste secrets, personal paths or private logs.
+
+## Use it in Codex
+
+1. Use the same extracted folder as above. Keep it separate from your own project and your disposable `git-practice` folder.
+2. In **your project**, create `.agents` and a `skills` folder inside it if missing. Copy the entire downloaded `skills/vibecoding-for-beginner` folder into that `skills` folder. Compare an existing copy before replacing anything.
+3. Confirm the path is `.agents/skills/vibecoding-for-beginner/SKILL.md`. A listed skill can still be incomplete. Check for `references/en/quick-start.md`, `scripts/lesson_text.py` and `assets/templates/en/HANDOFF.md` inside the skill. Keep backup copies outside `.agents/skills`.
+4. Open Codex at the root of your own project, not the download or practice folder. Start a new conversation. If the skill is missing, recheck the project, path and restart Codex. [Codex skills documentation](https://developers.openai.com/codex/skills/)
+
+Choose one opening:
+
+- First project: `$vibecoding-for-beginner Help me scope a personal expense tracker. No code yet.`
+- Taking over: `$vibecoding-for-beginner Read only. What was last verified, and what needs a retest?`
+- Rescue: `$vibecoding-for-beginner I have unsaved work and clearing search lost three rows. Protect my work first.`
+- Handoff: `$vibecoding-for-beginner I need to reopen my demo next term. Help me verify a clean restart.`
+
+The [workflow](../skills/vibecoding-for-beginner/references/en/workflow.md) distinguishes a demonstration from independent practice. It does not enforce branch protection, guarantee model behavior or undo external transactions. For a finished demo, choose a [maintenance plan](../skills/vibecoding-for-beginner/references/en/maintenance.md).
+
+## Optional local tools
+
+Use Python 3.10+ (standard library only). Git is required for the practice check and notes inside a repository. From the **downloaded repository root**, use your computer’s `python`, `python3` or `py`. Replace paths with your own trusted, existing folders. Use a separate terminal from the actual exercise.
+
+Preview missing [scope](../skills/vibecoding-for-beginner/assets/templates/en/PROJECT.md), [architecture](../skills/vibecoding-for-beginner/assets/templates/en/ARCHITECTURE.md) and [handoff](../skills/vibecoding-for-beginner/assets/templates/en/HANDOFF.md) notes. Do not install into a broken project.
+
+```sh
+python skills/vibecoding-for-beginner/scripts/init_project.py --lang en "../my-project"
 ```
 
-The [skill](../skills/vibecoding-for-beginner/SKILL.md) and its guides are Markdown. With a chat tool that cannot access local files, provide the skill text and the relevant guide yourself. See the [no-install quick start](../skills/vibecoding-for-beginner/references/quick-start.md). The original was recognized on Windows with Codex CLI 0.177.4. This release candidate was also detected in an isolated Linux project; automatic triggering and platform-specific validation are tracked in the [release checklist](release-checklist.md).
+Check the directory, existing notes, tracked deletions and ignored files. Only if the plan is right, run the same command with `--write`. It adds missing files, never translates or replaces existing notes. A failed write may leave a partial set. Inspect before retrying.
 
-## What happens next
+~~~sh
+python skills/vibecoding-for-beginner/scripts/init_project.py --lang en "../my-project" --write
+~~~
 
-- Explore an idea without setting up Git. Before product edits, agree on scope and show that you can compare, save and recover a version. Experienced users can supply equivalent evidence.
-- Practice in a separate disposable repository. A script can verify the sample commit history. A learner still needs to explain the changes.
-- On a broken project, preserve unsaved, staged and untracked work before comparing versions. Database recovery and external side effects need separate handling.
-- Keep a [scope note](../skills/vibecoding-for-beginner/assets/templates/PROJECT.md), a [data-flow note](../skills/vibecoding-for-beginner/assets/templates/ARCHITECTURE.md) and a [handoff](../skills/vibecoding-for-beginner/assets/templates/HANDOFF.md). Reuse project documentation where possible.
+After the exact English exercise, check the three versions:
 
-The optional helpers use Python 3.10+ and the standard library. Git is required to check the exercise or initialize notes inside a Git project. From the downloaded repository, preview missing notes with `python skills/vibecoding-for-beginner/scripts/init_project.py "../my-project"`. Add `--write` only after checking the destination. The preview distinguishes the worktree root from the selected notes directory and flags ignored notes. The tool preserves existing files, case variants, and missing notes still tracked in the index or current commit. Run `python -B -m unittest discover -s tests -v` with Git installed to test the package.
+```sh
+python skills/vibecoding-for-beginner/scripts/check_practice.py --lang en "../git-practice"
+```
 
-The skill provides guidance. It cannot enforce branch protection, restore external data or certify a learner’s understanding. [Test scenarios](../evals/scenarios.json) are reviewed separately from automated checks.
+Before you begin, the same command with `--before-start` checks for a separate empty folder and Git. Passing checks only the example history. Repeat with a new sentence on your own and verify manually.
+
+## Test or contribute
+
+Run `python -B -m unittest discover -s tests -v`. Automated checks do not establish what a real learner or model can do. [Contribute a minimal example](../CONTRIBUTING.md) or [report sensitive concerns privately](../SECURITY.md).
+
+To try the coach, print a [standalone case](../evals/scenarios_en.json) or a [conversation](../evals/journeys_en.json) **before** reading the rubric. The commands only print text, not model results. For each case start a fresh test chat with the skill available. For a conversation, send each numbered turn in order in the same chat. Save the reply before adding `--review` locally. Do not send the rubric to the coach.
+
+```sh
+python evals/run.py S07 --lang en
+python evals/run.py S07 --lang en --review
+python evals/journey.py J04 1 --lang en
+python evals/journey.py J04 1 --lang en --review
+```
+
+Use fictional data. Check each required point, reject unsafe shortcuts, and note what the learner actually did. Evidence and limits: [release checks](release-checklist.md).

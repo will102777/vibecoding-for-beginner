@@ -4,91 +4,437 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>存一張，再救回來｜Git 模擬練習</title>
+<meta name="description" content="AI 改壞一行，你會救回來嗎？離線練習 Git。Practice rescuing a broken change before you touch a real project.">
+<title>救回改壞的一行｜Git 離線練習</title>
 <style>
-:root{color-scheme:light;background:#faf7ef;color:#133030;font-family:system-ui,sans-serif;line-height:1.6}
-*{box-sizing:border-box}body{margin:0}main{max-width:43rem;margin:auto;padding:1.25rem clamp(1rem,5vw,2.5rem) 2rem}
-h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;margin:.45rem 0 .6rem}h2{font-size:1.35rem;margin:.35rem 0}
-p{margin:.45rem 0 .85rem}header{border-bottom:1px solid #8ba4a0;margin-bottom:1.25rem;padding-bottom:.65rem}
-.kicker{font-size:.9rem;font-weight:750;color:#295a51}.notice{font-size:.95rem}
-#choices{display:grid;gap:.6rem;margin:1rem 0}button{width:100%;min-height:48px;background:#fff;color:#173b36;font:inherit;font-weight:650;padding:.65rem .85rem;border:2px solid #536b62;border-radius:.5rem;text-align:left;cursor:pointer}
-button:hover:not(:disabled){background:#f0f8eb}button:focus-visible,h2:focus-visible{outline:3px solid #075baa;outline-offset:4px}
-button:disabled{cursor:default;opacity:.68}button[data-retry]{border-color:#8d451e}
-.choice-mark{display:block;font-size:.8em;color:#733712}button[data-next]{background:#16483e;color:#fff;border-color:#16483e}
-button[data-next]:hover{background:#27665a}
-#feedback:not(:empty){padding:.65rem .8rem;background:#ecf4eb;border-inline-start:4px solid #33745c}
-#feedback[data-kind="retry"]{background:#fff0df;border-color:#8d451e}
-[hidden]{display:none!important}.small{font-size:.9rem}
+:root{color-scheme:light;background:#faf8f1;color:#102f30;font:100%/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:43rem;margin:auto;padding:1rem clamp(1rem,5vw,2.5rem) 3rem;overflow-wrap:anywhere}
+header{border-bottom:1px solid #8da9a4;padding-bottom:.4rem}nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1{font-size:clamp(1.85rem,6vw,2.75rem);line-height:1.15;margin:.55rem 0}
+h2{font-size:1.4rem;line-height:1.3;margin:.35rem 0}h3{margin-bottom:0}
+p{margin:.45rem 0 .8rem}ol,ul{padding-inline-start:1.4rem}li{margin:.35rem 0}
+a{color:#045b75;text-underline-offset:.18em;font-weight:650}
+.kicker{font-size:.9rem;font-weight:750;color:#2b5b53}
+#choices{display:grid;gap:.5rem;margin:.75rem 0}
+button,.cta{display:block;width:100%;min-height:48px;color:#163d37;background:#fff;font:inherit;font-weight:650;padding:.65rem .85rem;border:2px solid #547167;border-radius:.5rem;text-align:start;cursor:pointer}
+button:hover:not(:disabled),.cta:hover{background:#edf5e6}
+button+button,.cta{margin-top:.6rem}#choices button{margin:0}
+#switch{width:auto;min-height:44px;font-size:.95rem;padding:.3rem .8rem}
+:focus-visible,h2:focus,article:focus{outline:3px solid #075baa;outline-offset:3px}
+button:disabled{cursor:default;background:#f2f3ed}
+button[data-retry]{border-color:#8d451e}
+.choice-mark{display:block;font-size:.88em;color:#753606}
+button[data-next]{background:#13493e;color:#fff;border-color:#13493e}button[data-next]:hover{background:#27665a}
+#feedback:not(:empty){padding:.65rem .8rem;background:#e2f1e4;border-inline-start:4px solid #33745c}
+#feedback[data-kind="retry"]{background:#ffecd4;border-color:#8d451e}
+#record{border-block:1px solid #9bb4ad;padding:.5rem 0;margin:.8rem 0}
+#record p{margin:.25rem 0}#record ol{margin:.3rem 0}
+details{margin:.75rem 0}summary{cursor:pointer;font-weight:700;padding:.55rem 0}
+code{font-size:1em;color:#173b36;font-family:ui-monospace,monospace}
+.cmd{display:block;background:#e8efe9;padding:.55rem .7rem;margin:.55rem 0;white-space:pre-wrap}
+article{margin-top:1.5rem;border-top:3px solid #16483e;padding-top:.75rem;scroll-margin-top:1rem}
+article:not(:target){display:none}
+footer{border-top:1px solid #8da9a4;padding-top:.8rem;margin-top:1.25rem}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header><p class="kicker">不用安裝 · 約 3 分鐘</p><h1>存一張，再救回來</h1>
-<p class="notice">像遊戲存檔。這是模擬，只改畫面，不碰你的檔案。不用登入，也不用打指令。</p></header>
-<noscript><p>此瀏覽器沒有啟用 JavaScript。可閱讀 ZIP 裡的「第一次跟著做.md」，不用安裝任何東西。</p></noscript>
+<header id="start">
+<nav><span class="kicker" id="tag">離線模擬 · 不動真檔案</span>
+<button id="switch" type="button" lang="en" hidden>English</button></nav>
+<h1 id="title">救回改壞的一行</h1>
+<p id="intro">AI 改錯了字，你來救。先玩五關，再換一個例子動手試。不用登入或打指令。</p>
+</header>
+<noscript>
+<p>瀏覽器沒有啟用 JavaScript。可以先讀這題，不用安裝任何東西。</p>
+<p>打開資料夾，發現裡面有一份還沒交的作業。可以清空來練習嗎？</p>
+<details><summary>看答案</summary>不要清空。另建空資料夾，保住作業。<p><a href="#desktop-zh">到電腦上練習，從第一步開始</a></p></details>
+<section lang="en"><h2>Rescue one broken line</h2><p>JavaScript is off. Try this instead: your practice folder contains unfinished homework. Is it OK to empty it?</p>
+<details><summary>Check your answer</summary>No. Keep your work and create a separate empty folder.<p><a href="#desktop-en">Start the desktop exercise</a></p></details></section>
+</noscript>
 <section id="game" hidden aria-labelledby="heading">
-<p class="kicker" id="step"></p><h2 id="heading" tabindex="-1"></h2>
-<p id="question"></p><div id="choices"></div>
-<p id="feedback" role="status" aria-live="polite"></p>
-<button id="next" data-next type="button" hidden>下一關</button>
-<button id="restart" type="button" hidden>再練一次</button>
+<p class="kicker" id="step"></p>
+<h2 id="heading" tabindex="-1" aria-describedby="step question"></h2>
+<p id="question"></p>
+<div id="record" hidden></div>
+<div id="choices"></div>
+<p id="feedback" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></p>
+<button id="retry" type="button" aria-describedby="feedback" hidden></button>
+<button id="next" type="button" data-next hidden aria-describedby="feedback"></button>
+<button id="restart" type="button" hidden></button>
+<footer><a id="desktop" href="#desktop-zh">在電腦上跟著做：先建空資料夾</a></footer>
 </section>
+<article id="desktop-zh" lang="zh-Hant" tabindex="-1" aria-labelledby="zh-start">
+<nav><a href="#start">回到模擬</a><a href="#desktop-en" lang="en">English guide</a></nav>
+<h2 id="zh-start">第一步：另建一個空資料夾</h2>
+<p>到「文件」裡，找一個不在任何作品或下載包內的位置。用滑鼠右鍵選「新建資料夾」，取名 <code>git-practice</code>。如果同名已存在，取另一個新名字。<strong>不要清空舊的。</strong></p>
+<p>選好教學語言後，兩個版本都用同一種語言的例句。終端機是一個用文字跟電腦說話的視窗。展開你用的系統，只做一行，按 Enter 看結果。</p>
+<details><summary>Windows：從檔案總管開啟</summary>
+<p>打開新資料夾。選「檢視 → 顯示」的「隱藏的項目」與「副檔名」。舊版可直接在「檢視」頁籤勾選。裡面有任何東西就換一個空資料夾。</p>
+<p>按 Alt + D 選取上面的<strong>位址列</strong>，不是搜尋框。輸入 <code>powershell</code>，按 Enter。在新視窗輸入：</p>
+<code class="cmd">Get-Location</code>
+<p>確認顯示的完整位置就是剛建的資料夾。再輸入 <code>Get-ChildItem -Force</code>；應該什麼檔案都沒列出。</p>
+</details>
+<details><summary>Mac：從 Finder 開啟</summary>
+<p>打開新資料夾。若隱藏項目沒顯示，按 Command + Shift + 句點切換。在 Finder 選「顯示方式 → 顯示路徑列」，按住 Control 點下方的新資料夾，選「在終端機中打開」。沒有這個選項時，按 Command + 空白鍵，找「終端機」並開啟。只有手動開終端機時才打 <code>cd</code>，再打一個空格，把剛建立的資料夾從 Finder 拖進終端機，按 Return。</p>
+<code class="cmd">pwd</code>
+<p>位置要跟新資料夾一致。再打 <code>ls -A</code>，應該沒有輸出。若有 .DS_Store 等項目，保留它，另找空資料夾。</p>
+</details>
+<details><summary>Linux：從檔案管理員開啟</summary>
+<p>打開新資料夾，顯示隱藏檔（許多檔案管理員可按 Ctrl + H）。在空白處按右鍵選「在終端機開啟」。沒有這個選項時，可在終端機打 <code>cd</code> 加空格，拖入新資料夾，再按 Enter。</p>
+<code class="cmd">pwd</code>
+<p>確認位置，再打 <code>ls -A</code>，應該沒有輸出。</p>
+</details>
+<p>位置不對、看見檔案或不確定？停在這裡。不要再貼指令，也不要關掉未存的作業。</p>
+<details><summary>2．確定這裡可以安全練習</summary>
+<code class="cmd">git --version</code>
+<p>看到 <code>git version</code> 和數字才繼續。找不到指令？先回模擬，等確認可以安裝 Git 再試。</p>
+<code class="cmd">git rev-parse --show-toplevel</code>
+<p>只有此時出現 <code>not a git repository</code>（不是 Git 專案）才符合預期。若看到其他路徑或錯誤就停。確認位置正確、資料夾仍是空的，再逐行執行：</p>
+<code class="cmd">git init</code><code class="cmd">git status</code>
+<p>應該還沒有提交，也沒有作品檔。看到既有紀錄或檔案就停。以下兩行只在剛開的練習庫設定虛構署名，不用你的真名和信箱：</p>
+<code class="cmd">git config --local user.name "Practice"</code>
+<code class="cmd">git config --local user.email "practice@example.invalid"</code>
+</details>
+<details><summary>3．存一個好的版本</summary>
+<p>用純文字編輯器在練習資料夾建立 <code>practice.txt</code>，只寫一行「求助可以送出」，不含引號，存成 UTF-8。Windows 記事本「另存新檔」選「所有檔案」，Mac 文字編輯選「格式 → 製作純文字」。若檔名為 <code>practice.txt.txt</code> 或 <code>.rtf</code>，先修正。</p>
+<code class="cmd">git status --short --untracked-files=all --ignored</code>
+<p>只應看到 <code>?? practice.txt</code>。接著選取這份檔案，檢查將要存入的內容：</p>
+<code class="cmd">git add -- practice.txt</code><code class="cmd">git --no-pager diff --cached</code>
+<p>只看到這個檔案和新增的正確一句，才記錄第一版。</p>
+<code class="cmd">git commit -m "Save working request"</code>
+<p>確認有顯示這筆新紀錄的編號和標題。若提交失敗或看不懂，停在這一步，保留檔案。</p>
+</details>
+<details><summary>4．故意改壞一句，比較前後</summary>
+<p>把同一行改為「求助無法送出」，存檔。</p>
+<code class="cmd">git --no-pager diff -- practice.txt</code>
+<p>找出減號後的舊句與加號後的新句。沒看到？先查有沒有存，檔名和位置對不對。看懂後逐行執行：</p>
+<code class="cmd">git add -- practice.txt</code><code class="cmd">git --no-pager diff --cached</code>
+<p>只存你剛改壞的那一行，確認後才繼續。</p>
+<code class="cmd">git commit -m "Break request in practice"</code>
+<p>確認有顯示這筆新紀錄的編號和標題。若提交失敗或看不懂，停在這一步，保留檔案。</p>
+</details>
+<details><summary>5．找錯誤版本，救回原句</summary>
+<code class="cmd">git rev-parse --show-toplevel</code>
+<p>路徑要和一開始核對的練習資料夾完全相同。不同、出錯或不確定就停。</p>
+<code class="cmd">git --no-pager log -2 --oneline</code>
+<code class="cmd">git --no-pager show HEAD~1:practice.txt</code><code class="cmd">git status --short --untracked-files=all --ignored</code>
+<p>最上面的是最新一筆（HEAD）。它是自己剛才存的錯誤版嗎？前一版（HEAD~1）是「求助可以送出」嗎？最後一行指令沒有輸出嗎？</p>
+<p><strong>只有在這個獨立練習庫，確定以上都對，沒有其他人或未存的工作時</strong>，才執行下一行。它會新增一筆反向改動，不會抹去歷史。有衝突就停。</p>
+<code class="cmd">git revert --no-edit HEAD</code>
+</details>
+<details><summary>6．真的回來了嗎？</summary>
+<p>重新從磁碟打開 <code>practice.txt</code>，不要用舊畫面蓋回去。親眼看到「求助可以送出」，再查：</p>
+<code class="cmd">git --no-pager log -3 --oneline</code><code class="cmd">git status --short --untracked-files=all --ignored</code><code class="cmd">git --no-pager diff HEAD~2 HEAD -- practice.txt</code>
+<p>第一個指令列出三筆紀錄，後兩個指令沒有輸出。說說看：為什麼第二筆還在，文字卻回來了？這次算「跟做」。換一句話，在另一個全新的空資料夾裡自己重做並解釋，才算「獨立完成」。</p>
+</details>
+<a href="#start">回到模擬</a>
+</article>
+<article id="desktop-en" lang="en" tabindex="-1" aria-labelledby="en-start">
+<nav><a href="#start">Back to practice</a><a href="#desktop-zh" lang="zh-Hant">繁體中文教學</a></nav>
+<h2 id="en-start">Step 1: Create a new empty folder</h2>
+<p>In Documents, outside every project and the download, right-click and choose New Folder. Name it <code>git-practice</code>. If that name exists, choose a fresh name. <strong>Never empty the old folder.</strong></p>
+<p>Use the same language for both sample sentences. A terminal is a window where you type instructions to your computer. Open your system below. Try one line at a time, pressing Enter after each.</p>
+<details><summary>Windows: File Explorer</summary>
+<p>Open your new folder. Turn on both View → Show → Hidden items and File name extensions. Older versions have checkboxes on the View tab. If you see anything in this folder, use a different empty one.</p>
+<p>Press Alt + D to select the <strong>address bar</strong>, not the search box. Type <code>powershell</code> and press Enter. In that new window type:</p>
+<code class="cmd">Get-Location</code>
+<p>Check the full location matches the new folder. Type <code>Get-ChildItem -Force</code>. No files should be listed.</p>
+</details>
+<details><summary>Mac: Finder</summary>
+<p>Open your new folder. If hidden files are not shown, use Command + Shift + period to toggle them. In Finder use View → Show Path Bar, then Control-click the new folder in the bottom path bar and choose Open in Terminal. If unavailable, press Command + Space, find Terminal and open it. Only for this second method, type <code>cd</code> followed by one space. Drag the new folder from Finder into Terminal. Press Return.</p>
+<code class="cmd">pwd</code>
+<p>Check the full location. Type <code>ls -A</code>. Expect no output. Even if you only see .DS_Store, keep it and use another empty folder.</p>
+</details>
+<details><summary>Linux: file manager</summary>
+<p>Open your new folder. Show hidden files (often Ctrl + H). Right-click the empty space and choose Open in Terminal. If unavailable, open a terminal, type <code>cd</code> plus a space, drag in the new folder and press Enter.</p>
+<code class="cmd">pwd</code>
+<p>Check the full location, then type <code>ls -A</code>. Expect no output.</p>
+</details>
+<p>Wrong location, unexpected files or unsure? Stop here. Do not paste another command or close an editor with unsaved work.</p>
+<details><summary>2. Check that it is safe to practice here</summary>
+<code class="cmd">git --version</code>
+<p>Expect <code>git version</code> and a number. Command not found? Return to the simulation until you can install Git with permission.</p>
+<code class="cmd">git rev-parse --show-toplevel</code>
+<p>This time only, expect <code>not a git repository</code>. If you see another path or error, stop. Only in the confirmed empty folder, run one line at a time:</p>
+<code class="cmd">git init</code><code class="cmd">git status</code>
+<p>There should be no commits and no project files. Otherwise stop. Set a fictional name and email for this new practice folder only:</p>
+<code class="cmd">git config --local user.name "Practice"</code><code class="cmd">git config --local user.email "practice@example.invalid"</code>
+</details>
+<details><summary>3. Save a working version</summary>
+<p>In the practice folder create <code>practice.txt</code> with just this line: <strong>Help request sent</strong> (no punctuation). Save as UTF-8 plain text. In Windows Notepad, use Save As → All files. In Mac TextEdit use Format → Make Plain Text. Check for a doubled .txt or .rtf extension before continuing.</p>
+<code class="cmd">git status --short --untracked-files=all --ignored</code>
+<p>Expect only <code>?? practice.txt</code>. Select this file and review what you are about to save:</p>
+<code class="cmd">git add -- practice.txt</code><code class="cmd">git --no-pager diff --cached</code>
+<p>Only this one file and the correct new line? Record the first version.</p>
+<code class="cmd">git commit -m "Save working request"</code>
+<p>Look for a new commit ID and title. If the commit fails or the result is unclear, stop here and keep the file.</p>
+</details>
+<details><summary>4. Break one line and compare</summary>
+<p>Replace the line with <strong>Help request failed</strong> and save.</p>
+<code class="cmd">git --no-pager diff -- practice.txt</code>
+<p>Find the old line after minus and the new one after plus. No change? Check the save, filename and folder. Then run these one at a time:</p>
+<code class="cmd">git add -- practice.txt</code><code class="cmd">git --no-pager diff --cached</code>
+<p>Continue only if the change is exactly the broken line you intended.</p>
+<code class="cmd">git commit -m "Break request in practice"</code>
+<p>Look for a new commit ID and title. If the commit fails or the result is unclear, stop here and keep the file.</p>
+</details>
+<details><summary>5. Identify and undo the broken change</summary>
+<code class="cmd">git rev-parse --show-toplevel</code>
+<p>Check that this path points to the exact practice folder you started in. Stop if it differs, shows an error or is unclear.</p>
+<code class="cmd">git --no-pager log -2 --oneline</code>
+<code class="cmd">git --no-pager show HEAD~1:practice.txt</code><code class="cmd">git status --short --untracked-files=all --ignored</code>
+<p>Is the newest entry (HEAD) the broken one you just saved? Is the previous one (HEAD~1) “Help request sent”? Was the last command silent?</p>
+<p><strong>Only in this separate practice folder, if all checks match and there is no unsaved work or anyone else’s work</strong>, run the following. It adds an opposite change and keeps the history. Stop on any conflict.</p>
+<code class="cmd">git revert --no-edit HEAD</code>
+</details>
+<details><summary>6. Did it really come back?</summary>
+<p>Reopen <code>practice.txt</code> from disk. Do not overwrite it with a stale editor window. Look for “Help request sent”. Then check:</p>
+<code class="cmd">git --no-pager log -3 --oneline</code><code class="cmd">git status --short --untracked-files=all --ignored</code><code class="cmd">git --no-pager diff HEAD~2 HEAD -- practice.txt</code>
+<p>Expect three entries and then two silent commands. Why is the second change still in the history? This was guided practice. Use a different sentence in a new empty folder and explain what changed without prompts to demonstrate independent recovery.</p>
+</details>
+<a href="#start">Back to practice</a>
+</article>
 </main>
 <script>
 'use strict';
-const lessons=[
- {title:'先找練習的地方', question:'你打開的資料夾裡，已經有你做了一半的作品。下一步？',
-  choices:[['先把這裡清空','停。裡面有你的作品。什麼都不刪，另開新的空資料夾。'],['另開一個全新的空資料夾','對。先把練習和真正的作品分開。']], right:1},
- {title:'先留一張好的存檔', question:'卡片寫著「求助可以送出」。還沒改之前，先做什麼？',
-  choices:[['把這句存成第一版','對。第一版像一張照片，日後可以拿來比。'],['先改壞，再看看','還沒有一張好的存檔。先保存原句，才有東西可比較。']], right:0},
- {title:'看清改了哪一句', question:'舊版是「求助可以送出」，新版是「求助無法送出」。哪一句是 AI 新加的？',
-  choices:[['求助可以送出','那是舊的。先讀新版，再找哪個字改變意思。'],['求助無法送出','對。「無法」改變了結果，現在知道要撤回哪筆。']], right:1},
- {title:'還有沒存好的字', question:'你想救回原句，但另一段筆記還沒存好。現在可以直接復原嗎？',
-  choices:[['不行，先另存並重開確認','對。先讓沒存好的內容也找得回來，再做下一步。'],['可以，有分支就不用存','停。分支沒有保存編輯器裡沒存好的字。先另存，重開確認。']], right:0},
- {title:'親眼確認救回來', question:'這個模擬的復原已完成。要看到什麼，才能說句子真的回來？',
-  choices:[['AI 說好了，就算完成','還要親眼看。重開檔案，確認出現原句。'],['重開看到「求助可以送出」','對。重開才知道檔案真的恢復；錯誤紀錄仍可保留。']], right:1}
+// Each pair is [Traditional Chinese, English]. Switching language repaints the
+// same state; neither the practice nor the rescue lab reads files or uses Git.
+const lessons = [
+  {title:['先找練習的地方','Find a safe place to practice'],
+   question:['你打開的資料夾裡，已經有你做了一半的作品。下一步？','You open a folder and find an unfinished project. What now?'],
+   choices:[
+    [['先把這裡清空','Empty this folder'],['停。裡面有你的作品。什麼都不刪，另開新的空資料夾。','Stop. Keep every file. Create a new, empty folder elsewhere.']],
+    [['另開一個全新的空資料夾','Make a new empty folder'],['對。練習和真的作品要分開。','Right. Keep practice separate from real work.']]
+   ], right:1},
+  {title:['留一個好的存檔','Keep a working version'],
+   question:['卡片寫著「求助可以送出」。改它之前，要先做什麼？','Your card says “Help request sent”. What do you do before changing it?'],
+   choices:[
+    [['把這句存成第一版','Save this as version 1'],['對。之後就有一個好的版本可以比較。','Now you have a working version to compare.']],
+    [['改壞再說','Break it first'],['先記錄原句，才知道舊版寫了什麼。','Save the original line first so you can check it later.']]
+   ], right:0},
+  {title:['讀出哪裡改了','Spot the change'],
+   question:['舊版「求助可以送出」變成新版「求助無法送出」。哪一句是新加的？','“Help request sent” became “Help request failed”. Which is new?'],
+   choices:[
+    [['求助可以送出','Help request sent'],['這是舊句。找新版裡表示出錯的字。','That was the old line. Look for the mistake.']],
+    [['求助無法送出','Help request failed'],['對。「無法」改變了結果。','Correct. “Failed” changes the outcome.']]
+   ], right:1},
+  {title:['筆記還沒存好','A note is still unsaved'],
+   question:['要救回原句，另一份筆記卻還沒存。先做什麼？','You want the old line back, but another note is unsaved. What comes first?'],
+   choices:[
+    [['把筆記另存成新檔，打開副本核對','Save a separate copy and open it to check'],['對。「另存新檔」要選另一個位置與新名字，重開確認文字都在。','Right. Use Save As, choose another location and a new name, then reopen and check the words.']],
+    [['直接復原，反正有存過第一版','Undo now. Version 1 was saved'],['第一版裡沒有你剛打的筆記。先用「另存新檔」，不要蓋掉舊檔。','The note is not in version 1. Save a separate copy.']]
+   ], right:0},
+  {title:['確認原句回來了','Check that the old line is back'],
+   question:['畫面顯示復原完成。你還要看到什麼？','The screen says recovery finished. What else do you need?'],
+   choices:[
+    [['AI 說好了，就算完成','The AI saying it is done'],['它可能看錯。重新打開檔案，親眼確認原句。','Reopen the file. Read the line yourself.']],
+    [['重開檔案，看到「求助可以送出」','Reopen the file and see “Help request sent”'],['對。要核對實際內容，不能只看成功訊息。','Yes. Verify the content, not just a success message.']]
+   ], right:1}
 ];
+const actions = {
+  save:['把未存筆記另存為「副本」','Save the unsaved note as a separate copy'],
+  check:['打開筆記副本檢查','Open and check the note copy'],
+  undo:['撤銷第 2 版的改動，新增一版','Undo the change in version 2 with a new version'],
+  first:['撤銷第 1 版的改動','Undo the change in version 1'],
+  reopen:['從磁碟重新打開音樂卡','Reopen the music card from disk'],
+  erase:['刪掉第 2 版的紀錄','Erase version 2 from history'],
+  works:['音樂可以播放','Music plays'],
+  broken:['音樂無法播放','Music will not play']
+};
+// Keep the action menu stable through the first four operations. Only disable
+// an action once completed; refusing an action never mutates the mock files.
+const menu=['undo','reopen','check','save','first','erase'];
+const sequence=['save','check','undo','reopen','works'];
+const notes=[
+  ['清單：「明天加鼓聲」還沒存。','Draft: “Add drums tomorrow” is unsaved.'],
+  ['筆記副本已存，還沒讀回。','Copy saved, not yet checked.'],
+  ['打開副本看到：「明天加鼓聲」。','The copy says “Add drums tomorrow”.'],
+  ['副本已核對。舊畫面還停在第 2 版。','Copy checked. Your editor is still showing version 2.'],
+  ['從磁碟讀到：「音樂可以播放」。','Read from disk: “Music plays”.']
+];
+const hints=[
+  ['新打的筆記不在任何版本裡。先另存一份。','Your new note is not in any version. Save a copy first.'],
+  ['存了不等於能打開。先讀讀副本裡的字。','Saving is not proof. Read the copy before changing anything.'],
+  ['第 1 版是好的。保留紀錄，用一筆新改動抵銷第 2 版。','Version 1 worked. Keep the history and reverse the second change with a new one.'],
+  ['別相信舊畫面。從磁碟重新讀一次。','Reopen the file. The editor may be out of date.'],
+  ['請讀「從磁碟讀到」那一行，不是第 2 版。','Read the line marked “Read from disk”, not version 2.']
+];
+// A rapid second tap can land on a different button after the screen changes.
+// WebKit may report touch-generated clicks as mouse clicks. Only protect the
+// other quiz choice, final readback and restart controls. Never delay keyboard activation or Next
+// between quiz questions.
+let lastChoice=null;
+document.addEventListener('click',event=>{
+  const prior=lastChoice;
+  lastChoice=null;
+  const button=event.target.closest('button, a');
+  if(!button || !event.detail)return;
+  const quizChoice=screen==='quiz' && button.parentElement===el('choices');
+  // A second WebKit touch near a replaced control can be retargeted about
+  // 15 CSS pixels away. Allow that drift only as the readback panel opens.
+  const radius=prior && prior.action==='reopen' ? 22 : 6;
+  if(prior && ((quizChoice && prior.index===index && prior.button!==button) ||
+              (screen==='done' && ['restart','next','desktop'].includes(button.id)) ||
+              (prior.action==='reopen' && prior.button!==button && (button.id==='desktop' || button.parentElement===el('choices')))) &&
+      event.timeStamp-prior.time<320 &&
+      Math.abs(event.clientX-prior.x)<radius && Math.abs(event.clientY-prior.y)<radius){
+    // Keep the original timestamp: a third tap in this same gesture should
+    // be harmless without extending the interval for a deliberate replay.
+    lastChoice=prior;
+    event.preventDefault();event.stopImmediatePropagation();return;
+  }
+  if(quizChoice || (screen==='lab' && ['works','reopen'].includes(button.dataset.action))){
+    lastChoice={button,index,action:button.dataset.action,time:event.timeStamp,x:event.clientX,y:event.clientY};
+  }
+},true);
 const el=id=>document.getElementById(id);
-let index=0,passed=false;
-function show(moveFocus=true){
- const item=lessons[index]; passed=false;
- el('step').textContent='第 '+(index+1)+' 關，共 '+lessons.length+' 關';
- el('heading').textContent=item.title;el('question').textContent=item.question;
- el('choices').replaceChildren();el('feedback').textContent=''; delete el('feedback').dataset.kind;
- el('next').hidden=true;el('restart').hidden=true;
- item.choices.forEach(([label,reply], i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=label;
-  b.addEventListener('click',()=>{
-   if(passed)return;
-   el('feedback').textContent=reply;
-   if(i!==item.right){
-    b.dataset.retry='';el('feedback').dataset.kind='retry';
-    if(!b.querySelector('.choice-mark')){
-     const mark=document.createElement('span');
-     mark.className='choice-mark';mark.textContent='這個做法先不要';
-     b.append(mark);
-    }
+let english=['#desktop-en','#en'].includes(location.hash);
+let screen='quiz', index=0, passed=false, lab=0, retryID=null;
+const wrong=new Set();
+const tr=pair=>pair[english?1:0];
+const set=(id,pair)=>{el(id).textContent=tr(pair);};
+// Keep feedback visible without scrolling the keyboard focus out of view.
+function revealAnswer(target){
+  const status=el('feedback');
+  status.scrollIntoView({block:'nearest'});
+  if(target){
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
     return;
-   }
-   passed=true;el('feedback').dataset.kind='pass';
-   for(const c of el('choices').children)c.disabled=true;
-   el('next').textContent=index===lessons.length-1?'看練習結果':'下一關';
-   el('next').hidden=false;el('next').focus();
-  });
-  el('choices').append(b);
- });
- if(moveFocus)el('heading').focus();
+  }
+  const rect=document.activeElement.getBoundingClientRect();
+  if(rect.top<0 || rect.bottom>window.innerHeight || document.activeElement===document.body){
+    status.focus({preventScroll:true});
+  }
 }
-el('next').addEventListener('click',()=>{
- if(!passed)return;
- if(index<lessons.length-1){index++;show();return;}
- passed=false;el('step').textContent='五關完成 · 模擬';
- el('heading').textContent='你完成了模擬';
- el('question').textContent='你完成了「先存好、看差異、再驗證」的模擬，還沒有操作真正的 Git。想自己做時，回到解壓後的資料夾，打開「第一次跟著做.md」，只做第一步。';
- el('choices').replaceChildren();el('feedback').textContent='';el('next').hidden=true;el('restart').hidden=false;el('heading').focus();
+function line(parent,tag,text){
+  const item=document.createElement(tag);item.textContent=text;parent.append(item);return item;
+}
+function option(id,label,handler,done=false){
+  const button=line(el('choices'),'button',tr(label));
+  button.type='button';button.dataset.action=String(id);button.disabled=done;
+  if(done && screen==='lab')line(button,'span',tr(['已完成','Done'])).className='choice-mark';
+  if(wrong.has(id))mark(button);
+  button.addEventListener('click',()=>handler(id,button));
+}
+function mark(button){
+  button.dataset.retry='';
+  if(!button.querySelector('.choice-mark')){
+    line(button,'span',tr(['現在先不要','Not yet'])).className='choice-mark';
+  }
+}
+function hint(){
+  return screen==='quiz'?lessons[index].choices[retryID][1]:hints[lab];
+}
+function feedback(pair,kind){
+  set('feedback',pair);el('feedback').dataset.kind=kind;
+}
+function reject(id,button){
+  wrong.add(id);retryID=id;mark(button);feedback(hint(),'retry');
+  el('retry').hidden=false;revealAnswer();
+}
+function choose(id,button){
+  if(passed)return;
+  const item=lessons[index];
+  if(id!==item.right){reject(id,button);return;}
+  passed=true;retryID=null;
+  feedback(item.choices[id][1],'pass');
+  for(const b of el('choices').children)b.disabled=true;
+  el('retry').hidden=true;el('next').hidden=false;revealAnswer(el('next'));
+}
+function clearAttempt(){
+  wrong.clear();retryID=null;passed=false;
+}
+function operate(id,button){
+  if(id!==sequence[lab]){reject(id,button);return;}
+  lab++;clearAttempt();
+  if(lab===sequence.length)screen='done';
+  draw();
+}
+function record(){
+  const box=el('record');box.hidden=false;
+  line(box,'p',tr(notes[Math.min(lab,4)]));
+  const history=line(box,'ol','');
+  line(history,'li',tr(actions.works));line(history,'li',tr(actions.broken));
+  if(lab>=3)line(history,'li',tr(['已抵銷第 2 版，歷史保留','Version 2 reversed; history kept']));
+}
+function draw(moveFocus=true){
+  document.documentElement.lang=english?'en':'zh-Hant';
+  document.title=tr(['救回改壞的一行｜Git 離線練習','Rescue one broken line | Offline Git practice']);
+  set('switch',['English','繁體中文']);el('switch').lang=english?'zh-Hant':'en';
+  set('tag',['離線模擬 · 不動真檔案','Offline practice · No file access']);
+  set('title',['救回改壞的一行','Rescue one broken line']);
+  set('intro',['AI 改錯了字，你來救。先玩五關，再換一個例子動手試。不用登入或打指令。','AI broke a line. You fix it. Five quick questions, then a hands-on simulation. No login or commands.']);
+  set('retry',['再試一次，回到選項','Try again: return to choices']);
+  set('restart',['從第一關重玩','Restart from question 1']);
+  set('desktop',['在電腦上跟著做：先建空資料夾','On a computer: create a new folder']);
+  el('desktop').href=english?'#desktop-en':'#desktop-zh';
+  el('choices').replaceChildren();el('record').replaceChildren();
+  for(const id of ['record','retry','next','restart'])el(id).hidden=true;
+  el('feedback').textContent='';delete el('feedback').dataset.kind;
+  el('heading').setAttribute('aria-describedby',screen==='lab'?'step question record':'step question');
+  if(screen==='quiz'){
+    const item=lessons[index];
+    set('step',['第 '+(index+1)+' 關，共 '+lessons.length+' 關','Question '+(index+1)+' of '+lessons.length]);
+    set('heading',item.title);set('question',item.question);
+    item.choices.forEach(([label],i)=>option(i,label,choose,passed));
+    set('next',index===lessons.length-1?['看練習結果','See results']:['下一關','Next question']);
+    if(passed){feedback(item.choices[item.right][1],'pass');el('next').hidden=false;}
+  }else if(screen==='result'){
+    set('step',['五關完成 · 模擬','Five questions complete · Simulation']);
+    set('heading',['換你救一次','Now try a rescue']);
+    set('question',['剛才是選答案。接下來用一張音樂卡，自己安排動作。這兩輪都不是真正的 Git。','You picked answers. Now choose the order of actions on a music card. Both rounds are simulations, not real Git.']);
+    set('next',['再救一次，換一題','Try the music rescue']);el('next').hidden=false;el('restart').hidden=false;
+  }else if(screen==='lab'){
+    set('step',['音樂卡 · 模擬操作 '+(lab+1)+' / 5','Music card · Simulation '+(lab+1)+' / 5']);
+    set('heading',lab===4?['打開後看到哪句？','What did the reopened file say?']:['救回音樂卡，也保住筆記','Rescue the card and keep your note']);
+    set('question',lab===4?['選出你剛從磁碟讀到的字。','Select the line you just read from disk.']:['一開始只有你自己的兩筆練習紀錄。下一個動作是什麼？','You started with two practice versions of your own. What will you do next?']);
+    record();
+    const available=lab===4?['broken','works']:menu;
+    available.forEach(id=>option(id,actions[id],operate,sequence.slice(0,lab).includes(id)));
+  }else{
+    set('step',['音樂卡 · 模擬完成','Music card · Simulation complete']);
+    set('heading',['兩份內容都找得回來','You recovered both items']);
+    set('question',['筆記讀回了，卡片也恢復了。第 2 版還在，因為第 3 版只抵銷改動。下一步才是真正的 Git 練習。','You read the note and restored the card. Version 2 is still there because version 3 reversed its change. Real Git practice is next.']);
+    record();set('next',['重玩音樂卡','Replay the music rescue']);el('next').hidden=false;el('restart').hidden=false;
+  }
+  if(retryID!==null){feedback(hint(),'retry');el('retry').hidden=false;}
+  if(moveFocus){el('heading').focus();el('step').scrollIntoView({block:'start'});}
+}
+// A held Enter can otherwise answer a question and activate the newly
+// focused Next button. Keep the first press and all separate activations.
+el('game').addEventListener('keydown', event=>{
+  if(event.repeat && (event.key==='Enter' || event.key===' ') &&
+     event.target.matches('button'))event.preventDefault();
 });
-el('restart').addEventListener('click',()=>{index=0;show();});
-el('game').hidden=false;show(false);
+el('retry').addEventListener('click',()=>{
+  const buttons=[...el('choices').children].filter(b=>!b.disabled);
+  const target=buttons.find(b=>!b.hasAttribute('data-retry'))||buttons[0];
+  if(target)target.focus();
+});
+el('next').addEventListener('click',()=>{
+  if(screen==='quiz'&&passed){
+    if(index===lessons.length-1)screen='result';else index++;
+  }else if(screen==='result'||screen==='done'){screen='lab';lab=0;}
+  else return;
+  clearAttempt();draw();
+});
+el('restart').addEventListener('click',()=>{screen='quiz';index=0;lab=0;clearAttempt();draw();});
+el('switch').addEventListener('click',()=>{
+  english=!english;
+  if(location.hash.startsWith('#desktop-') || location.hash==='#en')location.hash='start';
+  draw(false);
+});
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#en'){english=true;draw(false);return;}
+  if(['#desktop-zh','#desktop-en'].includes(location.hash)){
+    english=location.hash==='#desktop-en';draw(false);
+    const article=el(location.hash.slice(1));article.focus();article.scrollIntoView();
+  }
+});
+el('game').hidden=false;el('switch').hidden=false;draw(false);
 </script>
 </body>
 </html>

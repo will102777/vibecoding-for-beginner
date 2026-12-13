@@ -1,28 +1,32 @@
-# 發佈前清單｜新手防呆候選版
+# 雙語候選版驗收｜Bilingual release checks
 
-## 先說清楚這個專案
+這是教練，不是權限管理器。可以先練一次、換題檢查，再到獨立資料夾使用真正的 Git。第一輪或第二輪成功，都不能代替本人獨立操作，也不代表原本的專案已經安全。
 
-當 AI 把作品改壞，第一次寫程式的人也能找到哪裡變了、保住沒存的工作，再親手驗回正確版本。這是繁體中文 Agent Skill，不是接管專案或強制執行規則的工具。離線五關是模擬；要宣稱使用者能獨立操作，還要換題驗一次。
+This is a coach, not an enforcement system. A correct answer, a simulated rescue, a matching Git history and independent recovery are **four different observations**. None of them establishes that a real project is safe to edit.
 
-## 基準
+## 這次改了什麼？ What changed?
 
-以原 GitHub `main` 的 `7fe01c235328ac8902f0ef32da4cbfe4888c64ee` 為基準。完整包供解壓試用；`.patch` 則供 Git，勿直接用 ZIP 覆蓋有改動的工作區。推送前應重新核對遠端基準；若已變動，先比對差異，勿重設或強制推送。
-
-## 目前的證據與未驗證範圍
-
-| 項目 | 目前狀態 |
+| 原本 / Before | 現在怎麼重測 / What to verify now |
 | --- | --- |
-| Linux／Python 3.12、3.13 | 解壓後各跑 41 項套件測試。包括文件預覽、路徑、Git 練習和教案資料。 |
-| Chromium 離線模擬 | 320、390、1280 像素。每關都試錯與答對，最後重開。測了觸控、鍵盤與離線請求。非 iPhone Safari 實機。 |
-| Codex | 原改版在隔離 Linux 專案能列出 Skill。未驗此候選版在 Windows/macOS 的完整操作或模型自動觸發。 |
-| 不同平台 | CI 有 Linux、Windows、macOS。候選分支尚未推送，不使用原版綠燈替代新版成績。 |
-| 九歲讀者或真人 | 只有獨立文字走查與自動測試，無兒童實測。要證明效果，需實際觀察初學者從選入口到換題重做。 |
-| GitHub Pages 或外部服務 | 沒有部署。HTML 下載後可用瀏覽器開，不需要伺服器、登入或 API。 |
+| 從候選版下載卻拿到主分支。 A fixed archive link left the branch. | 在目前分支根目錄用 Code → Download ZIP，核對解壓後有語言按鈕。 For reproducible tests record the exact commit and use its archive. |
+| 五關後只能重玩。 Only replay after the quiz. | 不看解答，保住未存筆記、還原音樂卡、重開確認。 Check that version 2 is still visible after the rescue. |
+| 縮小畫面可能看不到答錯原因。 Feedback could disappear below the fold. | 320 × 480 下答錯、再試、答對；檢查提示、焦點、下一步。 Repeat with enlarged text and keyboard only. |
+| 手機連點可能誤重玩。 A second tap could erase the result. | 在最後答案同位置快點兩下，確認結果保留。 Choose replay deliberately; check that keyboard activation still works. |
+| 只有中文例句通過檢查。 Chinese-only sample. | 以同一語言從頭練到尾，英文加 `--lang en`。 Use both languages separately. Mixing them within one history must not pass. |
 
-## 發佈節奏
+## 證據與限制 / Evidence and limits
 
-1. **可以先上傳分支、開 PR。** 對照目前遠端的 `main`，在乾淨 clone／分支套補丁。檢查變更，先不要合併。用 GitHub 網頁檢查 README 預覽和語系檔名。
-2. **三個 OS 的檢查都過才併。** 在 Windows 另用一般使用者帳戶從 ZIP 解壓，開啟 `practice.html`，驗一次「答錯不前進」與使用 Codex 讀取完整技能。至少找一位剛接觸 Git 的使用者走「錯資料夾 → 改走安全路線 → 自己驗原句」。以實際證據填上驗證紀錄；沒驗證的人群不要寫成保證。
-3. **併完再打 tag 和 Release。** 首個改善版可考慮 `v0.2.0`（依你的版號策略）；Release 提供下載 ZIP，列清哪些已驗、哪些沒驗。公開安全問題的處理參照[安全通報](../SECURITY.md)。
+2026-12-13 本機候選版。對照基準為 `a132cdce0cdc23b70039291b18d0ba0b3a94d05a`；[舊版 CI](https://github.com/will102777/vibecoding-for-beginner/actions/runs/49106438667) 結果只算舊版。新版請看[對應提交的 Checks](https://github.com/will102777/vibecoding-for-beginner/actions/workflows/check.yml)。
 
-PR 說明建議：提領讀者前三步（下載、開離線練習、讀第一步）；列出 Git 誤判、路徑提示、筆數假通過三個前後對照；附測試範圍，別只寫「全面優化」。詳細舊稽核紀錄可看[逐項變更](audit-fixes.md)，其數字指當時批次。
+- Linux：從根目錄跑 `python -B -m unittest discover -s tests -v`。原本 41 項；雙語版 52 項在本機 Python 3.12 與 3.13 都通過。 These include real disposable Git repositories, note preservation, packaged references and blind rubric separation. Tests need Git and Python 3.10+, not a live model.
+- 本機瀏覽器另驗，非上述 CI。測試的 `practice.html` SHA-256 為 `3198107ac7bf019d1830b0e062713e0db3970600bf4dc7ef53a450d1c603d1ae`。 Chromium, Firefox and WebKit on Linux each completed both language paths at 320×480, 390×844, 844×390 and 1280×720. Both desktop guides were reachable without JavaScript. These are scripted observations, not physical iPhone, screen-reader or learner trials.
+- 對照：音樂卡完成後同座標連點，早期原型在 Chromium 的兩語系 × 五種尺寸均誤重玩。新版在相同十組完成頁連點三下仍保留結果。 This fixes a reproduced gesture issue; it is not a guarantee about all devices.
+- 有測試技能清單辨識，不代表每個模型都能正確選用。升級後請完整重啟 Codex，技能清單即使顯示已載入，也可能仍保留舊版。沒有架設公開試玩站、追蹤碼或使用者成效統計。 Restart Codex after an upgrade; a listed skill can still be cached. Skill discovery is not proof of coaching quality. No child or beginner success rate is claimed.
+
+## 發布前 / Before merging
+
+1. 核對 PR 的確切提交和 Linux、Windows、macOS 三組結果。 Check the archive against that commit. Never unpack onto a project with pending changes.
+2. 請新手用假資料獨立試一次，記錄哪一步需要別人提醒。 Ask a volunteer to try a new example in a disposable folder. Distinguish “saw it”, “followed along” and “did it unaided”. Skip private paths and account information.
+3. 先確認雙語說明、練習和安裝，再評估合併或發版。 Confirm both README routes, open the offline practice and verify skill discovery in a clean test project. Keep release, hosting and promotion separate decisions.
+
+References: [GitHub source archives](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) · [Git revert](https://git-scm.com/docs/git-revert) · [Accessible status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).

@@ -1,11 +1,15 @@
 ---
 name: vibecoding-for-beginner
-description: 陪新手用 AI 規劃、接手、搶救或維護程式專案，練習 Git 存版與復原，逐步驗收改動。適合「第一次用 AI 做 App」「AI 改壞了怎麼救」「接著上次帶我做」等教練式協作。Use for beginner vibe coding coaching and guided project recovery. 一般程式問答或未要求教學的日常開發不必啟用。
+description: 新手 AI 寫程式教練：規劃第一版、讀 Git 差異、救回改壞的版本。Coach beginners in English or Traditional Chinese through vibe coding, Git recovery, reviewing AI changes, takeover and maintenance. Use for guided projects, not ordinary programming questions or unrequested coaching.
 ---
 
-# vibecoding for beginner
+# Vibe Coding for Beginners
+
+**English or 繁體中文:** Match the learner’s language. If unclear, default to Traditional Chinese. For English, start with the [English guide](references/en/quick-start.md) and use its linked English lessons and templates when needed. Use `--lang en` for both English helpers. Keep every scope, recovery, privacy and evidence requirement below in either language. A bare “done” is not proof. Ask for just a fictional folder name or the last non-private part of its path. A completed practice exercise never proves the actual project has a protected, comparable starting point.
 
 跟著學員的語言與程度，一次教一件現在用得上的事。先讓他看到改動影響哪一步，再讓他親手證明結果。第一次用終端機時，不給一整串。先問手機或電腦；不方便操作就只做模擬，別標成會用。要動手時，每次給一個畫面或一行指令、正常應看到什麼、看不到時只做哪一步。位置不對、已有檔案或未存內容就先停，不叫學員清空或重設。精簡呈現當下需要的內容。這是一套協作流程，無法攔截外部編輯或保證工具自動載入。
+
+只說「好了」時，不當成驗證。核對位置只問虛構練習資料夾的名稱或非私人的路徑末尾，不要完整私人路徑。練習通過仍要明說：實際作品另查工作區與可比較的起點。
 
 ## 從現況接續
 
