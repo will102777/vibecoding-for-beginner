@@ -8,6 +8,7 @@ body{font:1.15rem/1.65 system-ui,sans-serif;color:#142725;background:#f7faf9;mar
 button{font:inherit;border:2px solid #0c6054;background:#fff;color:#093e36;border-radius:.45rem;padding:.45rem .8rem;min-height:44px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a63800;outline-offset:3px} output{font-weight:bold}
 nav a{display:inline-block;padding:.35rem .65rem;margin:.15rem .3rem .15rem 0;line-height:1.7;color:#093e36;border:1px solid #94aea8;border-radius:.35rem}
+blockquote{margin-inline:0;padding-inline-start:.8rem;border-inline-start:3px solid #94aea8}
 section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
 </style>
 <main>
@@ -17,11 +18,12 @@ section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
 <button type="button" data-add="zh-count">加 1</button> <output id="zh-count" aria-label="次數">0</output>
 <p><strong>第 2／3 階段：畫面已出現。</strong> 第 3 步還沒驗證：按兩次，確認從 0 變成 2。</p>
 <h2>第二部分：要學 Git 嗎？</h2>
-<p>可現在學，也可以學到一半再跳過。沒學的部分不會算成已完成。</p>
-<nav aria-label="Git 選項"><a href="../../../practice.html#start">學 Git</a><a href="#continue-zh">先跳過，繼續作品</a></nav>
+<p>想學就自己操作；也可以現在交棒，或學到一半讓 Agent 接手。Agent 做的事不算成你已經學會。</p>
+<nav aria-label="Git 選項"><a href="../../../practice.html#start">學 Git</a><a href="#continue-zh">先跳過（讓 Agent 幫你完成）</a></nav>
 <p>只複製了技能資料夾？可用<a href="../references/git-vscode.md">技能內的 VS Code 教案</a>。</p>
-<details id="continue-zh"><summary>繼續作品的第一步</summary>
-<p>先做一個你看得到的改動：把計數按鈕的文字換成你想要的詞。用獨立副本修改，原檔留著；改完按兩次，確認還是 2。之後想練 Git，再回來選「學 Git」。</p></details>
+<details id="continue-zh"><summary>交給 Agent 的指令</summary>
+<p>這個離線頁面不會叫出 Agent，也沒有改檔。把下面這句貼到已開啟作品的 Agent：</p>
+<blockquote>先跳過 Git 教學。請你接手本機 Git，保留現有工作並核對還原點，不要推送。確認後回報保留了哪個版本，再繼續改作品。</blockquote></details>
 </section>
 <section lang="en" aria-labelledby="en">
 <h2 id="en">Make a button work</h2>
@@ -29,11 +31,12 @@ section+section{border-top:1px solid #a7bab6;margin-top:2rem;padding-top:1rem}
 <button type="button" data-add="en-count">Add 1</button> <output id="en-count" aria-label="Count">0</output>
 <p><strong>Stage 2 of 3: Preview visible.</strong> Stage 3 is not verified. Click twice and check that 0 becomes 2.</p>
 <h2>Part 2: Learn Git now?</h2>
-<p>You can start or skip at any point. Skipped practice is not marked complete.</p>
-<nav aria-label="Git options"><a href="../../../practice.html#en">Learn Git</a><a href="#continue-en">Skip for now and keep building</a></nav>
+<p>Choose to learn now or hand Git over to the agent at any point. Agent work does not count as learner practice.</p>
+<nav aria-label="Git options"><a href="../../../practice.html#en">Learn Git</a><a href="#continue-en">Skip for now (let the agent handle Git)</a></nav>
 <p>Installed just the skill? Use its <a href="../references/en/git-vscode.md">VS Code walkthrough</a>.</p>
-<details id="continue-en"><summary>Next step for your project</summary>
-<p>Make one visible change: rename the counter button in a separate copy and leave the original alone. Click twice to confirm it still reaches 2. Come back to “Learn Git” if you want to practice later.</p></details>
+<details id="continue-en"><summary>Message to hand Git to the agent</summary>
+<p>This offline page does not call an agent or edit files. Paste this into the agent already open in your project:</p>
+<blockquote>Skip the Git lesson and handle local Git for me. Preserve existing work and verify a recovery point. Do not push. Tell me what is recoverable, then continue building.</blockquote></details>
 </section>
 <noscript>這個玩具需要 JavaScript 才能計數。 JavaScript is needed to count.</noscript>
 </main>

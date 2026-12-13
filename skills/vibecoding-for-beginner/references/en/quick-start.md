@@ -13,7 +13,7 @@ Use a fictional example. If your chat cannot see files, supply the skill text an
 
 ## I just want to build a tiny thing today
 
-Pick one visible result. Use a separate empty scratch folder and fake data or open `assets/quick-demo.html` from the downloaded skill. Make one thing move, then verify it with one check. Skip IDs and formal forms. This is not a real-project edit. Protect the real baseline before moving the demo into it. At Part 2 offer “Learn Git” or “Skip for now.” Learners can skip mid-lesson; keep their practice work and record only what they actually did. If skipped, continue from a verified baseline or a separate editable copy. Take the [VS Code guide](git-vscode.md) or the terminal guide only if wanted.
+Pick one visible result. Use a separate empty scratch folder and fake data or open `assets/quick-demo.html` from the downloaded skill. Make one thing move, then verify it with one check. Skip IDs and formal forms. This is not a real-project edit. Protect the real baseline before moving the demo into it. At Part 2 offer “Learn Git” or “Skip for now (let the agent handle Git).” If learners hand off mid-lesson, keep their practice work and take care of permitted local Git steps for them. Verify the recovery point or use a separate copy before continuing; distinguish agent work from learner ability. Take the [VS Code guide](git-vscode.md) or the terminal guide only if wanted.
 
 “Stage 2 of 3: The preview opens. One check left. Click twice and see whether it reads 2.” Do not count an unobserved result as passed.
 
