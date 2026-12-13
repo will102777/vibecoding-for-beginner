@@ -1,0 +1,24 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Editor, OS and generated packages
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+dist/
+*.zip
+/evals/runs/

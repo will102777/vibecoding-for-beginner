@@ -1,0 +1,111 @@
+"""Exercise the public CLI against disposable local repositories."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+
+CHECK = Path(__file__).resolve().parents[1] / "skills/vibecoding-for-beginner/scripts/check_practice.py"
+ENV = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", PYTHONUTF8="1")
+
+
+def git(root, *args):
+    return subprocess.run(
+        ["git", "-C", str(root), *args], env=ENV, capture_output=True, check=True
+    ).stdout
+
+
+def snapshot(root):
+    return {
+        p.relative_to(root): (p.read_bytes(), p.stat().st_mtime_ns)
+        for p in root.rglob("*") if p.is_file()
+    }
+
+
+class PracticeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        temp = TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.template = Path(temp.name) / "template"
+        cls.template.mkdir()
+        git(cls.template, "init", "--template=")
+        git(cls.template, "config", "user.name", "Practice")
+        git(cls.template, "config", "user.email", "practice@example.invalid")
+        git(cls.template, "config", "core.autocrlf", "false")
+        for text in ["求助可以送出", "求助無法送出"]:
+            (cls.template / "practice.txt").write_text(text + "\n", encoding="utf-8")
+            git(cls.template, "add", "--", "practice.txt")
+            git(cls.template, "commit", "-m", text)
+        git(cls.template, "revert", "--no-edit", "HEAD")
+
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = shutil.copytree(self.template, Path(temp.name) / "我的 練習")
+        self.file = self.root / "practice.txt"
+
+    def verify(self, expected=1, directory=None):
+        before = snapshot(self.root)
+        result = subprocess.run(
+            [sys.executable, str(CHECK), str(directory or self.root)],
+            env={**ENV, "GIT_DIR": str(self.template / ".git")},
+            capture_output=True, encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, expected, result.stderr)
+        self.assertNotIn("PRIVATE", result.stdout + result.stderr)
+        self.assertNotIn(str(self.root), result.stdout + result.stderr)
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_exact_history_and_clean_files(self):
+        self.verify(expected=0)
+
+    def test_dirty_working_file_even_if_hidden_from_status(self):
+        git(self.root, "update-index", "--assume-unchanged", "practice.txt")
+        self.file.write_text("PRIVATE", encoding="utf-8")
+        self.verify()
+
+    def test_staged_change_even_when_working_copy_matches_head(self):
+        original = self.file.read_bytes()
+        self.file.write_text("PRIVATE", encoding="utf-8")
+        git(self.root, "add", "--", "practice.txt")
+        self.file.write_bytes(original)
+        self.verify()
+
+    def test_untracked_files(self):
+        (self.root / "PRIVATE.txt").touch()
+        self.verify()
+
+    def test_wrong_root(self):
+        self.verify(directory=self.root.parent)
+
+    def test_practice_nested_in_another_project(self):
+        git(self.root.parent, "init", "--template=")
+        self.verify()
+
+    def test_extra_commit(self):
+        git(self.root, "commit", "--allow-empty", "-m", "extra")
+        self.verify()
+
+    def test_failed_restore(self):
+        self.file.write_text("PRIVATE", encoding="utf-8")
+        git(self.root, "add", "--", "practice.txt")
+        git(self.root, "commit", "--amend", "--no-edit")
+        self.verify()
+
+    def test_directory_is_required(self):
+        for args in ([], [""], ["   "]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, str(CHECK), *args], env=ENV, cwd=self.root, capture_output=True
+                )
+                self.assertEqual(result.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

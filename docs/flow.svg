@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+  <title id="title">vibecoding for beginner</title>
+  <desc id="desc">A Git timeline shows three commits. A broken change is reversed, retaining the full history.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#89aca1" opacity=".24"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="310" rx="24" fill="#0c2629"/>
+  <rect x="646" width="554" height="310" rx="24" fill="url(#grid)"/>
+  <g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="bold">
+    <path d="m61 48 10 8-10 8m17 0h13" stroke="#b4f59a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="110" y="63" font-size="19" fill="#b4f59a" letter-spacing="2">AGENT SKILL</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="84" letter-spacing="-3">
+      <text x="54" y="152" fill="#fffbee">vibecoding</text>
+      <text x="54" y="242" fill="#b4f59a">for beginner</text>
+    </g>
+    <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M636 148h455" stroke="#91b0aa"/>
+      <path d="M717 148h44c58 0 44 74 102 74h60c58 0 44-74 102-74h44" stroke="#fcad78"/>
+      <path d="M717 148h44c58 0 44-74 102-74h60c58 0 44 74 102 74h44" stroke="#b4f59a" stroke-dasharray="7 12"/>
+      <circle cx="717" cy="148" r="28" fill="#0c2629" stroke="#b4f59a"/>
+      <circle cx="717" cy="148" r="9" fill="#b4f59a" stroke="none"/>
+      <circle cx="893" cy="222" r="26" fill="#0c2629" stroke="#fcad78"/>
+      <path d="m885 214 16 16m0-16-16 16" stroke="#fcad78"/>
+      <circle cx="1069" cy="148" r="37" fill="#b4f59a" stroke="#0c2629" stroke-width="10"/>
+      <path d="m1055 148 10 10 19-21" stroke="#0c2629" stroke-width="6"/>
+    </g>
+    <g text-anchor="middle" font-size="22" fill="#e4efe9">
+      <text x="717" y="207">save</text>
+      <text x="893" y="279" fill="#fcad78">break</text>
+      <text x="1069" y="214" fill="#b4f59a">recover</text>
+    </g>
+  </g>
+</svg>
