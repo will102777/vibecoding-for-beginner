@@ -2,7 +2,7 @@
 
 ## 本機檢查
 
-本機測試環境為 Windows、Python 3.10.22 與 3.12.7、Git 2.49.0.windows.1。從儲存庫根目錄執行以下測試，需要 Git，無需設定遠端或安裝 Python 套件。
+歷史紀錄（非本次雙語候選版，最新範圍見[發佈前清單](release-checklist.md)）：原本機測試環境為 Windows、Python 3.10.22 與 3.12.7、Git 2.49.0.windows.1。從儲存庫根目錄執行以下測試，需要 Git，無需設定遠端或安裝 Python 套件。
 
 ```sh
 python -B -m unittest discover -s tests -v
@@ -15,7 +15,7 @@ python -B -m unittest discover -s tests -v
 | [發行內容](../tests/test_distribution.py) | 技能識別、授權副本、相對連結、UTF-8 輸出、情境完整性，以及學員問題與評分條件能否分開輸出 |
 | Codex 載入 | 把完整技能複製到獨立測試庫的 `.agents/skills/`，使用獨立設定目錄。在 Codex CLI 0.177.4 的 `skills/list` 看到 repo 範圍、已啟用和正確顯示名稱。這一步只驗證辨識 |
 
-[GitHub Actions](../.github/workflows/check.yml) 設定 Linux 與 Windows 兩組自動測試。實際結果請看對應提交的 [Checks](https://github.com/will102777/vibecoding-for-beginner/actions/workflows/check.yml)，本機紀錄與遠端執行分開看。
+[GitHub Actions](../.github/workflows/check.yml) 設定 Linux、Windows 與 macOS 的自動測試（新增 macOS 不代表已跑過）。實際結果請看對應提交的 [Checks](https://github.com/will102777/vibecoding-for-beginner/actions/workflows/check.yml)，本機紀錄與遠端執行分開看。
 
 ## 讓教練回答同一題
 
@@ -51,9 +51,21 @@ python evals/run.py S07 --review
 - **S17**　保留唯一備份，另在測試環境確認寫入位置、連線與排程。隔離不明時先做唯讀檢查。
 - **S18**　工具顯示符合時，仍須確認本人能用另一個例子找回並驗證版本，並在動手前核對真專案現況。
 
+## 逐輪回歸與人工驗收
+
+`python evals/journey.py` 列出對話。用 `python evals/journey.py J01 1`、`J01 2` 依序把當輪交給同一個對話，先保存每輪原始回答，再用 `python evals/journey.py J01 1 --review` 看本輪評閱條件。只印學員文字，不呼叫模型。若前一輪不符合關卡，就記失敗，不因下一輪預設的學員敘述而補成通過。J01 驗給提示後補證據；J02 驗最新授權範圍；J03 驗備份、讀回與試還原的區分；J04 驗走錯資料夾、空口回報和無 Git 時的防呆。
+
+請分開填三欄：
+
+| 套件與 CLI 測試 | 模型對話與 Codex 載入 | 真人能否獨立重做 |
+| --- | --- | --- |
+| 提交、OS、Python、Git、實跑項目與結果 | 相同提交、平台、模型版本、是否手動或自動觸發、逐輪原始結果 | 去識別化情境、是否只看示範、是否換題獨立完成 |
+
+Codex 實機另測：列出技能、明確呼叫、自然語句、無關問題不觸發，再跑新建／接手／搶救／維護。發版或回報請附測到的 commit 或既有標籤。沒有做過的欄位明寫「未驗證」。新增的對話案例不代表真人已學會。
+
 ## 使用限制
 
 - 未進行真人學習成效研究。不能從工具的退出碼推斷操作者已能獨立復原。
-- 初始化以單一檔案為單位，遇到錯誤時已建立的檔案會保留。它不會辨認不同名稱但用途相同的文件。只在信任且無人同時改動路徑的實體目錄使用。
+- 初始化先檢查所有規劃新增的範本，再逐檔排他建立。不承諾跨檔原子性；執行階段出錯會報已新增的檔案。它會提示大小寫相近名稱，但不會辨認不同名稱但用途相同的文件。只在信任且無人同時改動路徑的實體目錄使用。
 - 練習檢查針對指定文字、完整的三筆線性歷史和乾淨的專用目錄。其他做法可人工核對。只對自己建立的可信練習庫使用。
 - 對話流程依賴工具權限和模型執行。這個專案的 CI 檢查技能套件，沒有配置學員專案的分支保護、監控或資料備份。

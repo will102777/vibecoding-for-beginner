@@ -9,3 +9,13 @@
 - [ ] 使用虛構資料，沒有私人日誌、金鑰或本機路徑
 
 尚未測到的部分及可能的影響
+
+## English
+
+Which learner problem does this fix? Describe before, after and what must stay unchanged.
+
+- [ ] List relevant tests and results, including both language paths.
+- [ ] Compare cases when coaching behavior changes.
+- [ ] Use fictional data without private logs, credentials or local paths.
+
+What remains untested and why does that matter?

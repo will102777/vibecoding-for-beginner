@@ -16,7 +16,7 @@ ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", PYTHONUTF8="1"
 
 def git(root, *args):
     return subprocess.run(
-        ["git", "-C", str(root), *args], env=ENV, capture_output=True, check=True
+        ["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0", "-C", str(root), *args], env=ENV, capture_output=True, check=True
     ).stdout
 
 
@@ -88,6 +88,11 @@ class PracticeTests(unittest.TestCase):
         git(self.root.parent, "init", "--template=")
         self.verify()
 
+    def test_empty_git_marker_does_not_make_practice_nested(self):
+        marker = self.root.parent / ".git"
+        marker.mkdir()
+        self.verify(expected=0)
+
     def test_extra_commit(self):
         git(self.root, "commit", "--allow-empty", "-m", "extra")
         self.verify()
@@ -97,6 +102,49 @@ class PracticeTests(unittest.TestCase):
         git(self.root, "add", "--", "practice.txt")
         git(self.root, "commit", "--amend", "--no-edit")
         self.verify()
+
+    def test_start_check_allows_empty_folder_without_writing(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "empty"
+            root.mkdir()
+            result = subprocess.run([sys.executable, str(CHECK), str(root), "--before-start"],
+                                    env=ENV, capture_output=True, encoding="utf-8", timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("沒有改檔", result.stdout)
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_start_check_rejects_empty_subfolder_of_real_project(self):
+        target = self.root / "empty"
+        target.mkdir()
+        result = subprocess.run([sys.executable, str(CHECK), target.name, "--before-start"],
+                                cwd=self.root, env=ENV, capture_output=True, encoding="utf-8", timeout=10)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("還在真專案裡", result.stderr)
+        self.assertEqual(list(target.iterdir()), [])
+
+    @unittest.skipIf(os.name == "nt", "local symbolic links may require Windows privileges")
+    def test_start_check_uses_the_real_location_after_an_alias(self):
+        target = self.root / "empty"
+        target.mkdir()
+        with TemporaryDirectory() as tmp:
+            alias = Path(tmp) / "other-name"
+            alias.symlink_to(target, target_is_directory=True)
+            result = subprocess.run([sys.executable, str(CHECK), str(alias), "--before-start"],
+                                    env=ENV, capture_output=True, encoding="utf-8", timeout=10)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("還在真專案裡", result.stderr)
+            self.assertEqual(list(target.iterdir()), [])
+
+    def test_start_check_preserves_existing_notes(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            file = root / "notes.txt"
+            file.write_text("keep this", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(CHECK), str(root), "--before-start"],
+                                    env=ENV, capture_output=True, encoding="utf-8", timeout=10)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("什麼都不要刪", result.stderr)
+            self.assertEqual(file.read_text(encoding="utf-8"), "keep this")
 
     def test_directory_is_required(self):
         for args in ([], [""], ["   "]):

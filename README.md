@@ -1,12 +1,45 @@
-![vibecoding for beginner • 用 Git 存一版、改壞一行、再把它救回來](docs/flow.svg)
+# Vibe Coding for Beginners｜AI 改壞程式怎麼救？
 
-# vibecoding for beginner
+**繁體中文** · [English →](docs/english.md) · [教練規則](skills/vibecoding-for-beginner/SKILL.md) · [MIT](LICENSE)
 
-給第一次用 AI 寫程式的人。這個繁體中文 Agent Skill 會陪你把「幫我做一個 App」縮成一條能親手驗收的流程，帶你讀懂 AI 改了哪幾行，並練習改壞後怎麼救回來。
+讓 AI 改一行不難。你能指出哪一行錯了，保住手上還沒存的作業，再把好的版本救回來嗎？
 
-[開始練 Git](skills/vibecoding-for-beginner/references/git-practice.md) · [看一段完整對話](skills/vibecoding-for-beginner/references/examples.md) · [查看 SKILL.md](skills/vibecoding-for-beginner/SKILL.md) · [English](docs/english.md) · [MIT](LICENSE)
+**先試這題，不用下載。** 你想練 Git，卻發現資料夾裡有昨天的作業。要清空它，還是另外建一個？
 
-## 先試一個問題
+<details>
+<summary>看答案，換一題</summary>
+
+另建一個空資料夾。原本的作業留著，練習和作品分開。
+
+再想想：AI 改壞了音樂播放功能，你的歌單筆記還沒存。先按復原，還是先保住筆記？
+
+**先保筆記。** 用「另存新檔」存到不同位置，再打開副本，親眼看到內容才繼續。Git 裡的舊版不會保留你剛打的字。這裡只是紙上練習，還不算會操作 Git。
+
+</details>
+
+## 先做出一個會動的東西
+
+**週末小玩具**：先用 10 分鐘試一個結果，這是目標、不保證時間。下載並解壓這個分支後，打開 `skills/vibecoding-for-beginner/assets/quick-demo.html`，按鈕按兩次應看到 2。也可請教練在全新的獨立資料夾做一張假資料畫面。不用先練五步 Git、不建帳號、不裝依賴，不碰真正作品。
+
+只做一個小功能時，記住**一個目標、一個驗收、一個可恢復起點**即可，不需四套編號（CR／AC／T／ADR）。進到第二部分，教練先問「學 Git／先跳過（讓 Agent 幫你完成）」。學到一半也能交棒。Agent 接手做本機版本檢查和必要的還原點，不把 Git 指令丟回給你。沒有 Git 時用確認能開的獨立副本，原件不動；不會自動推送。
+
+## 先玩，或直接動手
+
+- **在電腦玩**：在這份 README 所在的 GitHub 分支按 **Code → Download ZIP**。解壓縮，打開有 `README.md` 的那層，雙擊 `practice.html`。先過五關，再自己按順序救回一張音樂卡。全程離線，不碰你的檔案，不用帳號、指令或安裝套件。
+- **在手機讀**：用[第一次跟著做](第一次跟著做.md)先練判斷。若手機只顯示預覽，等到電腦上再玩。看到程式碼？不要在 GitHub 的檔案頁執行；從解壓後的資料夾用 Chrome、Edge 或 Firefox 開啟。
+- **想學真的 Git**：在練習畫面選「在電腦上跟著做」，從空資料夾走到重開驗證。也可選 [VS Code 原始檔控制五步](skills/vibecoding-for-beginner/references/git-vscode.md) 或 [終端機五步](skills/vibecoding-for-beginner/references/git-practice.md)。
+- **真的改壞了**：先別安裝、覆蓋或退版。把編輯器還沒存的文字另存到安全位置，重開核對。接著看[保全指引](skills/vibecoding-for-beginner/references/recovery.md)。
+
+<details>
+<summary>看練習畫面</summary>
+
+<img src="docs/practice-preview.png" alt="離線練習第一關：在有作業的資料夾裡，你會怎麼做？" width="390">
+
+</details>
+
+## 不只救檔，還要驗收 AI 的修改
+
+這是一份能放進 Codex 的雙語 Agent Skill。它會先問你第一版要做到什麼，再陪你讀 Git 差異、測一次正常和異常情況，最後把下一步留下來。[看一段完整對話](skills/vibecoding-for-beginner/references/examples.md)。
 
 > **你**　搜尋功能做好了，輸入「下廚」能找到兩筆。可以交了嗎？
 >
@@ -17,27 +50,24 @@
 | 預期筆數 | 5 | 2 | 0 | 5 |
 | 這次演練 | 5 | 2 | 0 | **2 ✗** |
 
-這是假資料示例。清空後，依序比較**原始列表、篩選結果、畫面**。原始資料只剩兩筆，就先查有沒有覆寫列表。原始五筆、篩選只剩兩筆，就查篩選條件。前兩者都有五筆、畫面卻只有兩筆，才優先查畫面更新。
+這是假資料示例。真正驗收還要比對出現的是哪幾筆、有沒有重複，不能只比數量。清空後，依序比較**原始列表、篩選結果、畫面**。原始資料只剩兩筆，就先查有沒有覆寫列表。原始五筆、篩選只剩兩筆，就查篩選條件。前兩者都有五筆、畫面卻只有兩筆，才優先查畫面更新。
 
 ## 開始使用
 
 ### 我想先試試，不安裝
 
-打開 [SKILL.md](skills/vibecoding-for-beginner/SKILL.md)，把內容貼進能讀取文字的 AI 對話，再貼下方任一句。聊天工具若讀不到相對連結，一起提供相關教案。也可以直接照 [Git 五步練習](skills/vibecoding-for-beginner/references/git-practice.md) 操作，全程在本機完成。
+先看[免安裝一回合指南](skills/vibecoding-for-beginner/references/quick-start.md)，用目前的情境挑一份教案。打開 [SKILL.md](skills/vibecoding-for-beginner/SKILL.md)，把內容貼進能讀取文字的 AI 對話，再貼下方任一句。聊天工具若讀不到相對連結，一起提供相關教案。也可以直接照 [Git 五步練習](skills/vibecoding-for-beginner/references/git-practice.md) 操作，全程在本機完成。
 
 ### 我用 Codex
 
 **正在搶救專案？** 先用上面的免安裝方式和[復原指引](skills/vibecoding-for-beginner/references/recovery.md)，先別在故障專案中新增檔案或執行程式。
 
-1. [下載 ZIP](https://github.com/will102777/vibecoding-for-beginner/archive/refs/heads/main.zip) 並解壓縮，或用下面的指令下載。
-2. 將下載目錄裡的 `skills/vibecoding-for-beginner` **整個資料夾**複製到你的作品專案裡的 `.agents/skills/`。缺目錄可先建立，若已有同名版本，請先比較檔案。完成後應看見 `.agents/skills/vibecoding-for-beginner/SKILL.md`。
-3. 從那個專案開啟 Codex，在新對話輸入下列任一句。若沒找到技能，檢查是否多包了一層資料夾，再重新開啟 Codex。
+1. **沿用剛才解壓的資料夾**。若還沒下載，回到這份 README 所在的分支，選 **Code → Download ZIP** 並解壓縮。不必再抓別的版本。
+2. 到你要使用教練的作品裡，建立 `.agents`，在裡面建立 `skills`。把下載包裡的 `skills/vibecoding-for-beginner` **整個資料夾**複製進去。若已有同名版本，先比較，不覆蓋。完成後應看見 `.agents/skills/vibecoding-for-beginner/SKILL.md`。
+3. 看到技能名稱不等於檔案完整。在技能資料夾內核對 `references/quick-start.md`、`scripts/lesson_text.py` 和 `assets/templates/HANDOFF.md`。舊版備份放在 `.agents/skills` 之外，避免同時出現兩份。
+4. 從作品專案根目錄開啟 Codex，在新對話貼下方任一句。若找不到技能，先確認開啟的是作品，不是下載包或練習庫，再核對上面的完整路徑，重新開啟 Codex。
 
-```sh
-git clone https://github.com/will102777/vibecoding-for-beginner.git
-```
-
-**練 Git 時另開一個終端機**。下面三個資料夾彼此獨立，放在所有 Git 儲存庫之外的普通目錄下即可。
+**練 Git 可用 VS Code 的原始檔控制或另開終端機**。下面三個資料夾彼此獨立，放在所有 Git 儲存庫之外的普通目錄下即可。
 
 ```text
 我的工作區/
@@ -46,7 +76,7 @@ git clone https://github.com/will102777/vibecoding-for-beginner.git
 └── git-practice/              全新的空資料夾，只用來練 Git，不安裝技能
 ```
 
-解壓縮 GitHub 下載檔時，第一個目錄也可能叫 `vibecoding-for-beginner-main`。找到裡面有 `README.md` 和 `skills/` 的那層就對了。
+解壓縮 GitHub 下載檔時，第一個目錄也可能是 `vibecoding-for-beginner-` 加上分支名稱。找到裡面有 `README.md` 和 `skills/` 的那層就對了。
 
 | 你的狀況 | 可以直接貼上的第一句 |
 | --- | --- |
@@ -55,22 +85,26 @@ git clone https://github.com/will102777/vibecoding-for-beginner.git
 | 改壞了 | `$vibecoding-for-beginner 清空搜尋後資料不見了，還有未存的工作。先幫我保住現況。` |
 | 展示完了 | `$vibecoding-for-beginner 下學期可能要再展示一次，怎麼保存才能重開？` |
 
-已在 Windows 的 Codex CLI 0.177.4 隔離專案確認技能可被辨識，顯示名稱為 **vibecoding for beginner**。其他工具可按需讀取 Markdown，尚未逐一驗證自動載入。詳見 [Codex 技能文件](https://developers.openai.com/codex/skills/)。
+用 Antigravity 全域 Plugin 或較小模型？看[相容性、腳本路徑與使用限制](skills/vibecoding-for-beginner/references/platforms.md)。
+
+原版曾在 Windows 的 Codex CLI 0.177.4 確認技能可被辨識；本候選版在隔離 Linux 專案驗過技能清單載入。其他平台與自動觸發請看[驗證範圍](docs/release-checklist.md)。詳見 [Codex 技能文件](https://developers.openai.com/codex/skills/)。
 
 ## 教練怎麼帶
 
-- **還在討論**，就先比較做法，不需要先安裝 Git。開始改產品前，會核對本版界線、你能否找回版本，以及真專案的工作有沒有保存。
+- **還在討論**，就先比較做法，不需要先安裝 Git。開始改產品前，會核對本版界線、可復原的起點，以及真專案的工作有沒有保存；不把 Git 教學當門檻。
 - **已經會 Git**，可以展示等價操作。接手新專案仍會核對現況，已通過的練習不用重做。
 - **只改一個按鈕**，收尾用四行說明位置、差異、驗證和下一步。若要把私訊也放進搜尋，會先說明誰能看到什麼，再等你決定。
 - **修過還是壞**，先保留原工作，在副本比較。Git 無法替你還原外部資料庫、付款或通知。
 
 想了解細節，可看[十個階段與風險表](skills/vibecoding-for-beginner/references/workflow.md)、[復原指引](skills/vibecoding-for-beginner/references/recovery.md)和[交付與維護](skills/vibecoding-for-beginner/references/maintenance.md)。Skill 能引導對話和暫停自己的操作，無法封鎖外部編輯或保證每個模型都照做。
 
+每過一段，教練會用你剛展示的結果告訴你做到哪裡、還剩什麼，只給一個下一步。例如：「你已經讓頁面動了，快速試玩 2／3。剩下驗收：按兩次，看看是不是顯示 2。」
+
 ## 選用的本機小工具
 
 閱讀技能只需要 Markdown。以下指令從下載的儲存庫根目錄執行，使用 **Python 3.10+** 標準函式庫，不需要安裝額外套件。若電腦上是 `python3` 或 `py`，請替換 `python`。終端機顯示亂碼時可改用 `python -X utf8`。把範例路徑改成自己的既有資料夾。
 
-**建立三份接手文件**。先單獨執行第一行預覽，確認位置和清單後才執行第二行。只補缺檔，保留既有同名項目。在 Git 專案中需要已安裝 Git，工具會跳過暫存區或目前提交中仍有紀錄的缺檔，保留未提交的刪除與改名。若專案已有同用途文件，直接沿用即可。
+**建立三份接手文件**。先單獨執行第一行預覽，確認位置和清單後才執行第二行。只補缺檔，保留既有同名及大小寫相近項目。預覽會顯示 Git 根目錄、指定的筆記位置和忽略規則提示。指定子資料夾仍可用，不會在根目錄另建一份；若提示交接連結缺目標，請核對你既有的文件位置。在 Git 專案中需要已安裝 Git，工具會跳過暫存區或目前提交中仍有紀錄的缺檔，保留未提交的刪除與改名。若專案已有同用途文件，直接沿用即可。
 
 ```sh
 python skills/vibecoding-for-beginner/scripts/init_project.py "../my-project"
@@ -91,13 +125,16 @@ python skills/vibecoding-for-beginner/scripts/check_practice.py "../git-practice
 
 檢查不更改練習文字、暫存項目或提交。即使符合，也請你說明第二次改了什麼、第三次為什麼能把內容救回來，並換個例子自己做一次。兩個工具都不會推送專案或呼叫模型。
 
+**切換英文**：兩個工具都可加 `--lang en`。這會選用英文筆記範本或[英文 Git 教案](skills/vibecoding-for-beginner/references/en/git-practice.md)的指定句子，不會翻譯或覆蓋既有文件。每次預覽、寫入和檢查都要選對語言。
+
 ## 測試與貢獻
 
 ```sh
 python -B -m unittest discover -s tests -v
 python evals/run.py S07
+python evals/journey.py J01 1
 ```
 
 自動測試會在暫存目錄中操作練習庫，另外檢查文件連結及情境格式。[18 個教練情境](evals/scenarios.json)需要用實際對話評閱。重現方法與限制見[驗證紀錄](docs/validation.md)。歡迎用[貢獻指南](CONTRIBUTING.md)提供能重現的例子，請先移除憑證與個資。
 
-本專案採用 [MIT License](LICENSE)。
+本專案採用 [MIT License](LICENSE)。敏感問題請走[安全通報](SECURITY.md)，一般問題再開公開議題。

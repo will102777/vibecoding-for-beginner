@@ -37,7 +37,7 @@ class ProjectNotesTests(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
         env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
         return subprocess.run(
-            ["git", "-c", "user.name=Demo", "-c", "user.email=demo@example.invalid", *args],
+            ["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0", "-c", "user.name=Demo", "-c", "user.email=demo@example.invalid", *args],
             cwd=self.project, env=env, capture_output=True, timeout=15, check=True,
         ).stdout
 
@@ -61,6 +61,20 @@ class ProjectNotesTests(unittest.TestCase):
         for name in NAMES:
             self.assertIn(name, preview)
             self.assertEqual((self.project / name).read_bytes(), (TEMPLATES / name).read_bytes())
+
+    def test_empty_git_marker_does_not_prevent_plain_folder_preview(self):
+        marker = self.root / ".git"
+        if not marker.exists():
+            marker.mkdir()
+        self.assertIn("預覽", self.invoke(self.project))
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_invalid_nonempty_git_metadata_is_not_treated_as_plain_folder(self):
+        marker = self.project / ".git"
+        marker.mkdir()
+        (marker / "HEAD").touch()
+        self.invoke(self.project, "--write", status=1)
+        self.assertEqual({p.name for p in self.project.iterdir()}, {".git"})
 
     def test_takeover_keeps_existing_files_and_directories(self):
         note = self.project / "PROJECT.md"
@@ -149,6 +163,56 @@ class ProjectNotesTests(unittest.TestCase):
         self.assertIn("重新解析點", result.stderr)
         self.assertEqual(list(self.project.iterdir()), [])
 
+    def test_case_variant_is_preserved_without_creating_duplicate(self):
+        note = self.project / "project.md"
+        note.write_text("original", encoding="utf-8")
+        result = self.invoke(self.project, "--write")
+        self.assertIn("大小寫相近", result)
+        self.assertNotIn("PROJECT.md", {p.name for p in self.project.iterdir()})
+        self.assertEqual(note.read_text(encoding="utf-8"), "original")
+
+    def test_ignored_handoff_is_labeled_in_preview_and_write(self):
+        self.git("init", "-q")
+        rules = self.project / ".gitignore"
+        rules.write_text("HANDOFF.md\n", encoding="utf-8")
+        self.assertIn("Git 已忽略", self.invoke(self.project))
+        self.assertFalse((self.project / "HANDOFF.md").exists())
+        self.assertIn("Git 已忽略", self.invoke(self.project, "--write"))
+        self.assertEqual(rules.read_text(encoding="utf-8"), "HANDOFF.md\n")
+
+    def test_nested_notes_path_reports_repo_root_without_writing_there(self):
+        self.git("init", "-q")
+        notes = self.project / "docs"
+        notes.mkdir()
+        report = self.invoke(notes, "--write")
+        self.assertIn("指定的是子資料夾", report)
+        self.assertIn(str(self.project), report)
+        self.assertTrue((notes / "HANDOFF.md").is_file())
+        self.assertFalse((self.project / "HANDOFF.md").exists())
+
+    def test_preflight_does_not_write_if_a_later_template_is_missing(self):
+        copy = self.root / "copy"
+        shutil.copytree(SKILL, copy)
+        (copy / "assets/templates/HANDOFF.md").unlink()
+        result = subprocess.run(
+            [sys.executable, str(copy / "scripts" / CLI.name), str(self.project), "--write"],
+            capture_output=True, encoding="utf-8", timeout=15,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_read_only_clis_do_not_create_skill_bytecode(self):
+        copy = self.root / "copy"
+        shutil.copytree(SKILL, copy, ignore=shutil.ignore_patterns("__pycache__"))
+        calls = ([str(copy / "scripts" / CLI.name), str(self.project)],
+                 [str(copy / "scripts/check_practice.py"), str(self.project), "--before-start"])
+        for args in calls:
+            result = subprocess.run([sys.executable, *args], capture_output=True,
+                                    encoding="utf-8", timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(list(copy.rglob("__pycache__")))
+        self.assertFalse(list(self.project.iterdir()))
+
     def test_maintenance_rerun_keeps_edits(self):
         self.invoke(self.project, "--write")
         (self.project / "HANDOFF.md").write_bytes(b"latest known working version")
@@ -160,7 +224,9 @@ class ProjectNotesTests(unittest.TestCase):
         self.invoke("--write", status=2)
         self.invoke("", "--write", status=2)
         self.invoke(self.project, "--w", status=2)
-        self.invoke("missing", "--write", status=1)
+        report = self.invoke("missing", "--write", status=1)
+        self.assertIn("沒有新增檔案", report)
+        self.assertIn("不加 --write 跑預覽", report)
         self.assertEqual(list(self.root.iterdir()), [self.project])
         self.assertEqual(list(self.project.iterdir()), [])
 

@@ -22,6 +22,8 @@ jobs:
             python: "3.10"
           - os: windows-latest
             python: "3.12"
+          - os: macos-latest
+            python: "3.12"
     env:
       PYTHONUTF8: "1"
     steps:
@@ -31,5 +33,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
+      - if: runner.os == 'macOS'
+        shell: bash
+        run: echo "TMPDIR=$(cd "$RUNNER_TEMP" && pwd -P)" >> "$GITHUB_ENV"
       - run: git --version
       - run: python -B -m unittest discover -s tests -v
