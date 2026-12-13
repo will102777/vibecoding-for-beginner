@@ -4,6 +4,8 @@
 
 Start with: “When ___ happens, ___ can ___ and see ___.” If uncertain, compare ways to solve the same problem. A local demo with fictional users can show a journey, not synchronization. An invited pilot needs accounts, shared state, access tests and support. A public service also needs privacy, abuse handling, budget and ongoing ownership. Recommend one course and name what would change it.
 
+For new or changed screens, first use [design intake](design-intake.md) to inventory visible elements and agree on controls, usage, style and perspective before implementation.
+
 ## Find the next missing piece
 
 Use only the row that matters now. Reuse prior evidence only if its assumptions still hold.

@@ -11,6 +11,8 @@ Use a fictional example. If your chat cannot see files, supply the skill text an
 | Something broke | Clearing search lost records. I have unsaved edits. Help protect them before changing anything. | [Recovery](recovery.md) |
 | Demo finished | Next term I need to run this again. Show me how to verify a clean restart. | [Maintenance](maintenance.md) |
 
+Before building a new interface, use [design intake](design-intake.md) to list what the user will see and do. Ask about high-impact choices and explain your recommendation. A tiny toy needs only a line or two.
+
 ## I just want to build a tiny thing today
 
 Pick one visible result. Use a separate empty scratch folder and fake data or open `assets/quick-demo.html` from the downloaded skill. Make one thing move, then verify it with one check. Skip IDs and formal forms. This is not a real-project edit. Protect the real baseline before moving the demo into it. At Part 2 offer “Learn Git” or “Skip for now (let the agent handle Git).” If learners hand off mid-lesson, keep their practice work and take care of permitted local Git steps for them. Verify the recovery point or use a separate copy before continuing; distinguish agent work from learner ability. Take the [VS Code guide](git-vscode.md) or the terminal guide only if wanted.
