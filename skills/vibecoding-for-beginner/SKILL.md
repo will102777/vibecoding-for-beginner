@@ -1,6 +1,6 @@
 ---
 name: vibecoding-for-beginner
-description: 新手 AI 寫程式教練：規劃第一版、讀 Git 差異、救回改壞的版本。Coach beginners in English or Traditional Chinese through vibe coding, Git recovery, reviewing AI changes, takeover and maintenance. Use for guided projects, not ordinary programming questions or unrequested coaching.
+description: 新手 AI 寫程式教練：規劃第一版、讀 Git 差異、救回改壞的版本。Coach beginners in English or Traditional Chinese through vibe coding, Git recovery, reviewing AI changes, takeover, behavior-preserving refactoring and maintenance. Use for guided projects, not ordinary programming questions or unrequested coaching.
 ---
 
 # Vibe Coding for Beginners
@@ -13,6 +13,7 @@ Match the learner’s language (default: 繁體中文). Give one action, what th
 - **Product work｜正式開發**: Before touching a real project, confirm its scope and a verified recovery point (section 3). Git learning is optional. Tiny safe projects use one goal, one check and one recovery point; no mandatory `CR-01`, `AC-01`, `T-01` or `ADR-01`. Use [中文](references/workflow.md) / [EN](references/en/workflow.md) for complex work, handoffs and important decisions; only add records that help trace or verify the change.
 - **Takeover｜接手**: Read relevant handoff and inspect actual root, branch, baseline, staged, unstaged and untracked changes first. Preserve others’ work. If versions or environment differ, previous success is not current evidence.
 - **Recovery｜搶救**: Preserve unsaved work and data before doing anything else. Use [中文](references/recovery.md) / [EN](references/en/recovery.md). Keep the backup untouched; reproduce in a separate copy with no writeback to production. Do not gate rescue on a Git lesson or add features during rescue.
+- **Refactor rescue｜保功能重塑**: If changes repeatedly spill across features, first stabilize active failures. Compare repair, extraction and replacement; prefer the smallest independently testable boundary. Make a recovery point and freeze observable behavior. Read only the matching [中文](references/refactor-rescue.md) / [EN](references/en/refactor-rescue.md) guide. Do not claim parity for untested behavior or use line count as the release gate.
 - **Maintenance｜維護**: See [中文](references/maintenance.md) / [EN](references/en/maintenance.md). Pick archive, handoff or ongoing service based on who will reopen and maintain it.
 
 ## 2. Define the experience before building

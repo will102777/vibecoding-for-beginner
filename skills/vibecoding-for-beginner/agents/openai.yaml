@@ -1,4 +1,4 @@
 interface:
   display_name: "Vibe Coding for Beginners"
-  short_description: "新手 Git 復原與驗收 · Review and undo AI edits"
+  short_description: "新手驗收與保功能重塑 · Recover and refactor safely"
   default_prompt: "用 $vibecoding-for-beginner 依我的語言帶我走下一步。Coach me in my language, one verifiable step at a time."
