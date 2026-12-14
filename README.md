@@ -8,9 +8,13 @@
 
 [中文教練規則](skills/vibecoding-for-beginner/SKILL.md) · [開工前拆解](skills/vibecoding-for-beginner/references/design-intake.md) · [VS Code 圖形練習](skills/vibecoding-for-beginner/references/git-vscode.md)
 
+**一直加功能後，一改就連環壞？** 用[保功能重塑](skills/vibecoding-for-beginner/references/refactor-rescue.md)先鎖住既有行為，再把最容易互相牽連的部分拆開。不以刪行數或整站重寫當成進步。
+
 ## English
 
 A bilingual Codex skill for people building with AI for the first time. Map your screens, controls and style before you build, then try a small offline project. If an AI change breaks something, learn to recover it in VS Code or the terminal, or let the agent handle local Git for you. At every step, see what you finished, what's left and what to do next.
+
+**Are fixes breaking neighboring features?** [Refactor rescue](skills/vibecoding-for-beginner/references/en/refactor-rescue.md) captures existing behavior, then restructures one testable boundary at a time.
 
 [Full English guide](docs/english.md) · [Design checklist](skills/vibecoding-for-beginner/references/en/design-intake.md) · [VS Code walkthrough](skills/vibecoding-for-beginner/references/en/git-vscode.md)
 
