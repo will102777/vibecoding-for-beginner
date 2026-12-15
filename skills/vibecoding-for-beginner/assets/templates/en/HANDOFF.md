@@ -1,7 +1,9 @@
 # Handoff
 
 Date, version, stage and last verified stage: ___. Journey: ___ → **here** → ___.
-Next: ___ does ___; move on if ___, then update ___.
+Handoff card: feature ___; changed ___; unchanged ___; tested by ___, result ___, untested ___; recovery location ___ (or unverified).
+
+If unfinished: ___ does ___. If complete: stop here; no extra changes. Paste next time: “Open ___, confirm the current version, and run only an outstanding agreed check. If done, stop without edits.” Open a new scope for new changes.
 
 ## Before resuming
 
@@ -9,7 +11,8 @@ Read [scope](PROJECT.md) and [architecture](ARCHITECTURE.md). Record confirmed, 
 
 - Actual environment, repo root, branch, commit and documentation gaps: ___.
 - Staged, unstaged, untracked and separately saved work: who owns it, where is the copy and can it be read?
-- Last verified journey, version, environment, date, actions and result: ___. Current retest: not run.
+- Last verified journey, version, environment, date, actions and result: ___. Include the working-tree differences or build ID if needed: a matching commit alone does not prove the same build. Current retest: not run.
+- For a visible change, record the proposed image or ID, exact confirmed scope, and affected baseline. Compare all three before applying; if they no longer match, show a new preview. This note is not new authorization.
 - Data dependencies and backwards compatibility: ___. Authorization for each external action (scope, destination, expiry, latest limits): ___.
 
 | Recovery stage | Date, environment, contents and evidence | Status |
