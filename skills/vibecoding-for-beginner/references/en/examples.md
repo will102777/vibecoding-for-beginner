@@ -14,11 +14,11 @@ Wait. Follow up one question at a time: “How would you know it helped?” Then
 
 The learner needs to demonstrate neighborly help next week. A single-device demo can switch between two fictional people. An invited pilot can verify synchronization but needs accounts, access checks and support. Recommend the demo unless two-device interaction is a requirement. Ask for that decision first.
 
-**Scope:** One neighbor posts a request, another responds, they use a simulated contact button and the requester closes it. Empty titles fail. A different user cannot close it. No real messages. Before editing, verify [version skills](git-practice.md) and the actual project baseline.
+**Scope:** One neighbor posts a request, another responds, they use a simulated contact button and the requester closes it. Empty titles fail. A different user cannot close it. No real messages. Before editing, verify the actual project baseline. Offer [Git practice](git-practice.md) or let the agent preserve the work; do not mark skipped practice as learned.
 
 ## Small change: a red button
 
-For someone who already demonstrated version recovery and verified the baseline, preview contrast, keyboard focus and a single submission. Check red does not conflict with warning conventions. A sample closeout:
+For someone who already demonstrated version recovery and verified the baseline, show the blue and red versions side by side and wait for confirmation before editing. Check contrast, keyboard focus and a single submission. Check red does not conflict with warning conventions. A sample closeout:
 
 - **Journey:** Post → Browse → Reply → Contact → Close. Only Post changed.
 - **Difference:** Blue became red. Text, focus behavior, permissions and submission stayed the same.
