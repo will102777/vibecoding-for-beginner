@@ -18,7 +18,7 @@ def render(r,en,live=False):
     lines=[]
     for s in r["stages"]:
         here=s["id"]==r["position"][0]
-        lines.append(f'<details data-stage="{val(s['id'])}" {"open class=current" if here else ""}><summary><strong>{val(s["id"])}</strong> {val(s["title"])} <i>{val(s["label"])}</i></summary>')
+        lines.append(f'<details data-stage="{val(s["id"])}" {"open class=current" if here else ""}><summary><strong>{val(s["id"])}</strong> {val(s["title"])} <i>{val(s["label"])}</i></summary>')
         for item in s["tasks"]:
             lines.append(f'<article><small>{val(item["id"])} · {val(item["module"])} · {val(item["label"])}</small><h3>{val(item["title"])}</h3>{val(item["proof"] or tr("待核對","Unverified"))}<br>{val(item["action"])}</article>')
         lines.append('</details>')
