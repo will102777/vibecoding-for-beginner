@@ -161,28 +161,45 @@ def brief(result, lang="zh-Hant", roadmap_only=False):
     if "error" in result:
         sources = {"snapshot":tr("記憶快照","memory snapshot"), "roadmap":tr("進度表","roadmap")}
         missing = tr("、",", ").join(sources[k] for k in result["gap"])
-        return line(result["error"]+" · "+missing)+"\n"+line(result["action"])
+        rows = [line(result["error"]+" · "+missing)]
+        evidence = result["evidence"]
+        if evidence.get("source") == "roadmap":
+            rows.append(line(tr("進度表記載","Roadmap entry")+" · "+evidence["position"][-1]))
+        elif evidence.get("pending"):
+            label = tr("待決","Decisions") if evidence["decision_pending"] else tr("待驗","Pending")
+            keys = evidence["pending"]
+            extra = " …" if len(keys)>3 else ""
+            rows.append(line(label+" · "+", ".join(keys[:3])+extra))
+        rows.append(line(result["action"]))
+        return "\n".join(rows)
 
     sid, stage, _, task = result["position"]
     current = next(row for group in result["stages"] for row in group["tasks"]
                    if row["id"] == result["task"])
     prefix = tr("僅依進度表 · ","Roadmap only · ") if roadmap_only else ""
-    location = prefix + " · ".join((sid, stage, task, current["label"]))
+    scope = tr("本階段完成","Stage complete") if result["stage_done"] else tr("階段未完","Stage open")
+    location = prefix + " · ".join((sid+" "+stage,scope,task+" "+current["label"]))
     rows = [line(location)]
     if result["task_done"]:
         rows.append(line(result["proof"]))
     elif current["status"] in ("active","blocked") and result["proof"]:
         rows.append(line(tr("紀錄 · ","Record · ")+result["proof"]))
+    upcoming = next((row for group in result["stages"] for row in group["tasks"]
+                     if row["id"] == result["next_id"]), None)
     if result["project_done"]:
         heading = tr("已登記範圍完成","Recorded work complete")
     elif result["unmapped"]:
         heading = tr("需核對","Check")
     elif result["decision_required"]:
         heading = tr("需要你決定","Your decision")
+    elif upcoming and upcoming["status"] == "blocked":
+        heading = tr("受阻，先處理","Blocked. Resolve first")
     elif result["stage_done"]:
-        heading = tr("本階段完成，下一步","Stage complete. Next")
+        heading = tr("全案未完，下一步","Project open. Next")
     else:
         heading = tr("下一步","Next")
+    if upcoming and upcoming["stage"] != sid:
+        heading += tr(" · 階段 "," · Stage ") + upcoming["stage"]
     rows.append(line(heading+" · "+result["action"]))
     return "\n".join(rows)
 

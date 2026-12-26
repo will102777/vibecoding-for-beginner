@@ -55,6 +55,13 @@
       "version": 1,
       "depends": [],
       "status": "active"
+    },
+    "package": {
+      "text": "離線打包 / Offline packaging",
+      "kind": "requirement",
+      "status": "active",
+      "version": 1,
+      "depends": []
     }
   },
   "pending": [],
@@ -66,7 +73,8 @@
     "P4": "8 tests passed. Live page follows changes, preserves sections and language, hides invalid results and recovers at both widths.",
     "model-replay": "RC7 V07 and V08 executed once each. See evals/RC7-trials.md.",
     "handoff-retest": "Two V08 runs met the six criteria. Second session explicitly compacted after turn 3.",
-    "chat-update": "Six brief-mode tests passed. No human comprehension inference."
+    "chat-update": "21 progress tests passed. No human comprehension inference.",
+    "package": "Six package checks passed, including a bilingual run from the extracted ZIP."
   },
   "history": [],
   "evidence": {
@@ -93,7 +101,11 @@
       "{\"approval\":\"e9ef5a2e074872f8c1dff74806fefcd9db495a7f81a4c1936ca2bdd161e4ef3e\",\"check\":\"Independent V08 rerun retains deferral, unresolved style and roles, verified vs requested state, no writes.\",\"proof\":\"evals/RC7.1-trials.md\",\"regression\":{\"observed\":\"Both sets of 51 files unchanged. RC7.1 package matches all installed files. Prior RC7.1 tests 156 passed, 1 skipped.\",\"passed\":true,\"proof\":\"evals/RC7.1-answers.json and evals/RC7.1-compaction.json\"},\"regression_check\":\"Skill byte identity, prior suite, dashboard and packaged records remain valid\",\"revision\":\"66b4a61bf23a658b45e5191877533e6fc676b29033777503db778e40b310e9b0\",\"tester\":\"Codex independent agent + CLI\"}"
     ],
     "chat-update": [
-      "tests/test_progress.py · RC7.3"
+      "tests/test_progress.py · RC7.3",
+      "tests/test_progress.py RC7.4"
+    ],
+    "package": [
+      "tests/test_package_skill.py RC7.4"
     ]
   }
 }

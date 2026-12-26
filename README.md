@@ -1,4 +1,4 @@
-# VibeGuard 2.0 RC7.3 · Vibe Coding for Beginners
+# VibeGuard 2.0 RC7.4 · Vibe Coding for Beginners
 
 ## 換電腦或交給 Codex，從這裡接手 / Start here on a new machine
 
@@ -24,7 +24,7 @@ python -B skills/vibecoding-for-beginner/scripts/progress.py STATUS.json --snaps
 
 ---
 
-**[完整交接 / Handoff](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) · [安裝 / Install](RELEASE.md) · [一起修改 / Contribute](CONTRIBUTING.md)**
+**[目前版本 / Current status](HANDOFF.md) · [RC7.3 交接 / Earlier handoff](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) · [安裝 / Install](RELEASE.md) · [一起修改 / Contribute](CONTRIBUTING.md)**
 
 這個儲存庫的 `main` 是共同維護的版本。從自己的分支修改程式、文件或測試，透過 Pull Request 合併。以前的本機 ZIP 僅供比對，不會自動同步。
 

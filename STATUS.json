@@ -1,22 +1,22 @@
 {
   "project": "VibeGuard 2.0",
-  "version": "RC7.3",
-  "current": "chat-update",
+  "version": "RC7.4",
+  "current": "package",
   "priority": [
     "learner",
     "release"
   ],
   "result": {
-    "zh-Hant": "例行進度直接在對話顯示，毋須開啟報告。",
-    "en": "Routine progress appears in chat without opening a report."
+    "zh-Hant": "已建立離線安裝包及內容比對。",
+    "en": "Offline packaging and verification implemented."
   },
   "impact": {
-    "zh-Hant": "進度工具支援短版，預設 JSON 相容。",
-    "en": "Brief mode added. Default JSON unchanged."
+    "zh-Hant": "短版進度分開標明階段與任務。只打包清單內的檔案。",
+    "en": "Brief output distinguishes stage from task. Only listed files are bundled."
   },
   "limits": {
-    "zh-Hant": "待驗初次使用者理解度和短版模型表現。正式發行待確認。",
-    "en": "First-time comprehension, model use of brief mode and a stable release remain open."
+    "zh-Hant": "尚待觀察新手理解度及驗證本版跨平台結果。",
+    "en": "First-time comprehension and cross-platform results for this revision pending."
   },
   "metrics": [
     {
@@ -25,8 +25,8 @@
         "en": "Automated tests"
       },
       "baseline": 54,
-      "previous": 157,
-      "current": 163
+      "previous": 163,
+      "current": 174
     },
     {
       "name": {
@@ -34,8 +34,8 @@
         "en": "Passed"
       },
       "baseline": 53,
-      "previous": 156,
-      "current": 162
+      "previous": 162,
+      "current": 173
     }
   ],
   "stages": [
@@ -393,11 +393,11 @@
             "en": "In-chat progress"
           },
           "status": "done",
-          "revision": "RC7.3",
-          "verified_for": "RC7.3",
+          "revision": "RC7.4",
+          "verified_for": "RC7.4",
           "proof": {
-            "zh-Hant": "中英文短版已通過 6 項測試，重新待驗時不沿用舊結果。",
-            "en": "Six brief-mode tests passed. Reopened work drops stale results."
+            "zh-Hant": "進度工具已通過 21 項測試。真人理解度仍待觀察。",
+            "en": "21 progress tests passed. Learner comprehension remains untested."
           },
           "action": {
             "zh-Hant": "依日常對話調整文字。",
@@ -435,6 +435,28 @@
       },
       "tasks": [
         {
+          "id": "package",
+          "module": {
+            "zh-Hant": "交付",
+            "en": "Delivery"
+          },
+          "title": {
+            "zh-Hant": "離線打包",
+            "en": "Offline packaging"
+          },
+          "status": "done",
+          "revision": "RC7.4",
+          "verified_for": "RC7.4",
+          "proof": {
+            "zh-Hant": "6 項測試通過，含解壓後中英文執行及變更偵測。",
+            "en": "Six checks passed, including bilingual use after extraction and drift detection."
+          },
+          "action": {
+            "zh-Hant": "交付前核對 ZIP 和清單。",
+            "en": "Verify ZIP and inventory before delivery."
+          }
+        },
+        {
           "id": "release",
           "module": {
             "zh-Hant": "發布",
@@ -445,10 +467,10 @@
             "en": "Cross-platform release"
           },
           "status": "active",
-          "revision": "RC7.3",
+          "revision": "RC7.4",
           "proof": {
-            "zh-Hant": "308a134 已通過 Windows、Ubuntu、macOS 檢查。核對後續提交的 Actions。",
-            "en": "Windows, Ubuntu and macOS passed at 308a134. Check newer runs separately."
+            "zh-Hant": "RC7.4 在 Windows 解壓後 173 通過、1 略過。308a134 的三平台通過狀態只適用該提交。",
+            "en": "RC7.4 Windows extraction passed 173 checks with one skip. The three-platform results apply only to 308a134."
           },
           "action": {
             "zh-Hant": "核對各平台測試、真人回饋與正式發行範圍。",

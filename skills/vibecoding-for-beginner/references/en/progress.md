@@ -1,7 +1,7 @@
 # Global progress
 Locate the work when someone feels lost, after each delivered change and at handoff. Skip for prompt-only mode. Compare the actual revision, tests and handoff. A record does not grant permission.
 
-For a routine check with known records use `python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang en --brief`. It returns up to three lines. Use full JSON for diagnostics. Add any material risk or limit from direct observations. A pending review takes priority over stale proof. Continue cannot supply consent.
+For a routine check with known records use `python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang en --brief`. It returns up to three lines. Stage and task status are separate. A verified task can belong to an open stage. With missing inputs, retain available leads without claiming completion. Use full JSON for diagnostics. Add any material risk or limit from direct observations. A pending review takes priority over stale proof. Continue cannot supply consent.
 
 Run python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang en from the skill folder. Omit the snapshot if unavailable and label the result roadmap-only. See the [example](../../assets/roadmap.json). Reconcile current, priority, task revisions, evidence and outstanding checks each round. Update only authorized files. If unavailable, reconstruct from existing evidence manually without asking for a retelling.
 

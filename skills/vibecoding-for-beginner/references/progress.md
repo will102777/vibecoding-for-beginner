@@ -1,7 +1,7 @@
 # 全局進度
 使用者迷茫、完成一次變更、暫停或換人接手時主動定位。只要提示詞時略過。先核對範圍、現況、測試與交接，紀錄不能授權操作。不因本輪完成就宣布整個產品完成。
 
-例行查詢已有紀錄時，使用 `python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang zh-Hant --brief`，最多三行。需要診斷時再讀完整 JSON。依實際觀察補充重要風險與限制。待核對時不沿用舊證據。「繼續」不等於核准。
+例行查詢已有紀錄時，使用 `python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang zh-Hant --brief`，最多三行。第一行分開標示階段與任務；即使任務已驗，仍可能有其他工作。來源失效時只保留能讀取的線索，不判定完成。需要診斷時再讀完整 JSON。依實際觀察補充重要風險與限制。待核對時不沿用舊證據。「繼續」不等於核准。
 
 從技能目錄執行 python -B scripts/progress.py ROADMAP --snapshot SNAPSHOT --lang zh-Hant。輸入是使用者已同意維護的地圖和最新工作快照。沒有快照省略參數，清楚說明僅依地圖。新地圖可參考 [範例](../assets/roadmap.json)。每次開工或完成都要核對 current、priority、任務 revision、證據與未結事項，必要時更新獲准的檔案。沒有檔案或工具失效，沿用交接人工重建；不要要求使用者重講專案。
 
