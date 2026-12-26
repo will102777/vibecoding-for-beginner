@@ -97,3 +97,43 @@ class Progress(unittest.TestCase):
             self.assertEqual(result.returncode,2)
             self.assertNotIn(label,result.stdout.decode("utf8"))
             self.assertIn("未核實" if lang=="zh-Hant" else "unverified",result.stdout.decode("utf8"))
+
+    def test_brief_task_and_stage_are_explicit(self):
+        for lang,stage,task in [("zh-Hant","階段未完","已驗"),("en","Stage open","Verified")]:
+            text=p.brief(p.report(self.d,lang=lang),lang)
+            self.assertIn(stage,text.splitlines()[0])
+            self.assertIn(task,text.splitlines()[0])
+            self.assertLessEqual(len(text.splitlines()),3)
+
+    def test_stage_done_does_not_finish_project(self):
+        first=self.d["stages"][0]
+        first["tasks"]=self.rows[:1]
+        self.d["stages"].append(dict(id="02",title="Other",tasks=self.rows[1:]))
+        for lang,label in [("zh-Hant","全案未完"),("en","Project open")]:
+            text=p.brief(p.report(self.d,lang=lang),lang)
+            self.assertIn(label,text)
+            self.assertIn("02",text.splitlines()[-1])
+
+    def test_brief_next_blocked(self):
+        self.rows[1]["status"]="blocked"
+        for lang,label in [("zh-Hant","受阻"),("en","Blocked")]:
+            self.assertIn(label,p.brief(p.report(self.d,lang=lang),lang).splitlines()[-1])
+
+    def test_brief_gap_keeps_task_without_claiming_success(self):
+        for lang in p.LANGS:
+            r=p.inspect_progress(SKILL/"assets/roadmap.json",ROOT/"no-such-fixture.json",lang)
+            text=p.brief(r,lang)
+            self.assertEqual(len(text.splitlines()),3)
+            self.assertIn(r["evidence"]["position"][-1],text)
+            self.assertNotIn("Verified",text)
+            self.assertNotIn("已驗",text)
+
+    def test_brief_gap_preserves_decision_ids(self):
+        for lang,label in [("zh-Hant","待決"),("en","Decisions")]:
+            r=p.inspect_progress(ROOT/"no-roadmap",SKILL/"assets/home.json",lang)
+            r["evidence"].update(pending=["a","b","c","hidden-key"],decision_pending=True)
+            text=p.brief(r,lang)
+            self.assertIn(label,text)
+            self.assertIn("a, b, c",text)
+            self.assertNotIn("hidden-key",text)
+            self.assertEqual(len(text.splitlines()),3)

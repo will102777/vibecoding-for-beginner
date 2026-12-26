@@ -5,6 +5,19 @@
 從 [儲存庫](README.md) 取得完整專案，安裝時只需複製 [Skill 目錄](skills/vibecoding-for-beginner)。正式發行仍待確認。  
 Get the full project from [GitHub](README.md). Copy only the skill directory to install. A stable release is pending.
 
+## RC7.4 從原始碼建立安裝包 / Build from source
+
+從儲存庫根目錄執行。只需 Python 3.10 以上，不呼叫模型或外部服務。第一條建立新檔，第二條用目前的檔案內容重建並逐位元組比對。若已有同名 ZIP，請換新檔名，舊檔不會被覆蓋。
+Run from the repository root with Python 3.10 or newer. No model or external service is called. Use an unused file name. The second command compares the entire ZIP with a fresh build from the current files.
+
+```sh
+python -B engineering/package_skill.py --out VibeGuard-Skill-RC7.4.zip
+python -B engineering/package_skill.py --verify VibeGuard-Skill-RC7.4.zip --lang en
+```
+
+只收錄 [清單](engineering/skill-files.txt) 內的 Skill 文字檔，換行統一為 LF。新增或移除檔案時檢查清單和內容，特別留意已列入檔案內的個資。相同比對結果只證明和當前副本一致，不能證明來源可信。安裝請解壓到獨立測試專案的 `.agents/skills/`，保留原有版本。
+Only listed Skill text files are included. Review the list and contents before distribution, including personal data in listed files. Line endings are normalized to LF. A match establishes equality with the current copy only. Extract into a separate test project's `.agents/skills/` and preserve existing installations.
+
 ## RC7.3 簡短進度 / Brief updates
 
 日常回覆直接顯示位置、可用驗證與下一步。無須開啟網頁。若要手動檢查本專案，從原始碼根目錄執行以下指令。省略 --brief 可查看原始 JSON。  

@@ -2,6 +2,17 @@
 
 固定起點為 [001c4ba](https://github.com/will102777/vibecoding-for-beginner/commit/001c4ba0f71daf69e53ad7272940607cfa73b7de)。RC7.3 原始碼已納入 GitHub。Source candidate on GitHub.
 
+## RC7.4 · 進度與交付 / Progress and delivery
+
+09 原本只標示任務狀態，容易誤解為整個階段完成。現在三行內保留階段、任務、可用證據與下一步，來源受阻時保留可用線索。新增五項測試。未推論真人理解度。
+Stage 09 now separates task and stage status within three lines and keeps available leads on input failure. Five tests added. No human comprehension claim.
+
+10 原本打包要靠工作區外腳本。新增可從儲存庫執行的離線工具，明列收錄範圍並核對完整 ZIP，不覆寫既有檔案。新增六項測試。
+Stage 10 replaces a machine-local build script with a repository tool using explicit inventory, full ZIP comparison and no overwrite. Six tests added.
+
+Windows 解壓驗證共 174 項，173 通過，1 項符號連結略過。較 RC7.3 增加 11 項，較固定起點增加 120 項。其他平台須等本版本對應的測試。
+Windows extracted build had 173 passes and one symlink skip across 174 checks, up 11 from RC7.3 and 120 from baseline. Additional OS verification must use this revision.
+
 ## GitHub 交接 / Repository handoff
 
 從只在線上保存交接文件，改為將 RC7.3 的完整原始碼、測試與交接一起維護。保留原提交歷史與交接連結。這次只調整維護流程及紀錄，Skill 行為未改。各平台結果見對應提交的 GitHub Actions。舊紀錄的本機狀態描述當時版本。
