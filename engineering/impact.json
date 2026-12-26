@@ -1,0 +1,370 @@
+{
+  "start": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+  "candidates": [
+    "evals/long_context.py",
+    "skills/vibecoding-for-beginner/references/en/memory.md",
+    "skills/vibecoding-for-beginner/references/memory.md",
+    "skills/vibecoding-for-beginner/scripts/impact.py",
+    "skills/vibecoding-for-beginner/scripts/workflow.py",
+    "tests/test_delivery.py",
+    "tests/test_memory_json.py",
+    "tests/test_portable.py",
+    "tests/test_vibecore.py",
+    "tests/test_compact.py",
+    "skills/vibecoding-for-beginner/SKILL.md",
+    "skills/vibecoding-for-beginner/references/en/project-map.md",
+    "skills/vibecoding-for-beginner/references/project-map.md",
+    "tests/test_impact.py",
+    "skills/vibecoding-for-beginner/references/delivery.md",
+    "skills/vibecoding-for-beginner/references/en/delivery.md",
+    "skills/vibecoding-for-beginner/scripts/progress.py",
+    "skills/vibecoding-for-beginner/references/en/progress.md",
+    "skills/vibecoding-for-beginner/references/progress.md",
+    "tests/test_fallback.py",
+    "tests/test_progress.py",
+    "skills/vibecoding-for-beginner/scripts/dashboard.py",
+    "engineering/render_status.py",
+    "tests/test_dashboard.py",
+    "STATUS.html"
+  ],
+  "routes": {
+    "skills/vibecoding-for-beginner/scripts/vibecore.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py"
+    ],
+    "evals/long_context.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "evals/long_context.py"
+    ],
+    "skills/vibecoding-for-beginner/references/en/memory.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/references/en/memory.md"
+    ],
+    "skills/vibecoding-for-beginner/references/memory.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/references/memory.md"
+    ],
+    "skills/vibecoding-for-beginner/scripts/impact.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/impact.py"
+    ],
+    "skills/vibecoding-for-beginner/scripts/workflow.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py"
+    ],
+    "tests/test_delivery.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "tests/test_delivery.py"
+    ],
+    "tests/test_memory_json.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "tests/test_memory_json.py"
+    ],
+    "tests/test_portable.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "tests/test_portable.py"
+    ],
+    "tests/test_vibecore.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "tests/test_vibecore.py"
+    ],
+    "tests/test_compact.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "evals/long_context.py",
+      "tests/test_compact.py"
+    ],
+    "skills/vibecoding-for-beginner/SKILL.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/impact.py",
+      "skills/vibecoding-for-beginner/SKILL.md"
+    ],
+    "skills/vibecoding-for-beginner/references/en/project-map.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/impact.py",
+      "skills/vibecoding-for-beginner/references/en/project-map.md"
+    ],
+    "skills/vibecoding-for-beginner/references/project-map.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/impact.py",
+      "skills/vibecoding-for-beginner/references/project-map.md"
+    ],
+    "tests/test_impact.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/impact.py",
+      "tests/test_impact.py"
+    ],
+    "skills/vibecoding-for-beginner/references/delivery.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/references/delivery.md"
+    ],
+    "skills/vibecoding-for-beginner/references/en/delivery.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/references/en/delivery.md"
+    ],
+    "skills/vibecoding-for-beginner/scripts/progress.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py"
+    ],
+    "skills/vibecoding-for-beginner/references/en/progress.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/references/en/progress.md"
+    ],
+    "skills/vibecoding-for-beginner/references/progress.md": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/references/progress.md"
+    ],
+    "tests/test_fallback.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "tests/test_fallback.py"
+    ],
+    "tests/test_progress.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "tests/test_progress.py"
+    ],
+    "skills/vibecoding-for-beginner/scripts/dashboard.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/scripts/dashboard.py"
+    ],
+    "engineering/render_status.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "engineering/render_status.py"
+    ],
+    "tests/test_dashboard.py": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "tests/test_dashboard.py"
+    ],
+    "STATUS.html": [
+      "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "skills/vibecoding-for-beginner/scripts/progress.py",
+      "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "engineering/render_status.py",
+      "STATUS.html"
+    ]
+  },
+  "evidence": [
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "evals/long_context.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/en/memory.md",
+      "kind": "mention",
+      "line": 4
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/en/memory.md",
+      "kind": "mention",
+      "line": 10
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/en/memory.md",
+      "kind": "mention",
+      "line": 14
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/memory.md",
+      "kind": "mention",
+      "line": 7
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/memory.md",
+      "kind": "mention",
+      "line": 12
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/references/memory.md",
+      "kind": "mention",
+      "line": 16
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/scripts/impact.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "tests/test_delivery.py",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "tests/test_memory_json.py",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "tests/test_portable.py",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/vibecore.py",
+      "target": "tests/test_vibecore.py",
+      "kind": "import",
+      "line": 8
+    },
+    {
+      "source": "evals/long_context.py",
+      "target": "tests/test_compact.py",
+      "kind": "import",
+      "line": 10
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/impact.py",
+      "target": "skills/vibecoding-for-beginner/SKILL.md",
+      "kind": "mention",
+      "line": 33
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/impact.py",
+      "target": "skills/vibecoding-for-beginner/references/en/project-map.md",
+      "kind": "mention",
+      "line": 20
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/impact.py",
+      "target": "skills/vibecoding-for-beginner/references/project-map.md",
+      "kind": "mention",
+      "line": 20
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/impact.py",
+      "target": "tests/test_impact.py",
+      "kind": "import",
+      "line": 11
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "target": "skills/vibecoding-for-beginner/references/delivery.md",
+      "kind": "mention",
+      "line": 5
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "target": "skills/vibecoding-for-beginner/references/en/delivery.md",
+      "kind": "mention",
+      "line": 5
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "target": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "kind": "import",
+      "line": 6
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/workflow.py",
+      "target": "tests/test_delivery.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "target": "skills/vibecoding-for-beginner/references/en/progress.md",
+      "kind": "mention",
+      "line": 4
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "target": "skills/vibecoding-for-beginner/references/progress.md",
+      "kind": "mention",
+      "line": 4
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "target": "tests/test_fallback.py",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "target": "tests/test_progress.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/progress.py",
+      "target": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "kind": "import",
+      "line": 9
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "target": "engineering/render_status.py",
+      "kind": "import",
+      "line": 7
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "target": "skills/vibecoding-for-beginner/SKILL.md",
+      "kind": "mention",
+      "line": 21
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "target": "skills/vibecoding-for-beginner/references/en/progress.md",
+      "kind": "mention",
+      "line": 18
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "target": "skills/vibecoding-for-beginner/references/progress.md",
+      "kind": "mention",
+      "line": 18
+    },
+    {
+      "source": "skills/vibecoding-for-beginner/scripts/dashboard.py",
+      "target": "tests/test_dashboard.py",
+      "kind": "import",
+      "line": 12
+    },
+    {
+      "source": "engineering/render_status.py",
+      "target": "STATUS.html",
+      "kind": "declared",
+      "field": "rendered report"
+    }
+  ],
+  "protected": [
+    "STATUS-memory.json"
+  ],
+  "protected_hits": [],
+  "gaps": [],
+  "memory": null,
+  "note": "只列指定範圍的候選影響。引用和手填資料流須驗證，未列出仍可能受影響。不得據此修改。"
+}

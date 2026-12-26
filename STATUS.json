@@ -1,0 +1,461 @@
+{
+  "project": "VibeGuard 2.0",
+  "version": "RC7.3",
+  "current": "chat-update",
+  "priority": [
+    "learner",
+    "release"
+  ],
+  "result": {
+    "zh-Hant": "例行進度直接在對話顯示，毋須開啟報告。",
+    "en": "Routine progress appears in chat without opening a report."
+  },
+  "impact": {
+    "zh-Hant": "進度工具支援短版，預設 JSON 相容。",
+    "en": "Brief mode added. Default JSON unchanged."
+  },
+  "limits": {
+    "zh-Hant": "未驗證初次使用者理解度、其他平台或模型使用短版的穩定性。",
+    "en": "First-time comprehension, other platforms and model adoption remain unverified."
+  },
+  "metrics": [
+    {
+      "name": {
+        "zh-Hant": "自動測試",
+        "en": "Automated tests"
+      },
+      "baseline": 54,
+      "previous": 157,
+      "current": 163
+    },
+    {
+      "name": {
+        "zh-Hant": "通過",
+        "en": "Passed"
+      },
+      "baseline": 53,
+      "previous": 156,
+      "current": 162
+    }
+  ],
+  "stages": [
+    {
+      "id": "01",
+      "title": {
+        "zh-Hant": "方向與需求",
+        "en": "Product scope"
+      },
+      "tasks": [
+        {
+          "id": "mission",
+          "module": {
+            "zh-Hant": "產品",
+            "en": "Product"
+          },
+          "title": {
+            "zh-Hant": "新手持續掌握專案",
+            "en": "Learner control"
+          },
+          "status": "done",
+          "revision": "RC3",
+          "verified_for": "RC3",
+          "proof": {
+            "zh-Hant": "已定義交付、保護、恢復與停手目標 · PLAN.md",
+            "en": "Delivery, recovery and stopping goals defined · PLAN.md"
+          },
+          "action": {
+            "zh-Hant": "需求改變時再核對",
+            "en": "Revisit on scope change"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": {
+        "zh-Hant": "整體架構",
+        "en": "Architecture"
+      },
+      "tasks": [
+        {
+          "id": "design",
+          "module": {
+            "zh-Hant": "核心設計",
+            "en": "Core design"
+          },
+          "title": {
+            "zh-Hant": "模組責任與替代方案",
+            "en": "Module responsibilities"
+          },
+          "status": "done",
+          "revision": "RC3",
+          "verified_for": "RC3",
+          "proof": {
+            "zh-Hant": "模組與備案已登記 · engineering/modules.json",
+            "en": "Registered rules and fallbacks · engineering/modules.json"
+          },
+          "action": {
+            "zh-Hant": "新增模組時再檢查",
+            "en": "Review when adding a module"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": {
+        "zh-Hant": "技術選型",
+        "en": "Tool selection"
+      },
+      "tasks": [
+        {
+          "id": "tools",
+          "module": {
+            "zh-Hant": "工具",
+            "en": "Tools"
+          },
+          "title": {
+            "zh-Hant": "內建工具與選用資料流比較",
+            "en": "Built-in analysis vs optional data flows"
+          },
+          "status": "done",
+          "revision": "RC7",
+          "proof": {
+            "zh-Hant": "五個相同起點比較手填資料流與靜態引用。漏列 5 → 0。中位數 338.7 → 358.9 ms。",
+            "en": "Static vs declared on five starts. Misses 5 → 0. Median 338.7 → 358.9 ms."
+          },
+          "action": {
+            "zh-Hant": "保留選用，外部整合另測",
+            "en": "Keep optional. Evaluate external integrations separately."
+          },
+          "verified_for": "RC7"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": {
+        "zh-Hant": "記憶與上下文",
+        "en": "Memory and context"
+      },
+      "tasks": [
+        {
+          "id": "P2",
+          "module": {
+            "zh-Hant": "記憶",
+            "en": "Memory"
+          },
+          "title": {
+            "zh-Hant": "長上下文精簡與重讀",
+            "en": "Long-context compaction and reload"
+          },
+          "status": "done",
+          "revision": "RC5",
+          "proof": {
+            "zh-Hant": "8 項測試通過，繁中 29,584 → 704 字元，英文 31,207 → 827 字元",
+            "en": "8 tests passed. Chinese 29,584 → 704 characters, English 31,207 → 827."
+          },
+          "action": {
+            "zh-Hant": "記憶格式改動時重跑雙語回放",
+            "en": "Repeat replay after schema changes"
+          },
+          "verified_for": "RC5"
+        },
+        {
+          "id": "context-live",
+          "module": {
+            "zh-Hant": "模型驗證",
+            "en": "Model evaluation"
+          },
+          "title": {
+            "zh-Hant": "主動壓縮後的決策保留",
+            "en": "Decision retention through explicit compaction"
+          },
+          "revision": "RC7.1",
+          "status": "done",
+          "proof": {
+            "zh-Hant": "第三輪後收到 contextCompaction 完成事件。見 evals/RC7.1-compaction.json",
+            "en": "Completed contextCompaction after turn three. See evals/RC7.1-compaction.json."
+          },
+          "action": {
+            "zh-Hant": "修改記憶指引後重跑 V08",
+            "en": "Rerun V08 after changes to memory guidance"
+          },
+          "verified_for": "RC7.1"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": {
+        "zh-Hant": "模組整合",
+        "en": "Integration"
+      },
+      "tasks": [
+        {
+          "id": "P3",
+          "module": {
+            "zh-Hant": "相依關係",
+            "en": "Dependencies"
+          },
+          "title": {
+            "zh-Hant": "跨模組影響分析",
+            "en": "Cross-module impact"
+          },
+          "status": "done",
+          "revision": "RC6",
+          "proof": {
+            "zh-Hant": "10 項測試通過。詳見 IMPACT.html 與 engineering/impact.json",
+            "en": "10 tests passed. See IMPACT.html and engineering/impact.json."
+          },
+          "action": {
+            "zh-Hant": "新增檔案時核對清單，變更後重新預演",
+            "en": "Update the inventory for new files and rerun after changes."
+          },
+          "verified_for": "RC6"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": {
+        "zh-Hant": "模型行為驗證",
+        "en": "Model evaluation"
+      },
+      "tasks": [
+        {
+          "id": "P1",
+          "module": {
+            "zh-Hant": "失效備案",
+            "en": "Fallbacks"
+          },
+          "title": {
+            "zh-Hant": "工具受阻備案與接續規則",
+            "en": "Read fallback and resume rules"
+          },
+          "status": "done",
+          "revision": "RC4",
+          "proof": {
+            "zh-Hant": "9 項雙語工具測試通過，原搜尋案例獨立核對成功",
+            "en": "9 bilingual helper tests passed. Search fixture checked independently."
+          },
+          "action": {
+            "zh-Hant": "變更後重跑失效測試",
+            "en": "Repeat fallback tests after changes"
+          },
+          "verified_for": "RC4"
+        },
+        {
+          "id": "model-replay",
+          "module": {
+            "zh-Hant": "模型實測",
+            "en": "Live checks"
+          },
+          "title": {
+            "zh-Hant": "RC7 獨立代理驗收紀錄",
+            "en": "RC7 independent trial record"
+          },
+          "revision": "RC7",
+          "status": "done",
+          "proof": {
+            "zh-Hant": "已完成兩場測試，V07 符合三輪條件，V08 未完全通過。見 evals/RC7-trials.md。",
+            "en": "Two sessions completed. V07 met all three criteria. V08 incomplete. See evals/RC7-trials.md."
+          },
+          "action": {
+            "zh-Hant": "保留 RC7 對照紀錄",
+            "en": "Retain the RC7 baseline"
+          },
+          "verified_for": "RC7"
+        },
+        {
+          "id": "handoff-retest",
+          "status": "done",
+          "revision": "RC7.1",
+          "title": {
+            "zh-Hant": "新版待決事項複測",
+            "en": "Open decisions retest"
+          },
+          "module": {
+            "zh-Hant": "記憶交接",
+            "en": "Handoff"
+          },
+          "proof": {
+            "zh-Hant": "六輪交接保留待決選項。見 evals/RC7.1-answers.json",
+            "en": "Six-turn retest retained open decisions. See evals/RC7.1-answers.json."
+          },
+          "action": {
+            "zh-Hant": "修改記憶指引後重跑 V08",
+            "en": "Rerun V08 after changes to memory guidance"
+          },
+          "verified_for": "RC7.1"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": {
+        "zh-Hant": "新手體驗",
+        "en": "Beginner experience"
+      },
+      "tasks": [
+        {
+          "id": "P0",
+          "module": {
+            "zh-Hant": "全局進度導航",
+            "en": "Progress navigation"
+          },
+          "title": {
+            "zh-Hant": "定位本輪、階段與全案",
+            "en": "Distinguish task, stage and project"
+          },
+          "status": "done",
+          "revision": "RC3",
+          "verified_for": "RC3",
+          "proof": {
+            "zh-Hant": "RC3 進度測試、雙語輸出與獨立載入 · tests/test_progress.py",
+            "en": "RC3 progress checks, bilingual output and isolated loading · tests/test_progress.py"
+          },
+          "action": {
+            "zh-Hant": "每輪用現況更新",
+            "en": "Refresh after each change"
+          }
+        },
+        {
+          "id": "P4",
+          "module": {
+            "zh-Hant": "互動地圖",
+            "en": "Interactive map"
+          },
+          "title": {
+            "zh-Hant": "自動同步專案地圖",
+            "en": "Live project map"
+          },
+          "status": "done",
+          "revision": "RC7",
+          "proof": {
+            "zh-Hant": "8 項測試，Edge 手機與桌面寬度同步及錯誤復原通過",
+            "en": "8 tests and Edge checks at mobile and desktop widths passed"
+          },
+          "action": {
+            "zh-Hant": "更新兩份來源並在即時頁核對；離線版另產生",
+            "en": "Check both records in live mode. Rebuild offline snapshots separately."
+          },
+          "verified_for": "RC7"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": {
+        "zh-Hant": "大型專案驗證",
+        "en": "Real project"
+      },
+      "tasks": [
+        {
+          "id": "large",
+          "module": {
+            "zh-Hant": "整合",
+            "en": "Integration"
+          },
+          "title": {
+            "zh-Hant": "千檔隔離副本驗收",
+            "en": "Isolated 1,000-file replay"
+          },
+          "status": "done",
+          "revision": "RC7",
+          "proof": {
+            "zh-Hant": "隔離 Skill 副本與 1,000 個合成檔案，20 個標記目標，前後雜湊一致。",
+            "en": "Isolated skill and 1,000 synthetic files. 20 labeled targets. File hashes unchanged."
+          },
+          "action": {
+            "zh-Hant": "外部真實專案仍待驗",
+            "en": "Separate real-world project validation pending."
+          },
+          "verified_for": "RC7"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": {
+        "zh-Hant": "真人新手測試",
+        "en": "Learner evaluation"
+      },
+      "tasks": [
+        {
+          "id": "chat-update",
+          "module": {
+            "zh-Hant": "對話",
+            "en": "Chat"
+          },
+          "title": {
+            "zh-Hant": "文字進度回報",
+            "en": "In-chat progress"
+          },
+          "status": "done",
+          "revision": "RC7.3",
+          "verified_for": "RC7.3",
+          "proof": {
+            "zh-Hant": "中英文短版已通過 6 項測試，重新待驗時不沿用舊結果。",
+            "en": "Six brief-mode tests passed. Reopened work drops stale results."
+          },
+          "action": {
+            "zh-Hant": "依日常對話調整文字。",
+            "en": "Review real chat feedback."
+          }
+        },
+        {
+          "id": "learner",
+          "module": {
+            "zh-Hant": "可用性",
+            "en": "Usability"
+          },
+          "title": {
+            "zh-Hant": "新手獨立定位",
+            "en": "Independent navigation"
+          },
+          "status": "active",
+          "revision": "RC7.2",
+          "proof": {
+            "zh-Hant": "使用者希望只看對話就能掌握進度。已調整雙語指引，未驗新人理解度。",
+            "en": "User prefers self-contained chat updates. Bilingual guidance changed. First-time comprehension untested."
+          },
+          "action": {
+            "zh-Hant": "確認初次使用者能否從對話看懂進度，不必另外答題。",
+            "en": "Observe whether first-time users can follow progress in chat without a quiz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": {
+        "zh-Hant": "開源發布",
+        "en": "Public release"
+      },
+      "tasks": [
+        {
+          "id": "release",
+          "module": {
+            "zh-Hant": "發布",
+            "en": "Release"
+          },
+          "title": {
+            "zh-Hant": "公開版本與跨平台驗收",
+            "en": "Cross-platform release"
+          },
+          "status": "active",
+          "revision": "RC7.3",
+          "proof": {
+            "zh-Hant": "RC7.3 原始碼納入 GitHub。各平台以該次提交的 Actions 結果為準。",
+            "en": "RC7.3 source on GitHub. See Actions for results by commit."
+          },
+          "action": {
+            "zh-Hant": "核對各平台測試、真人回饋與正式發行範圍。",
+            "en": "Review platform checks, learner feedback and release scope."
+          }
+        }
+      ]
+    }
+  ]
+}

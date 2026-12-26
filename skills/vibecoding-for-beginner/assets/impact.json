@@ -1,0 +1,24 @@
+{
+  "files": [
+    "home.json",
+    "home.en.json",
+    "change.json",
+    "change.en.json"
+  ],
+  "flows": [
+    [
+      "home.json",
+      "change.json",
+      "buttons → checks"
+    ],
+    [
+      "home.en.json",
+      "change.en.json",
+      "buttons → checks"
+    ]
+  ],
+  "protected": [
+    "home.json",
+    "home.en.json"
+  ]
+}

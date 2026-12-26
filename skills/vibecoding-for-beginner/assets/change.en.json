@@ -1,0 +1,15 @@
+{
+  "key": "buttons",
+  "mode": "visible",
+  "recovery": "Example only. Replace with a verified baseline.",
+  "decisions": {
+    "color": "All blue",
+    "contrast": "White labels"
+  },
+  "checks": {
+    "buttons": "Add, Search and Settings work",
+    "color": "All three have blue backgrounds",
+    "contrast": "All labels are white"
+  },
+  "regression": "Original Add action still works"
+}

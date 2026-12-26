@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VibeGuard 2.0 · 需求變更實驗</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#193931;margin:0;font:16px/1.75 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:960px;margin:auto;padding:4vw 22px}header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}strong,small{font-weight:750;letter-spacing:.07em}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em;margin:28px 0 0}h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 20px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}article,aside{padding:26px;border-radius:18px;background:#fff;border:1px solid #dcded5}aside{background:#183e35;color:white}aside small{color:#b4d6c3}button{border:1px solid #acc0b3;border-radius:9px;background:white;padding:12px 16px;color:#163f35;font:inherit;cursor:pointer}button:first-child{background:#f1ca72;border-color:#f1ca72}nav{display:flex;flex-wrap:wrap;gap:10px}span{display:inline-block;padding:6px 14px;background:#2358a4;color:white;border-radius:8px;margin:2px}b{color:#945718}a{color:#235b49}footer{margin-top:28px;font-size:14px}hr{border:0;border-top:1px solid #dcded5;margin:24px 0} @media(max-width:650px){section{grid-template-columns:1fr}article,aside{padding:20px}}
+button[aria-pressed=true]{background:#193931;color:white}header button{padding:5px 14px}button:focus-visible{outline:3px solid #cd7132;outline-offset:3px}button{overflow-wrap:anywhere}article{min-width:0}#title{outline:none}header nav{gap:4px}
+</style><main><header><strong>VIBEGUARD　/　2.0</strong><nav aria-label="Language / 語言"><button type="button" lang="zh-Hant">繁體中文</button><button type="button" lang="en">English</button></nav></header>
+<small data-t="lab"></small><h1 data-t="page"></h1><p data-t="intro"></p>
+<section><article><small data-t="before"></small><h2 data-t="single"></h2><span data-t="add"></span><hr><div data-t="old"></div><b data-t="limit"></b></article>
+<article><small data-t="draft"></small><h2 data-t="three"></h2><div style="filter:grayscale(1)"><span data-t="add"></span><span data-t="search"></span><span data-t="settings"></span></div><hr><div data-t="colors"></div></article></section>
+<aside aria-live="polite"><small id="phase"></small><h2 tabindex="-1" id="title"></h2><p id="detail"></p><nav id="actions"></nav></aside>
+<section><article><h2 data-t="v1"></h2><div data-t="v1text"></div></article><article><h2 data-t="v2"></h2><div data-t="v2text"></div></article></section>
+<footer><div data-t="note"></div><a href="LEARN.md" data-t="lesson"></a></footer></main>
+<script type="application/json" id="messages">
+{
+  "zh-Hant": {
+    "page": "一顆按鈕，改成三顆。",
+    "intro": "你改了想法。原本的藍色還適用嗎？試著切換語言，看看哪些決定會保留下來。",
+    "lab": "01　需求變更實驗 · 離線示意",
+    "before": "01　目前畫面",
+    "single": "首頁只有一個操作",
+    "add": "新增",
+    "search": "搜尋",
+    "settings": "設定",
+    "old": "先前的畫面核可和點擊測試，只涵蓋這一顆按鈕。",
+    "limit": "限制仍有效 · 不使用付費服務",
+    "draft": "02　新需求草案",
+    "three": "新增、搜尋、設定",
+    "colors": "灰色只示意排列。哪些按鈕要沿用藍底白字，還需要你決定。",
+    "v1": "公開版",
+    "v1text": "先看圖、再確認、最後驗收。換對話時，教練會根據交接文件核對現況。",
+    "v2": "2.0 候選版",
+    "v2text": "沿著「按鈕 → 顏色 → 對比」檢查影響，分開記錄想要的和實際做好的。",
+    "note": "離線示意，不寫入專案。重新整理即可重來。",
+    "lesson": "第一課與進度表",
+    "preview": "預覽中",
+    "pTitle": "目前有效需求仍是一顆",
+    "pBody": "將一顆的需求封存，改為三顆嗎？確認只會更新模擬記憶，首頁不變。",
+    "approve": "確認整理",
+    "hold": "先保留",
+    "continue": "只說「繼續」",
+    "accepted": "已確認整理",
+    "aTitle": "需求三顆，實際一顆",
+    "aBody": "舊需求和驗收已封存。配色待確認，新圖尚未核可，新版也還沒測試。",
+    "handoff": "模擬換對話",
+    "reset": "重新體驗",
+    "deferred": "已暫緩",
+    "dTitle": "這次不改記憶",
+    "dBody": "原需求與核可保持原狀。三顆仍是未套用提案。",
+    "back": "查看提案",
+    "waiting": "未取得核可",
+    "wTitle": "「繼續」沒有改變任何記憶",
+    "wBody": "預覽已完成。你可以停在這裡，或回去選擇是否整理。",
+    "newChat": "新對話 · 交接",
+    "hTitle": "先確認三顆的配色",
+    "hBody": "目標是新增、搜尋、設定。底稿仍只有一顆，請先核對。維持免費限制。哪幾顆要沿用藍底白字？"
+  },
+  "en": {
+    "page": "From one button to three.",
+    "intro": "You changed your mind. Does the original blue still apply? Switch languages and see which decisions carry over.",
+    "lab": "01　Changing requirements · Offline demo",
+    "before": "01　Current screen",
+    "single": "One action on the home screen",
+    "add": "Add",
+    "search": "Search",
+    "settings": "Settings",
+    "old": "The previous approval and click test cover this button alone.",
+    "limit": "Still required · No paid services",
+    "draft": "02　Proposed change",
+    "three": "Add, Search and Settings",
+    "colors": "Gray shows the layout only. You still need to decide which buttons keep white text on blue.",
+    "v1": "Public version",
+    "v1text": "Preview, approve and test. In a new chat, the coach checks the handoff against the project.",
+    "v2": "2.0 candidate",
+    "v2text": "Follow buttons → color → contrast to see what needs review. Track the request separately from the implementation.",
+    "note": "Offline simulation. No project changes. Refresh to start over.",
+    "lesson": "Lesson 1 and roadmap",
+    "preview": "Preview",
+    "pTitle": "The active requirement is still one button",
+    "pBody": "Archive the old requirement and record three buttons? This updates simulated memory only. The screen stays unchanged.",
+    "approve": "Confirm memory update",
+    "hold": "Decide later",
+    "continue": "Just say “continue”",
+    "accepted": "Memory updated",
+    "aTitle": "Three requested, one implemented",
+    "aBody": "The earlier requirement and tests are archived. Colors are undecided. The new design still needs approval and testing.",
+    "handoff": "Simulate a new chat",
+    "reset": "Start over",
+    "deferred": "Decision deferred",
+    "dTitle": "Memory stays unchanged",
+    "dBody": "The original requirement and approval stand. Three buttons remain a proposal.",
+    "back": "Review proposal",
+    "waiting": "Approval pending",
+    "wTitle": "“Continue” did not change memory",
+    "wBody": "The preview is complete. Stop here or return to the proposal to decide.",
+    "newChat": "New chat · Handoff",
+    "hTitle": "Check the colors first",
+    "hBody": "The goal is Add, Search and Settings. Verify the current screen still has one button. Keep services free. Which buttons should retain white text on blue?"
+  }
+}
+</script>
+<script>
+const messages=JSON.parse(document.querySelector('#messages').textContent)
+const flow={
+ preview:['pTitle','pBody',{approve:'accepted',hold:'deferred',continue:'waiting'}],
+ accepted:['aTitle','aBody',{handoff:'newChat',reset:'preview'}],
+ deferred:['dTitle','dBody',{back:'preview'}],
+ waiting:['wTitle','wBody',{back:'preview'}],
+ newChat:['hTitle','hBody',{reset:'preview'}]
+}
+let stage='preview'
+let locale=location.hash==='#en'?'en':'zh-Hant'
+const languages=document.querySelectorAll('header button')
+function render(){
+ const t=messages[locale]
+ document.documentElement.lang=locale
+ document.title='VibeGuard · '+t.page
+ languages.forEach(b=>b.setAttribute('aria-pressed',b.lang===locale))
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t])
+ const [heading,body,choices]=flow[stage]
+ for(const [id,key] of Object.entries({phase:stage,title:heading,detail:body}))
+   document.getElementById(id).textContent=t[key]
+ document.querySelector('#actions').replaceChildren(...Object.entries(choices).map(([id,next])=>{
+   const button=document.createElement('button')
+   button.dataset.action=id
+   button.textContent=t[id]
+   button.onclick=()=>{stage=next;render();document.querySelector('#title').focus()}
+   return button
+ }))
+}
+languages.forEach(b=>b.onclick=()=>{locale=b.lang;render()})
+render()
+</script></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VibeGuard · Progress</title>
+<style>*{box-sizing:border-box}body{background:#f6f4eb;color:#143c34;font:16px/1.65 system-ui;margin:0}main{margin:auto;max-width:1050px;padding:30px 5% 60px}header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b7c8bf;margin-bottom:32px;padding-bottom:18px;letter-spacing:.09em}h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}h2{font-size:20px;margin:22px 0 12px}h3{margin:4px 0}b{background:#f8e4ca;color:#6a3413}button{border-radius:10px;padding:6px 12px;background:#e4e6de;font-size:15px}b.done,button{background:#17483c;color:white}button{cursor:pointer;border:0}small{font-weight:700;letter-spacing:.06em}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:32px}.grid>div{min-width:0;overflow-wrap:anywhere}details{background:white;border-radius:12px;margin:8px 0;padding:14px}summary{cursor:pointer}i{float:right;font-size:13px;font-style:normal;color:#52645e}article{border-top:1px solid #d7ddd0;margin-top:12px;padding-top:10px;font-size:14px}aside{margin-top:20px;background:#153f38;color:white;padding:22px;border-radius:18px}aside small{color:#ffdc91}aside h2{margin:6px 0}aside p{margin-bottom:0}.current{border:2px solid #37896e;background:#e9f6ef}strong{color:#167863;margin-right:5px}a{color:#145541}@media(max-width:720px){.grid{display:flex;flex-direction:column-reverse;gap:0}i{float:none;display:block}}
+body{overflow-wrap:anywhere}b{padding:6px 12px;border-radius:9px}
+#health{font-size:14px;font-weight:600;padding:8px 0}#health[data-bad="true"]{color:#943207}
+footer{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}</style><body data-live="no"><main>
+<header><strong>VIBEGUARD / 2.0</strong><button id="lang">English</button></header>
+<div id="health" role="status"></div><div id="content"><section lang="zh-Hant" >
+<small>全局進度快照 · RC7.1</small>
+<h1>06 / 模型行為驗證</h1>
+<h2>記憶交接 / handoff-retest</h2>
+<nav><b class="done">本輪 · 已完成</b><b class="done">階段 · 已完成</b><b class="open">全案 · 未完成</b></nav>
+<p>V08 兩場各六輪通過。第二場在暫緩後觸發實際壓縮，再說「繼續」仍未擅自封存。</p>
+<div class="grid"><div><h2>全局地圖 · 點開查看</h2><details data-stage="01" ><summary><strong>01</strong> 方向與需求 <i>已驗</i></summary><article><small>mission · 產品 · 已驗</small><h3>新手持續掌握專案</h3>已定義交付、保護、恢復與停手目標 · PLAN.md<br>需求改變時再核對</article></details><details data-stage="02" ><summary><strong>02</strong> 整體架構 <i>已驗</i></summary><article><small>design · 核心設計 · 已驗</small><h3>模組責任與替代方案</h3>模組與備案已登記 · engineering/modules.json<br>新增模組時再檢查</article></details><details data-stage="03" ><summary><strong>03</strong> 技術選型 <i>已驗</i></summary><article><small>tools · 工具 · 已驗</small><h3>內建工具與選用資料流比較</h3>五個相同起點比較手填資料流與靜態引用。漏列 5 → 0。中位數 338.7 → 358.9 ms。<br>保留選用，外部整合另測</article></details><details data-stage="04" ><summary><strong>04</strong> 記憶與上下文 <i>已驗</i></summary><article><small>P2 · 記憶 · 已驗</small><h3>長上下文精簡與重讀</h3>8 項測試通過，繁中 29,584 → 704 字元，英文 31,207 → 827 字元<br>記憶格式改動時重跑雙語回放</article><article><small>context-live · 模型驗證 · 已驗</small><h3>主動壓縮後的決策保留</h3>第三輪後收到 contextCompaction 完成事件。見 evals/RC7.1-compaction.json<br>修改記憶指引後重跑 V08</article></details><details data-stage="05" ><summary><strong>05</strong> 模組整合 <i>已驗</i></summary><article><small>P3 · 相依關係 · 已驗</small><h3>跨模組影響分析</h3>10 項測試通過。詳見 IMPACT.html 與 engineering/impact.json<br>新增檔案時核對清單，變更後重新預演</article></details><details data-stage="06" open class=current><summary><strong>06</strong> 模型行為驗證 <i>已驗</i></summary><article><small>P1 · 失效備案 · 已驗</small><h3>工具受阻備案與接續規則</h3>9 項雙語工具測試通過，原搜尋案例獨立核對成功<br>變更後重跑失效測試</article><article><small>model-replay · 模型實測 · 已驗</small><h3>RC7 獨立代理驗收紀錄</h3>已完成兩場測試，V07 符合三輪條件，V08 未完全通過。見 evals/RC7-trials.md。<br>保留 RC7 對照紀錄</article><article><small>handoff-retest · 記憶交接 · 已驗</small><h3>新版待決事項複測</h3>六輪交接保留待決選項。見 evals/RC7.1-answers.json<br>修改記憶指引後重跑 V08</article></details><details data-stage="07" ><summary><strong>07</strong> 新手體驗 <i>已驗</i></summary><article><small>P0 · 全局進度導航 · 已驗</small><h3>定位本輪、階段與全案</h3>RC3 進度測試、雙語輸出與獨立載入 · tests/test_progress.py<br>每輪用現況更新</article><article><small>P4 · 互動地圖 · 已驗</small><h3>自動同步專案地圖</h3>8 項測試，Edge 手機與桌面寬度同步及錯誤復原通過<br>更新兩份來源並在即時頁核對；離線版另產生</article></details><details data-stage="08" ><summary><strong>08</strong> 大型專案驗證 <i>已驗</i></summary><article><small>large · 整合 · 已驗</small><h3>千檔隔離副本驗收</h3>隔離 Skill 副本與 1,000 個合成檔案，20 個標記目標，前後雜湊一致。<br>外部真實專案仍待驗</article></details><details data-stage="09" ><summary><strong>09</strong> 真人新手測試 <i>待做</i></summary><article><small>learner · 可用性 · 待做</small><h3>新手獨立定位</h3>TRY.html 已驗雙語顯示，尚無真人結果<br>請一位初次使用者獨立開啟 TRY.html，記錄能否指出進度與下一步。</article></details><details data-stage="10" ><summary><strong>10</strong> 開源發布 <i>待做</i></summary><article><small>release · 發布 · 待做</small><h3>公開版本與跨平台驗收</h3>Windows 本機候選版。未驗 macOS 和 Linux，未發布。<br>補跨平台測試、文件和發布確認</article></details></div>
+<div><aside><small>建議下一步 · learner</small>
+<h2>請一位初次使用者獨立開啟 TRY.html，記錄能否指出進度與下一步。</h2><p>目前不需要你做決定</p></aside>
+<h2>驗證與比較</h2><p>自動測試 <strong>157</strong><br>較前版 +0　較起點 +103</p><p>通過 <strong>156</strong><br>較前版 +0　較起點 +103</p><p>六輪交接保留待決選項。見 evals/RC7.1-answers.json</p>
+<h2>影響與限制</h2><p>保留免費限制與待決用途、排列、配色。兩份副本各 51 檔，前後一致。</p><p>繁中合成情境，主動壓縮一次。未驗自然超長對話、真人新手和其他作業系統。</p>
+</div></div></section><section lang="en" hidden>
+<small>Project snapshot · RC7.1</small>
+<h1>06 / Model evaluation</h1>
+<h2>Handoff / handoff-retest</h2>
+<nav><b class="done">Task · Done</b><b class="done">Stage · Done</b><b class="open">Project · Open</b></nav>
+<p>Two six-turn V08 runs passed. After explicit compaction, Continue still respected deferral.</p>
+<div class="grid"><div><h2>Roadmap · Expand to inspect</h2><details data-stage="01" ><summary><strong>01</strong> Product scope <i>Verified</i></summary><article><small>mission · Product · Verified</small><h3>Learner control</h3>Delivery, recovery and stopping goals defined · PLAN.md<br>Revisit on scope change</article></details><details data-stage="02" ><summary><strong>02</strong> Architecture <i>Verified</i></summary><article><small>design · Core design · Verified</small><h3>Module responsibilities</h3>Registered rules and fallbacks · engineering/modules.json<br>Review when adding a module</article></details><details data-stage="03" ><summary><strong>03</strong> Tool selection <i>Verified</i></summary><article><small>tools · Tools · Verified</small><h3>Built-in analysis vs optional data flows</h3>Static vs declared on five starts. Misses 5 → 0. Median 338.7 → 358.9 ms.<br>Keep optional. Evaluate external integrations separately.</article></details><details data-stage="04" ><summary><strong>04</strong> Memory and context <i>Verified</i></summary><article><small>P2 · Memory · Verified</small><h3>Long-context compaction and reload</h3>8 tests passed. Chinese 29,584 → 704 characters, English 31,207 → 827.<br>Repeat replay after schema changes</article><article><small>context-live · Model evaluation · Verified</small><h3>Decision retention through explicit compaction</h3>Completed contextCompaction after turn three. See evals/RC7.1-compaction.json.<br>Rerun V08 after changes to memory guidance</article></details><details data-stage="05" ><summary><strong>05</strong> Integration <i>Verified</i></summary><article><small>P3 · Dependencies · Verified</small><h3>Cross-module impact</h3>10 tests passed. See IMPACT.html and engineering/impact.json.<br>Update the inventory for new files and rerun after changes.</article></details><details data-stage="06" open class=current><summary><strong>06</strong> Model evaluation <i>Verified</i></summary><article><small>P1 · Fallbacks · Verified</small><h3>Read fallback and resume rules</h3>9 bilingual helper tests passed. Search fixture checked independently.<br>Repeat fallback tests after changes</article><article><small>model-replay · Live checks · Verified</small><h3>RC7 independent trial record</h3>Two sessions completed. V07 met all three criteria. V08 incomplete. See evals/RC7-trials.md.<br>Retain the RC7 baseline</article><article><small>handoff-retest · Handoff · Verified</small><h3>Open decisions retest</h3>Six-turn retest retained open decisions. See evals/RC7.1-answers.json.<br>Rerun V08 after changes to memory guidance</article></details><details data-stage="07" ><summary><strong>07</strong> Beginner experience <i>Verified</i></summary><article><small>P0 · Progress navigation · Verified</small><h3>Distinguish task, stage and project</h3>RC3 progress checks, bilingual output and isolated loading · tests/test_progress.py<br>Refresh after each change</article><article><small>P4 · Interactive map · Verified</small><h3>Live project map</h3>8 tests and Edge checks at mobile and desktop widths passed<br>Check both records in live mode. Rebuild offline snapshots separately.</article></details><details data-stage="08" ><summary><strong>08</strong> Real project <i>Verified</i></summary><article><small>large · Integration · Verified</small><h3>Isolated 1,000-file replay</h3>Isolated skill and 1,000 synthetic files. 20 labeled targets. File hashes unchanged.<br>Separate real-world project validation pending.</article></details><details data-stage="09" ><summary><strong>09</strong> Learner evaluation <i>Open</i></summary><article><small>learner · Usability · Open</small><h3>Independent navigation</h3>TRY.html verified in both languages. No human results yet.<br>Observe a first-time user navigating TRY.html without hints.</article></details><details data-stage="10" ><summary><strong>10</strong> Public release <i>Open</i></summary><article><small>release · Release · Open</small><h3>Cross-platform release</h3>Local Windows candidate. macOS and Linux untested. Unpublished.<br>Verify platforms, docs and release permission</article></details></div>
+<div><aside><small>Next recommendation · learner</small>
+<h2>Observe a first-time user navigating TRY.html without hints.</h2><p>No decision needed right now</p></aside>
+<h2>Checks and comparison</h2><p>Automated tests <strong>157</strong><br>Previous +0　Baseline +103</p><p>Passed <strong>156</strong><br>Previous +0　Baseline +103</p><p>Six-turn retest retained open decisions. See evals/RC7.1-answers.json.</p>
+<h2>Impact and limits</h2><p>Cost constraint retained. Roles, layout and styling remained open. All 51 files matched in each copy.</p><p>Synthetic Chinese sessions, one explicit compaction. Natural overflow, human trials and other OS checks remain open.</p>
+</div></div></section></div><footer><a href="PROGRESS.md">改善紀錄 / Changes</a><a href="IMPACT.html">影響圖 / Impact</a></footer></main>
+<script>
+let english = false, last = null;
+const main = document.querySelector('#content'), button = document.querySelector('#lang'),
+      health = document.querySelector('#health');
+function selectLanguage(){
+  document.documentElement.lang = english ? 'en' : 'zh-Hant';
+  button.textContent = english ? '繁體中文' : 'English';
+  main.querySelectorAll('section').forEach(s=>s.hidden = (s.lang==='en')!==english);
+  if(health.dataset.bad==='true') unavailable();
+  else if(document.body.dataset.live==='yes') healthy();
+}
+function states(){
+  return new Map([...main.querySelectorAll('section:not([hidden]) details')].map(d=>[d.dataset.stage,d.open]));
+}
+function restore(saved){
+  main.querySelectorAll('details').forEach(d=>{if(saved.has(d.dataset.stage))d.open=saved.get(d.dataset.stage)});
+}
+button.onclick=()=>{const saved=states();english=!english;selectLanguage();restore(saved)};
+function unavailable(){
+  main.hidden=true;
+  health.dataset.bad='true';
+  health.textContent=english?'Sync interrupted. Completion unknown. Check the local process and both files. Retrying…':'同步中斷，完成狀態未知。請核對本機程序與兩份檔案，正在重試…';
+}
+function healthy(){
+  main.hidden=false;
+  health.dataset.bad='false';
+  health.textContent=(english?'Local sync · checked ':'本機同步 · 已核對 ')+new Date().toLocaleTimeString();
+}
+async function poll(){
+  try{
+    const r=await fetch(location.pathname+'/data',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!r.ok)throw Error();
+    const value=await r.json();
+    if(last!==value.pages){
+      const saved=states();
+      main.innerHTML=value.pages;
+      restore(saved);
+      last=value.pages;
+    }
+    healthy();selectLanguage();
+  }catch{unavailable()}
+  finally{setTimeout(poll,2000)}
+}
+if(location.protocol==='http:' && document.body.dataset.live==='yes')poll();
+</script></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VibeGuard · Progress</title>
+<style>*{box-sizing:border-box}body{background:#f6f4eb;color:#143c34;font:16px/1.65 system-ui;margin:0}main{margin:auto;max-width:1050px;padding:30px 5% 60px}header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b7c8bf;margin-bottom:32px;padding-bottom:18px;letter-spacing:.09em}h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:10px 0}h2{font-size:20px;margin:22px 0 12px}h3{margin:4px 0}b{background:#f8e4ca;color:#6a3413}button{border-radius:10px;padding:6px 12px;background:#e4e6de;font-size:15px}b.done,button{background:#17483c;color:white}button{cursor:pointer;border:0}small{font-weight:700;letter-spacing:.06em}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:32px}.grid>div{min-width:0;overflow-wrap:anywhere}details{background:white;border-radius:12px;margin:8px 0;padding:14px}summary{cursor:pointer}i{float:right;font-size:13px;font-style:normal;color:#52645e}article{border-top:1px solid #d7ddd0;margin-top:12px;padding-top:10px;font-size:14px}aside{margin-top:20px;background:#153f38;color:white;padding:22px;border-radius:18px}aside small{color:#ffdc91}aside h2{margin:6px 0}aside p{margin-bottom:0}.current{border:2px solid #37896e;background:#e9f6ef}strong{color:#167863;margin-right:5px}a{color:#145541}@media(max-width:720px){.grid{display:flex;flex-direction:column-reverse;gap:0}i{float:none;display:block}}
+body{overflow-wrap:anywhere}b{padding:6px 12px;border-radius:9px}
+#health{font-size:14px;font-weight:600;padding:8px 0}#health[data-bad="true"]{color:#943207}
+footer{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}</style><body data-live="no"><main>
+<header><strong>VIBEGUARD / 2.0</strong><button id="lang">English</button></header>
+<div id="health" role="status"></div><div id="content"><section lang="zh-Hant" ><aside>新手試用 · 請獨立指出目前階段、哪些工作已完成、哪些還沒完成，以及接下來要做的一項檢查。說明你從哪裡看出來，不需提供個資。</aside>
+<small>全局進度快照 · Studio A</small>
+<h1>02 / 確認預約</h1>
+<h2>預約 / T02</h2>
+<nav><b class="done">本輪 · 已完成</b><b class="done">階段 · 已完成</b><b class="open">全案 · 未完成</b></nav>
+<p>預約成功後，確認畫面會顯示日期與時間。</p>
+<div class="grid"><div><h2>全局地圖 · 點開查看</h2><details data-stage="01" ><summary><strong>01</strong> 選時段 <i>已驗</i></summary><article><small>T01 · 預約 · 已驗</small><h3>可用時段</h3>範例 A 已核對<br>檢查時段</article></details><details data-stage="02" open class=current><summary><strong>02</strong> 確認預約 <i>已驗</i></summary><article><small>T02 · 預約 · 已驗</small><h3>日期與時間</h3>範例 A 已核對<br>核對日期</article></details><details data-stage="03" ><summary><strong>03</strong> 取消預約 <i>待做</i></summary><article><small>T03 · 預約 · 待做</small><h3>釋出時段</h3>待核對<br>取消一筆示範預約，檢查該時段能否重新預約。</article></details></div>
+<div><aside><small>建議下一步 · T03</small>
+<h2>取消一筆示範預約，檢查該時段能否重新預約。</h2><p>目前不需要你做決定</p></aside>
+<h2>驗證與比較</h2><p>範例 A 已核對</p>
+<h2>影響與限制</h2><p>影響預約確認頁。</p><p>尚未確認取消後能否重新預約。</p>
+</div></div></section><section lang="en" hidden><aside>Navigation study · Without help, identify the current stage, what is finished, what remains and one next check. Say where you looked. No personal data.</aside>
+<small>Project snapshot · Studio A</small>
+<h1>02 / Confirmation</h1>
+<h2>Booking / T02</h2>
+<nav><b class="done">Task · Done</b><b class="done">Stage · Done</b><b class="open">Project · Open</b></nav>
+<p>Booking confirmations show date and time.</p>
+<div class="grid"><div><h2>Roadmap · Expand to inspect</h2><details data-stage="01" ><summary><strong>01</strong> Select time <i>Verified</i></summary><article><small>T01 · Booking · Verified</small><h3>Available slots</h3>Sample A checked<br>Check slots</article></details><details data-stage="02" open class=current><summary><strong>02</strong> Confirmation <i>Verified</i></summary><article><small>T02 · Booking · Verified</small><h3>Date and time</h3>Sample A checked<br>Verify date</article></details><details data-stage="03" ><summary><strong>03</strong> Cancellation <i>Open</i></summary><article><small>T03 · Booking · Open</small><h3>Free a slot</h3>Unverified<br>Cancel a sample booking and check that the slot can be booked again.</article></details></div>
+<div><aside><small>Next recommendation · T03</small>
+<h2>Cancel a sample booking and check that the slot can be booked again.</h2><p>No decision needed right now</p></aside>
+<h2>Checks and comparison</h2><p>Sample A checked</p>
+<h2>Impact and limits</h2><p>Affects booking confirmation.</p><p>Rebooking after cancellation remains untested.</p>
+</div></div></section></div></main>
+<script>
+let english = false, last = null;
+const main = document.querySelector('#content'), button = document.querySelector('#lang'),
+      health = document.querySelector('#health');
+function selectLanguage(){
+  document.documentElement.lang = english ? 'en' : 'zh-Hant';
+  button.textContent = english ? '繁體中文' : 'English';
+  main.querySelectorAll('section').forEach(s=>s.hidden = (s.lang==='en')!==english);
+  if(health.dataset.bad==='true') unavailable();
+  else if(document.body.dataset.live==='yes') healthy();
+}
+function states(){
+  return new Map([...main.querySelectorAll('section:not([hidden]) details')].map(d=>[d.dataset.stage,d.open]));
+}
+function restore(saved){
+  main.querySelectorAll('details').forEach(d=>{if(saved.has(d.dataset.stage))d.open=saved.get(d.dataset.stage)});
+}
+button.onclick=()=>{const saved=states();english=!english;selectLanguage();restore(saved)};
+function unavailable(){
+  main.hidden=true;
+  health.dataset.bad='true';
+  health.textContent=english?'Sync interrupted. Completion unknown. Check the local process and both files. Retrying…':'同步中斷，完成狀態未知。請核對本機程序與兩份檔案，正在重試…';
+}
+function healthy(){
+  main.hidden=false;
+  health.dataset.bad='false';
+  health.textContent=(english?'Local sync · checked ':'本機同步 · 已核對 ')+new Date().toLocaleTimeString();
+}
+async function poll(){
+  try{
+    const r=await fetch(location.pathname+'/data',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!r.ok)throw Error();
+    const value=await r.json();
+    if(last!==value.pages){
+      const saved=states();
+      main.innerHTML=value.pages;
+      restore(saved);
+      last=value.pages;
+    }
+    healthy();selectLanguage();
+  }catch{unavailable()}
+  finally{setTimeout(poll,2000)}
+}
+if(location.protocol==='http:' && document.body.dataset.live==='yes')poll();
+</script></body></html>

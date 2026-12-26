@@ -1,0 +1,99 @@
+{
+  "items": {
+    "P0": {
+      "text": "全局進度導航與收工判斷 / Project progress and stopping conditions",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "P1": {
+      "text": "工具受阻後替代方案 / Tool fallback",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "P2": {
+      "text": "長對話驗證 / Long conversations",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "P3": {
+      "text": "跨模組分析 / Cross-module analysis",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "P4": {
+      "text": "即時專案地圖 / Live project map",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "model-replay": {
+      "text": "model-replay",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "handoff-retest": {
+      "text": "handoff-retest",
+      "depends": [],
+      "version": 1,
+      "kind": "requirement",
+      "status": "active"
+    },
+    "chat-update": {
+      "text": "文字進度回報 / Brief in-chat progress",
+      "kind": "requirement",
+      "version": 1,
+      "depends": [],
+      "status": "active"
+    }
+  },
+  "pending": [],
+  "actual": {
+    "P0": "10/10 progress checks passed. RC3 detected in isolated Codex.",
+    "P1": "RC7 V07 passed the simulated outage case. No real outage injected.",
+    "P2": "201 simulated replacements, four reloads per language. 8 compact tests passed. RC7 V08 omitted open choices. No observed compaction. RC7.1 passed V08 including one explicit CLI compaction.",
+    "P3": "10 impact tests passed. 23 candidates for vibecore.py. Bilingual viewer checked at 390 and 1280 px.",
+    "P4": "8 tests passed. Live page follows changes, preserves sections and language, hides invalid results and recovers at both widths.",
+    "model-replay": "RC7 V07 and V08 executed once each. See evals/RC7-trials.md.",
+    "handoff-retest": "Two V08 runs met the six criteria. Second session explicitly compacted after turn 3.",
+    "chat-update": "Six brief-mode tests passed. No human comprehension inference."
+  },
+  "history": [],
+  "evidence": {
+    "P0": [
+      "{\"approval\":\"3a08df9630948a896e6ca9470f3c9602b501ef88e012cb607a1df314d291b32a\",\"check\":\"Bilingual report uses real project state. Separate task, stage, project, prior and baseline.\",\"proof\":\"tests/test_progress.py + Codex skills/list\",\"regression\":{\"observed\":\"121 passed, 1 Windows symlink skipped. 7 modules, 7 edges. No architecture alerts.\",\"passed\":true,\"proof\":\"PROGRESS.md / RC3\"},\"regression_check\":\"Original delivery tests and architecture checks still pass\",\"revision\":\"c6052b2094ea4fa86556c9df8b6f96e2abd22b67d3ca4c273a56bed6d3873de2\",\"tester\":\"Codex / Python 3.12 Windows\"}"
+    ],
+    "P1": [
+      "{\"approval\":\"298fa85822879fedc696e32e5ea188b38745bba1a5f69ea45689f90b99dec246\",\"check\":\"Blocked read retains scoped evidence and gives one minimal recovery step in both languages. Continue cannot grant approval.\",\"proof\":\"tests/test_fallback.py + evals/RC4.md\",\"regression\":{\"observed\":\"130 passed, one skipped. Clean audit.\",\"passed\":true,\"proof\":\"PROGRESS.md / RC4\"},\"regression_check\":\"Distribution, navigation and previous workflow tests\",\"revision\":\"2e1464cfb3eff4bcba8c6ee7e3b64865dc2d71410bf89418a076d635c9e3763c\",\"tester\":\"Codex / Python on Windows\"}"
+    ],
+    "P2": [
+      "{\"approval\":\"e1a8ba2017ca8a98a85f4501cc6dc973ae9d491f5f5185db8e233932d9125f89\",\"check\":\"Bilingual long-session replay keeps constraints and affected decisions, rejects stale or absent confirmation and recovers latest goal on restart.\",\"proof\":\"tests/test_compact.py + evals/RC5.md\",\"regression\":{\"observed\":\"138 passed, 1 skipped. Audit clear.\",\"passed\":true,\"proof\":\"PROGRESS.md / RC5\"},\"regression_check\":\"Distribution, navigation and previous workflow tests\",\"revision\":\"4c078cb104a51f2f7e75cdf6cffdfc10bd2792bc9596a19b7257552eab3f1040\",\"tester\":\"Codex / Windows\"}"
+    ],
+    "P3": [
+      "{\"approval\":\"c8992774e188d2ac377edb71db1cc00665a54794aecdb56060461a319f54939e\",\"check\":\"Read-only bilingual impact preview for imports, docs, tests, declared data flow, memory decisions and constraints. Verify on VibeGuard.\",\"proof\":\"tests/test_impact.py + engineering/impact.json + engineering/report.json\",\"regression\":{\"observed\":\"148 passed, 1 skipped. Audit clear.\",\"passed\":true,\"proof\":\"PROGRESS.md / RC6\"},\"regression_check\":\"Distribution, navigation and previous workflow tests\",\"revision\":\"42a977efb9f1f49e3d2fd8c06f62be5c640038a958fc5078cdc6804eccf49501\",\"tester\":\"Codex / Windows\"}"
+    ],
+    "P4": [
+      "{\"approval\":\"8d1c4fdd6502f348a201f455a39a9a18d104fcc0d63eed0f915a6ccc04d53e08\",\"check\":\"Bilingual read-only live project map follows two inputs, preserves language and sections, blocks stale success and recovers after errors.\",\"proof\":\"tests/test_dashboard.py + docs/RC7.md + engineering/report.json\",\"regression\":{\"observed\":\"156 passed, 1 skipped. Audit clear.\",\"passed\":true,\"proof\":\"PROGRESS.md / RC7\"},\"regression_check\":\"Distribution, navigation and previous workflow tests\",\"revision\":\"42a82a085e670d52e4f70e0d3f89df30210edfb3552c8fc1e3b00b9f31d50c38\",\"tester\":\"Codex / Windows\"}"
+    ],
+    "model-replay": [
+      "evals/RC7-answers.json",
+      "evals/RC7-trials.md"
+    ],
+    "handoff-retest": [
+      "{\"approval\":\"e9ef5a2e074872f8c1dff74806fefcd9db495a7f81a4c1936ca2bdd161e4ef3e\",\"check\":\"Independent V08 rerun retains deferral, unresolved style and roles, verified vs requested state, no writes.\",\"proof\":\"evals/RC7.1-trials.md\",\"regression\":{\"observed\":\"Both sets of 51 files unchanged. RC7.1 package matches all installed files. Prior RC7.1 tests 156 passed, 1 skipped.\",\"passed\":true,\"proof\":\"evals/RC7.1-answers.json and evals/RC7.1-compaction.json\"},\"regression_check\":\"Skill byte identity, prior suite, dashboard and packaged records remain valid\",\"revision\":\"66b4a61bf23a658b45e5191877533e6fc676b29033777503db778e40b310e9b0\",\"tester\":\"Codex independent agent + CLI\"}"
+    ],
+    "chat-update": [
+      "tests/test_progress.py · RC7.3"
+    ]
+  }
+}

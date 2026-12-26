@@ -1,4 +1,23 @@
-# Vibe Coding for Beginners｜AI 改壞程式怎麼救？
+# VibeGuard 2.0 RC7.3 · Vibe Coding for Beginners
+
+**[完整交接 / Handoff](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) · [安裝 / Install](RELEASE.md) · [一起修改 / Contribute](CONTRIBUTING.md)**
+
+這個儲存庫的 `main` 是共同維護的版本。從自己的分支修改程式、文件或測試，透過 Pull Request 合併。以前的本機 ZIP 僅供比對，不會自動同步。
+
+The default branch is the shared source of truth. Edit on a branch and merge via a pull request. Previous local ZIPs are snapshots.
+
+| 我要做什麼 / Goal | 從這裡開始 / Start here |
+|---|---|
+| 使用教練 / Use the skill | [Skill](skills/vibecoding-for-beginner/SKILL.md) |
+| 修改工具 / Edit tools | [Python](skills/vibecoding-for-beginner/scripts) · [雙語指引 / Guides](skills/vibecoding-for-beginner/references) |
+| 接手專案 / Resume work | [短交接 / Checkpoint](HANDOFF.md) · [進度 / Status](STATUS.json) · [變更 / History](PROGRESS.md) |
+| 驗證 / Verify | [測試 / Tests](tests) · [模型案例 / Evaluations](evals) · [CI](https://github.com/will102777/vibecoding-for-beginner/actions) |
+
+安裝後，直接在對話說「用 $vibecoding-for-beginner 接手這個專案，告訴我目前做到哪一步」。日常進度直接顯示在對話裡。  
+After installation, ask “Use $vibecoding-for-beginner to pick up this project and tell me where we are.” Routine updates appear in chat.
+
+[改善紀錄 / Changes](PROGRESS.md) · [模型驗收 / Model trials](evals/RC7.1-trials.md) · [選用工具 / Optional tools](docs/RC7.md)  
+目前公開的是候選版原始碼，尚未建立正式發行版。This repository contains candidate source code. A stable release is pending.
 
 [繁體中文 ↓](#繁體中文) · [English ↓](#english) · [MIT](LICENSE)
 

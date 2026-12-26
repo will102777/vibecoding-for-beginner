@@ -1,3 +1,55 @@
+# 共同維護 VibeGuard / Working together
+
+## 從本機搬到 GitHub / Moving to GitHub
+
+原本 RC7.3 的程式、測試和進度在本機，線上只有舊版和交接檔。現在整個專案一起追蹤。以 `main` 為共同基準，每次交接附上分支和 commit，讓接手人能找到相同內容。下載 ZIP 是一次性複本。磁碟上存檔不會自動更新 GitHub。
+
+The full RC7.3 project now lives alongside the handoff. Treat `main` as the integrated version. Include the branch and commit when handing off unfinished work. Neither local saves nor ZIP downloads synchronize automatically.
+
+### 直接在線上改 / Edit online
+
+在 GitHub 開啟檔案，按鉛筆編輯。一次改多個檔案可在儲存庫按句點鍵開啟 github.dev。選新分支提交，建立 Pull Request，檢查差異與測試後合併。從瀏覽器修改也要確認沒有意外覆蓋其他人的工作。
+
+Use the pencil for a single file or press the period key at the repository to open github.dev. Commit related edits on a new branch, open a pull request, inspect the diff and checks, then merge.
+
+### 在電腦修改 / Edit locally
+
+第一次使用新電腦才需要前兩行。已有 Git 副本就先進入該目錄。若 git status 顯示未提交工作，先保留它再換分支。以下範例只提交一份交接文件，請改成實際修改的路徑及分支名。
+
+Run the first two lines only for a new clone. If status shows local changes, preserve them before switching branches. Replace the sample branch name and file with your own.
+
+```sh
+git clone https://github.com/will102777/vibecoding-for-beginner.git
+cd vibecoding-for-beginner
+git status
+git switch main
+git pull --ff-only
+git switch -c docs/update-handoff
+```
+
+修改後檢查差異與測試。 / Review and test after editing.
+
+```sh
+git diff
+python -B -m unittest discover -s tests -v
+git add HANDOFF.md
+git diff --cached
+git commit -m "Update project handoff"
+git push -u origin docs/update-handoff
+```
+
+合併後切回 main 並執行 git pull --ff-only。若更新失敗，先比較本機和遠端歷史，避免強制推送。修改已安裝的 Skill 前先保留本機自訂內容。儲存庫更新不會自動替換其他專案裡的副本。
+
+After merging, switch back to main and pull with --ff-only. Investigate diverged history before proceeding. Installed skill copies are separate. Preserve customizations before refreshing them.
+
+### 交接界線 / Handoff boundaries
+
+- 以 [HANDOFF.md](HANDOFF.md) 記錄接手位置，[PROGRESS.md](PROGRESS.md) 記錄證據和差異。根目錄的 STATUS 檔只包含可公開的專案進度。 / Keep handoffs, evidence and project status public-safe.
+- 繁中與英文同步調整。測試使用合成案例，切勿提交私人聊天、客戶資料、憑證、個人工作快照或 .env。 / Keep Chinese and English aligned. Use synthetic examples. Never commit private chats, customer data, credentials, personal snapshots or .env.
+- 修改後在 Pull Request 交代改了什麼、驗了什麼、哪些未驗。 / Describe changes, checks and remaining gaps in the pull request.
+
+---
+
 # 一起改進教練
 
 最有用的回報是一句讓教練做錯決定的話。請附上必要背景、你說了什麼、理想回應與實際問題。使用虛構例子，去除真實帳號、私人路徑、學生資料、金鑰和原始對話連結。

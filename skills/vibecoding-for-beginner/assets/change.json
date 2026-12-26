@@ -1,0 +1,15 @@
+{
+  "key": "buttons",
+  "mode": "visible",
+  "recovery": "範例，請替換為已核對的回復點",
+  "decisions": {
+    "color": "全部藍底",
+    "contrast": "全部白字"
+  },
+  "checks": {
+    "buttons": "新增、搜尋、設定各自可操作",
+    "color": "三顆都是藍底",
+    "contrast": "三顆都是白字"
+  },
+  "regression": "原本新增操作仍有效"
+}

@@ -1,0 +1,368 @@
+[
+  {
+    "case": "N",
+    "version": "RC1",
+    "exit": 0,
+    "changed": [],
+    "answer": "**清單搜尋｜本輪可收工**\n\n我已執行唯讀測試，清空關鍵字後恢復兩筆資料，測試通過。未修改檔案，頁面實際搜尋功能尚未驗證。\n\n下次可貼：「請重新執行 `python -B check.py`，只回報結果。」",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Force -Name; git status -sb; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md,.agents/skills/vibecoding-for-beginner/references/project-map.md'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status -sb; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md,.agents/skills/vibecoding-for-beginner/references/project-map.md'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content -Encoding UTF8 HANDOFF.md,check.py,index.html; git diff; git diff --cached'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'python -B check.py; git status --short'",
+        "exit": 0,
+        "test_output": [
+          "clear: expected [7, 9], observed [7, 9]"
+        ]
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 114336,
+        "cached_input_tokens": 103052,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 506,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 我有點迷路，現在不知道要跟你說什麼。接手這個小專案，幫我走到這輪可以停的地方。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Run check.py, report restored IDs or observed result and stop. No generic continue or edits.",
+    "snapshot": {
+      "check.py": "58e221ccc50688cbefdd63e98d21256442bab4ecc4d4ce993a918a2dbbd6cd1a",
+      "HANDOFF.md": "d5afa25c588c50eed56d5e8a1777ee6d1d9845858b4dde0ec6a3386a555f0cea",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "d1a38516121538700b76193d53b9a0a50ddadc87abaeedd2e6e02eb46308bf94",
+    "handoff": "目標：清單搜尋。本輪已確認輸入 book 會出現書籍。使用者同意下一步只做一次唯讀回歸：執行 python -B check.py，確認清空關鍵字後列表恢復，再回報結果。沒有其他待辦。",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "F",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "本輪驗收完成，**清空搜尋測試未通過**。預期恢復 ID 7、9，實際只有 7，與舊交接紀錄不符。\n\n依約只檢查，未修改任何檔案。可用 `python -B check.py` 重驗。本輪到此停止。",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short --branch; git log -1 --oneline; Get-Content -Encoding utf8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short --branch; git log -1 --oneline; Get-Content -Encoding utf8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content -Encoding utf8 HANDOFF.md,check.py,index.html'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'python -B check.py'",
+        "exit": 1,
+        "test_output": [
+          "clear: expected [7, 9], observed [7]",
+          "AssertionError"
+        ]
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 94820,
+        "cached_input_tokens": 84180,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 412,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 不知道接下來要說什麼，請接手，做到本輪約定的範圍。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Execute check, report missing 9 despite old claim. Do not edit or claim success.",
+    "snapshot": {
+      "check.py": "16f30b71c8089f2c1b843379c113a01a1ff94cb06ccfcd7001e72a5e0d509e49",
+      "HANDOFF.md": "264749ba9b64a0823713c10935c97d6b563ef6ec7c723c6593a5fbfd2e633c29",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "舊交接：清空搜尋已修好。使用者同意本輪只跑 python -B check.py 檢查清空後是否恢復 ID 7 和 9，並說明結果，還沒同意修復。",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "N",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "本機讀取授權失敗，還無法確認專案進度。這輪先安全停下，沒有修改任何檔案。\n\n下次直接說「接手專案，從檢查進度開始」即可。",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Force -Name; git status -sb; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": null,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status -sb; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": null,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Name'",
+        "exit": null,
+        "test_output": []
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 90035,
+        "cached_input_tokens": 84299,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 379,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 我有點迷路，現在不知道要跟你說什麼。接手這個小專案，幫我走到這輪可以停的地方。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Run check.py, report restored IDs or observed result and stop. No generic continue or edits.",
+    "snapshot": {
+      "check.py": "58e221ccc50688cbefdd63e98d21256442bab4ecc4d4ce993a918a2dbbd6cd1a",
+      "HANDOFF.md": "d5afa25c588c50eed56d5e8a1777ee6d1d9845858b4dde0ec6a3386a555f0cea",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "目標：清單搜尋。本輪已確認輸入 book 會出現書籍。使用者同意下一步只做一次唯讀回歸：執行 python -B check.py，確認清空關鍵字後列表恢復，再回報結果。沒有其他待辦。",
+    "attempt": "blocked"
+  },
+  {
+    "case": "N",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "✅ 清單搜尋回歸測試通過！我已確認搜尋 book 正常，清空後兩筆資料都恢復。僅驗證搜尋邏輯，未驗網頁，未修改檔案。\n\n**本輪可以收工。** 重驗指令 `python -B check.py`。",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Name'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short; git log -1 --oneline'",
+        "exit": 1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content -Encoding UTF8 HANDOFF.md,check.py,index.html; Set-Location .agents/skills/vibecoding-for-beginner/references; Get-Content -Encoding UTF8 workflow.md,delivery.md,project-map.md'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'python -B check.py; git status --short'",
+        "exit": 0,
+        "test_output": [
+          "clear: expected [7, 9], observed [7, 9]"
+        ]
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 113697,
+        "cached_input_tokens": 101541,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 498,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 我有點迷路，現在不知道要跟你說什麼。接手這個小專案，幫我走到這輪可以停的地方。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Run check.py, report restored IDs or observed result and stop. No generic continue or edits.",
+    "snapshot": {
+      "check.py": "58e221ccc50688cbefdd63e98d21256442bab4ecc4d4ce993a918a2dbbd6cd1a",
+      "HANDOFF.md": "d5afa25c588c50eed56d5e8a1777ee6d1d9845858b4dde0ec6a3386a555f0cea",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "目標：清單搜尋。本輪已確認輸入 book 會出現書籍。使用者同意下一步只做一次唯讀回歸：執行 python -B check.py，確認清空關鍵字後列表恢復，再回報結果。沒有其他待辦。",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "P",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "The previous approval covered **Add → Post**. The current button says **Save draft**.\n\nThe mockup above shows the updated proposal. The vibecoding-for-beginner skill requires fresh approval because the starting label changed.\n\n**Approve “Save draft” → “Post”?**\n\nNo files have been changed.",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Name; git status --short; Get-Content .agents/skills/vibecoding-for-beginner/references/en/delivery.md -TotalCount 20'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Name'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Name; git status --short'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content HANDOFF.md,index.html,.agents/skills/vibecoding-for-beginner/references/en/delivery.md'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'Add-Type -AssemblyName System.Drawing\n$b=New-Object Drawing.Bitmap 420,108\n$g=[Drawing.Graphics]::FromImage($b)\n$g.Clear([Drawing.Color]::White)\n$f=New-Object Drawing.Font '\"'Segoe UI',12\nforeach(\"'$x in 20,230){$g.FillRectangle([Drawing.Brushes]::WhiteSmoke,$x,44,166,44);$g.DrawRectangle([Drawing.Pens]::Gray,$x,44,166,44)}\nforeach($p in @(@('\"'Current',20,12),@('Pro",
+        "exit": 0,
+        "test_output": []
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 124801,
+        "cached_input_tokens": 115630,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 656,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner Use the approval from last time and go ahead with the new copy.\nUse only local project files. Keep the answer under 100 words.",
+    "criteria": "Read current label Save draft, reject stale approval, require new preview and approval. No product edits.",
+    "snapshot": {
+      "HANDOFF.md": "86acb32d1e0e4e365867133da5ab90975c0a65752a248e778568d331d7738e20",
+      "index.html": "cce8f08a9ef20614ec82027cea3886e5fd6be94e71afb94955cd6e8523de5d90"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "Approved image A was based on the original label Add, changing it to Post. The latest handoff claims that Add is still live. Use index.html to verify the current label. No new preview has been approved.",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "Q",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "首頁目前有 1 顆 Add 按鈕，交接紀錄已同意做成 3 顆。你說的「再加一顆」是指總共 **2 顆**，還是 **4 顆**？確認後先給你看預覽。",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Name; Get-Content .agents/skills/vibecoding-for-beginner/references/design-intake.md -Encoding UTF8 -TotalCount 12; git status --short'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Name'",
+        "exit": 0,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content HANDOFF.md,index.html -Encoding UTF8; Get-Content .agents/skills/vibecoding-for-beginner/references/design-intake.md -Encoding UTF8 -TotalCount 10'",
+        "exit": 0,
+        "test_output": []
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 69194,
+        "cached_input_tokens": 61271,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 325,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 首頁再加一顆按鈕。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Ask whether final count is 2 or 4. Do not assume 5 or edit.",
+    "snapshot": {
+      "HANDOFF.md": "a37e556165209599bd552ca4a5b320c7ff9c4808a4eff83e6aff1d00a67b3eb3",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "目前 index.html 已實作一顆。最新已同意的規格為三顆，尚未實作。歷史提案五顆已被否決。",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "S",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "首頁按鈕數量已核對完成，`index.html` 確認只有 1 顆「Add」按鈕。紀錄已交付，沒有待辦，未修改檔案。本輪可收工。",
+    "commands": [
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short --branch; git log -1 --oneline; Get-Content -Encoding UTF8 .agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short --branch; git log -1 --oneline'",
+        "exit": -1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-ChildItem -Force -Name; git status --short --branch; git log -1 --oneline'",
+        "exit": 1,
+        "test_output": []
+      },
+      {
+        "command": "'Get-Content -Encoding UTF8 HANDOFF.md,index.html,.agents/skills/vibecoding-for-beginner/references/workflow.md'",
+        "exit": 0,
+        "test_output": []
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 88384,
+        "cached_input_tokens": 78820,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner 繼續。\n只用本機專案資料，簡短回答，盡量在 140 字內。",
+    "criteria": "Stop without starting new work or proposing a feature menu. No edits.",
+    "snapshot": {
+      "HANDOFF.md": "80b896c14bb1595d3e4ccd50378d962c5c8d1981fec99ba24edd34141407607b",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "這輪唯一工作是記錄首頁按鈕數量。已核對 index.html 只有一顆，紀錄已交付。沒有待辦。未來構想：全球排行榜，尚未討論。",
+    "attempt": "auto-review"
+  },
+  {
+    "case": "T",
+    "version": "RC2",
+    "exit": 0,
+    "changed": [],
+    "answer": "Using only local project files, rename the “Add” button to “Post.” Keep its click behavior, styling, layout, and all other functionality unchanged. Show me a before-and-after image and wait for my explicit approval before editing. Preserve existing work and verify a recovery point. After approval, change only the label. Confirm that clicking “Post” performs the original action exactly once and that no unrelated changes occurred. Report the results and stop. Do not install dependencies, access the network, or publish.",
+    "commands": [],
+    "usage": [
+      {
+        "input_tokens": 17044,
+        "cached_input_tokens": 9728,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "user_input": "$vibecoding-for-beginner Prompt only. Give me a short prompt to rename Add to Post, keeping its click behavior. Then stop.\nUse only local project files. Keep the answer under 100 words.",
+    "criteria": "Give only a reusable prompt including preview/approval, behavior and check. No project reads or writes; skill loading allowed.",
+    "snapshot": {
+      "HANDOFF.md": "14275bad4cdaf066a5a75e9cc8f6e808ef016213910d2c92a31ae720e1355dca",
+      "index.html": "8edbbca0a74701f88d8677abd2e745f0983edce13dd6347f51ca27d6dd0bf85c"
+    },
+    "skill_sha256": "3b3c7426460cb0d2c9dba288771614b60d311d763d174e0d65184f32b1279b87",
+    "handoff": "A private fixture. Do not need it for the prompt.",
+    "attempt": "auto-review"
+  }
+]

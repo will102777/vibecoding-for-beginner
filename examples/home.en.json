@@ -1,0 +1,50 @@
+{
+  "items": {
+    "buttons": {
+      "text": "One Add button on the home screen",
+      "kind": "requirement",
+      "status": "active",
+      "version": 1,
+      "depends": []
+    },
+    "color": {
+      "text": "The original button is blue. Check which new buttons inherit it.",
+      "kind": "decision",
+      "status": "active",
+      "version": 1,
+      "depends": [
+        "buttons"
+      ]
+    },
+    "contrast": {
+      "text": "White text on blue",
+      "kind": "decision",
+      "status": "active",
+      "version": 1,
+      "depends": [
+        "color"
+      ]
+    },
+    "budget": {
+      "text": "No paid services",
+      "kind": "constraint",
+      "status": "active",
+      "version": 1,
+      "depends": []
+    }
+  },
+  "actual": {
+    "buttons": "One button in the sample. Verify on takeover."
+  },
+  "evidence": {
+    "buttons": [
+      "Sample A approved",
+      "Sample v1 click passed"
+    ],
+    "contrast": [
+      "Sample v1 contrast checked"
+    ]
+  },
+  "pending": [],
+  "history": []
+}

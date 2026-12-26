@@ -1,0 +1,85 @@
+{
+  "dashboard": {
+    "allowed": ["progress"],
+    "goal": {"zh-Hant":"同步雙語進度與任務驗收狀態","en":"Refresh bilingual progress and task status"},
+    "fallback": {"zh-Hant":"用進度工具核對最新紀錄，不沿用舊頁結論","en":"Check current inputs with the progress helper. Discard stale conclusions."}
+  },
+  "impact": {
+    "allowed": ["vibecore"],
+    "goal": {"zh-Hant":"追蹤跨檔案引用與已聲明資料流","en":"Trace references and declared flows"},
+    "fallback": {"zh-Hant":"人工核對引用、決策、禁改與回歸案例","en":"Check references, decisions, protected files and regressions manually"}
+  },
+  "progress": {
+    "allowed": ["workflow"],
+    "goal": {"zh-Hant":"把任務與全局階段對齊，區分三種完成狀態","en":"Locate work within the roadmap and distinguish three levels of completion"},
+    "fallback": {"zh-Hant":"核對交接、證據與未結清單，未核對項目標記待查","en":"Check handoff, evidence and open tasks manually. Mark unknowns."}
+  },
+  "workflow": {
+    "allowed": ["vibecore"],
+    "goal": {"zh-Hant":"連接變更核可、驗證與交接","en":"Connect change approval, checks and handoff"},
+    "fallback": {"zh-Hant":"人工比對底稿與測試紀錄，保留所有未驗事項","en":"Compare baseline and test records manually. Keep outstanding checks open."}
+  },
+  "vibecore": {
+    "allowed": [],
+    "goal": {
+      "zh-Hant": "檢查提案版本與連帶影響",
+      "en": "Check proposal versions and linked changes"
+    },
+    "fallback": {
+      "zh-Hant": "只列文字提案，不套用記憶",
+      "en": "Show a written proposal only. Leave memory unchanged."
+    }
+  },
+  "check_practice": {
+    "allowed": [
+      "git_context",
+      "lesson_text"
+    ],
+    "goal": {
+      "zh-Hant": "核對 Git 練習",
+      "en": "Check the Git exercise"
+    },
+    "fallback": {
+      "zh-Hant": "改由人工核對提交，練習仍可跳過",
+      "en": "Check commits manually or skip the exercise."
+    }
+  },
+  "init_project": {
+    "allowed": [
+      "git_context",
+      "lesson_text"
+    ],
+    "goal": {
+      "zh-Hant": "準備專案文件",
+      "en": "Prepare project documents"
+    },
+    "fallback": {
+      "zh-Hant": "只顯示文件草稿，不自動建立",
+      "en": "Show drafts only. Do not create files automatically."
+    }
+  },
+  "git_context": {
+    "allowed": [
+      "lesson_text"
+    ],
+    "goal": {
+      "zh-Hant": "取得工作區與版本資訊",
+      "en": "Read workspace and revision details"
+    },
+    "fallback": {
+      "zh-Hant": "手動核對版本，無法確認回復點則暫停相關寫入",
+      "en": "Check the revision manually. Pause related writes if you cannot verify a recovery point."
+    }
+  },
+  "lesson_text": {
+    "allowed": [],
+    "goal": {
+      "zh-Hant": "提供雙語教學文字",
+      "en": "Provide bilingual lesson text"
+    },
+    "fallback": {
+      "zh-Hant": "直接使用雙語參考文件",
+      "en": "Use the bilingual reference guides directly."
+    }
+  }
+}

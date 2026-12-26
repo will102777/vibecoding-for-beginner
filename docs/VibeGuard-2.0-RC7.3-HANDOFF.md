@@ -1,13 +1,19 @@
 # VibeGuard 2.0 RC7.3｜專案交接 / Project handoff
 
-**接手位置：第 09 階段，新手文字回饋。** 短版工具已驗，仍要觀察初次使用者能否自然掌握進度。第 10 階段的跨平台驗收與公開發布尚未完成。本版是本機候選版。
+**接手位置：第 09 階段真人理解度待驗，第 10 階段已將候選版原始碼搬到 GitHub。** 正式發行另行確認。完整程式就在這份文件的上一層。
+
+[專案首頁 / Repository](../README.md) · [如何協作與同步 / Editing and sync](../CONTRIBUTING.md) · [最新交接 / Current checkpoint](../HANDOFF.md) · [測試 / Tests](../tests)
+
+**從本機到線上**　過去傳交接檔還要另外找原始碼。現在傳儲存庫連結就能讀取同一版本的程式、雙語指引、測試與進度。接手先核對分支與提交，修改開新分支，合併後大家再同步。人人可讀取公開版本，寫入仍受 GitHub 權限控制。
+
+**From local to online**　Source, bilingual guides, tests and progress now share a Git history. Use the repository link for handoff, verify the branch and commit, and merge reviewed changes into main. Public visibility does not grant write access.
 
 ## 01　接手先看
 
 VibeGuard 是給程式新手使用的雙語 Codex Skill。它結合專案現況、歷史決策、使用者意圖與驗證證據，讓使用者知道現在做什麼、哪些不能動、下一步怎麼驗。由模型理解語意，程式核對依賴、版本與狀態。獨立 Agent 是選項，教學目前暫停。
 
-- 專案目錄是本機工作區的 `outputs/VibeGuard-2/`。若換電腦，請使用下列原始碼包解壓後的根目錄。本文件不含程式碼。
-- [公開專案](https://github.com/will102777/vibecoding-for-beginner) 的固定比較起點為 `001c4ba`。不要假定公開分支已包含 RC7.3。
+- 以儲存庫根目錄為工作區。舊本機資料夾與 ZIP 為備份。第一次接手可直接在線上編輯，或按 [協作步驟](../CONTRIBUTING.md) 取得 Git 副本。
+- 固定比較起點為 [001c4ba](https://github.com/will102777/vibecoding-for-beginner/commit/001c4ba)。目前的共同基準是 main。
 - 先核對 `HANDOFF.md`、`STATUS.json`、`STATUS-memory.json` 與現有檔案。歷史比較看 `PROGRESS.md`。舊 HTML 是快照。
 - 平常用繁中一到三句交代目前位置、本輪結果與證據、下一步。重要限制要明說。免點連結、免答題，互動頁面僅按需使用。新增功能和使用說明同步提供繁中與英文。
 
@@ -32,7 +38,7 @@ Windows 解壓版共 163 項測試，162 通過、0 失敗、1 項符號連結�
 
 **可貼到新對話**
 
-> 接手 VibeGuard 2.0 RC7.3。請先核對本機進度與記憶，從第 09 階段接續。預設只用一到三句文字回報，免開網頁。保留中英雙語、歷史比較和核准邊界。先做能獨立驗證的工作，不要自行發布。
+> 接手 VibeGuard 2.0 RC7.3。請讀取 https://github.com/will102777/vibecoding-for-beginner 的 HANDOFF.md、進度與記憶，從第 09 階段接續。預設只用一到三句文字回報，免開網頁。保留中英雙語、歷史比較和核准邊界。先做能獨立驗證的工作，不要自行發布。
 
 ## 04　English handoff
 
@@ -42,7 +48,7 @@ VibeGuard is a bilingual Codex skill for beginners. It combines project evidence
 
 P0–P4 cover navigation, partial-read recovery, scoped memory, impact analysis and optional live reporting. RC7.1 passed two V08 trials including one explicit context compaction. Natural overflow and repeated compaction remain untested. RC7.3 passed 162 of 163 Windows tests with one symlink skip. Earlier model trials do not validate RC7.3 behavior.
 
-For stage 10, verify Linux and macOS, check the release diff and obtain explicit publication approval. Keep both languages in sync. Record improvements against the previous version and baseline. This local candidate is separate from the public repository. The source archive is required to work on a new machine.
+For stage 10, verify Linux and macOS, check the release diff and obtain explicit publication approval. Keep both languages in sync. Record improvements against the previous version and baseline. Clone this repository or open it in github.dev. Only the historical archives below are machine-specific.
 
 ## 05　重現檢查 / Reproduce from the source root
 
@@ -57,7 +63,7 @@ python -B -m unittest discover -s tests -v
 
 驗收紀錄 / Evidence: `evals/RC7-trials.md`, `evals/RC7.1-trials.md`, `docs/RC7.md`, `PROGRESS.md`.
 
-### 本機交付包 / Local artifacts · SHA-256
+### 遷移前歷史備份 / Pre-migration archive hashes · SHA-256
 
 ```
 01387cf5b853bb5738ecc447fcd40f29c40ab62545cf11a76aa414ef19294b5c  VibeGuard-2.zip

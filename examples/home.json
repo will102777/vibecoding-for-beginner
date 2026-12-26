@@ -1,0 +1,50 @@
+{
+  "items": {
+    "buttons": {
+      "text": "首頁一顆新增按鈕",
+      "kind": "requirement",
+      "status": "active",
+      "version": 1,
+      "depends": []
+    },
+    "color": {
+      "text": "原按鈕是藍色，新版適用範圍待核對",
+      "kind": "decision",
+      "status": "active",
+      "version": 1,
+      "depends": [
+        "buttons"
+      ]
+    },
+    "contrast": {
+      "text": "藍底搭配白字",
+      "kind": "decision",
+      "status": "active",
+      "version": 1,
+      "depends": [
+        "color"
+      ]
+    },
+    "budget": {
+      "text": "不使用付費服務",
+      "kind": "constraint",
+      "status": "active",
+      "version": 1,
+      "depends": []
+    }
+  },
+  "actual": {
+    "buttons": "示例底稿仍為一顆，接手時重查"
+  },
+  "evidence": {
+    "buttons": [
+      "示例圖 A 已核可",
+      "示例 v1 點擊通過"
+    ],
+    "contrast": [
+      "示例 v1 對比已核對"
+    ]
+  },
+  "pending": [],
+  "history": []
+}

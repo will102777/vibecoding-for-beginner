@@ -1,0 +1,64 @@
+{
+  "status": "clear",
+  "scope": "僅檢查同層 Python 工具的匯入關係",
+  "modules": {
+    "check_practice": "2232e07f072933f07e90340614d88f7b2833522cbab13b7fb62cb2e0fa66905f",
+    "dashboard": "3ad576ff5b388d5d72c963d8caa9d6c63c3c34cb9e6161f2bda871853f7951c4",
+    "git_context": "c21009a07ad0cb1c7b79a0d72beaba68dba8b6da3556d839aa2965cdef220d0c",
+    "impact": "d9bd97b03be49e0cdc59c288e0bd8089305b71292d4e9b1a668ba3e875c18cdc",
+    "init_project": "bb1607ef494a61e311020417c96841df250fb3c068075767c3d7d5db24ad0e02",
+    "lesson_text": "d619015ec761e40ff46c9755c668526301ccdbbd70780dbea74ca92c56d23d68",
+    "progress": "0e4283c64442e782689221c142bc73622e4688a3eb72b223176d4fdcd9f58c0f",
+    "vibecore": "e00c6edcab371d76dcd7257a2f7a06ed85d7835ac3c86c7cd6c609e0e602f42c",
+    "workflow": "a485a1ca5a3cc87150cb6f42ff920c93857950d206f160552c163945a39ebdab"
+  },
+  "policy_sha256": "c339cb79a38bbbe05a786aba9855b7798b0320c5c4aba94f882c7c6851f13ff4",
+  "edges": [
+    {
+      "source": "check_practice",
+      "target": "git_context",
+      "line": 10
+    },
+    {
+      "source": "check_practice",
+      "target": "lesson_text",
+      "line": 11
+    },
+    {
+      "source": "dashboard",
+      "target": "progress",
+      "line": 9
+    },
+    {
+      "source": "git_context",
+      "target": "lesson_text",
+      "line": 6
+    },
+    {
+      "source": "impact",
+      "target": "vibecore",
+      "line": 9
+    },
+    {
+      "source": "init_project",
+      "target": "git_context",
+      "line": 12
+    },
+    {
+      "source": "init_project",
+      "target": "lesson_text",
+      "line": 13
+    },
+    {
+      "source": "progress",
+      "target": "workflow",
+      "line": 6
+    },
+    {
+      "source": "workflow",
+      "target": "vibecore",
+      "line": 9
+    }
+  ],
+  "issues": []
+}

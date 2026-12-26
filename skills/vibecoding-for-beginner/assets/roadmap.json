@@ -1,0 +1,78 @@
+{
+  "project": {
+    "zh-Hant": "首頁範例",
+    "en": "Home example"
+  },
+  "version": "v1",
+  "current": "buttons",
+  "priority": [
+    "buttons",
+    "color"
+  ],
+  "result": {
+    "zh-Hant": "需求已記錄，畫面未驗",
+    "en": "Request recorded. UI untested."
+  },
+  "impact": {
+    "zh-Hant": "首頁操作",
+    "en": "Home actions"
+  },
+  "limits": {
+    "zh-Hant": "手機版未驗",
+    "en": "Mobile untested"
+  },
+  "metrics": [],
+  "stages": [
+    {
+      "id": "01",
+      "title": {
+        "zh-Hant": "驗收",
+        "en": "Verification"
+      },
+      "tasks": [
+        {
+          "id": "buttons",
+          "module": "UI",
+          "title": {
+            "zh-Hant": "按鈕",
+            "en": "buttons"
+          },
+          "status": "active",
+          "revision": "v1",
+          "action": {
+            "zh-Hant": "核對畫面與需求",
+            "en": "Check the screen against the requirement"
+          }
+        },
+        {
+          "id": "color",
+          "module": "UI",
+          "title": {
+            "zh-Hant": "配色",
+            "en": "color"
+          },
+          "status": "active",
+          "revision": "v1",
+          "action": {
+            "zh-Hant": "核對畫面與需求",
+            "en": "Check the screen against the requirement"
+          }
+        },
+        {
+          "id": "contrast",
+          "module": "UI",
+          "title": {
+            "zh-Hant": "對比",
+            "en": "contrast"
+          },
+          "status": "active",
+          "revision": "v1",
+          "action": {
+            "zh-Hant": "核對畫面與需求",
+            "en": "Check the screen against the requirement"
+          }
+        }
+      ]
+    }
+  ]
+}
