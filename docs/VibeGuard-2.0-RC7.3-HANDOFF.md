@@ -33,7 +33,7 @@ Windows 解壓版共 163 項測試，162 通過、0 失敗、1 項符號連結�
 
 1. 在正常合作中觀察使用者是否能指出目前階段與未完事項。只說「繼續」不能證明理解，也不能代替封存、改畫面或發布核准。
 2. 已同意且可逆的工作主動接續。若本輪已完成，說明結果並停下。針對真正需要選擇的問題，一次只問一項。
-3. 發布前檢查 `RELEASE.md`、`.github/workflows/check.yml` 和版本差異。補 Linux、macOS 測試與真人驗收。對外發布前另取得明確授權。
+3. 發布前檢查 `RELEASE.md`、`.github/workflows/check.yml` 和版本差異。308a134 的三平台檢查已通過，仍需核對最新提交與真人驗收。對外發布前另取得明確授權。
 4. 每項改善在 `PROGRESS.md` 記錄改前改後、測試與未驗範圍。保留原始人工修改與復原點。
 
 **可貼到新對話**
@@ -48,7 +48,7 @@ VibeGuard is a bilingual Codex skill for beginners. It combines project evidence
 
 P0–P4 cover navigation, partial-read recovery, scoped memory, impact analysis and optional live reporting. RC7.1 passed two V08 trials including one explicit context compaction. Natural overflow and repeated compaction remain untested. RC7.3 passed 162 of 163 Windows tests with one symlink skip. Earlier model trials do not validate RC7.3 behavior.
 
-For stage 10, verify Linux and macOS, check the release diff and obtain explicit publication approval. Keep both languages in sync. Record improvements against the previous version and baseline. Clone this repository or open it in github.dev. Only the historical archives below are machine-specific.
+For stage 10, recheck the latest CI after the successful three-platform run at 308a134, check the release diff and obtain explicit publication approval. Keep both languages in sync. Record improvements against the previous version and baseline. Clone this repository or open it in github.dev. Only the historical archives below are machine-specific.
 
 ## 05　重現檢查 / Reproduce from the source root
 

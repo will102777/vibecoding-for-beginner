@@ -2,6 +2,8 @@
 共同版本是 GitHub main。先讀 [完整交接](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) 與 [協作方式](CONTRIBUTING.md)。先交付雙語 Skill，暫停教學。使用者要恢復上課時再從第 3 課練習開始。Agent 只是構想。不用載入整段對話。  
 GitHub main is the shared baseline. See the handoff and contribution guide above. Lessons are paused at the lesson 3 exercise. An autonomous agent is optional. No chat replay needed.
 
+[跨裝置接手 / New machine](README.md) · [308a134 三平台驗證 / Windows, Ubuntu and macOS passed](https://github.com/will102777/vibecoding-for-beginner/actions/runs/51918329196) · 正式發行仍待決定。Stable release pending.
+
 - 09 新手體驗。例行用 progress.py --brief。直接以簡短文字交代進度，不要求點連結或答題。V08 複測通過。Stage 09. Use progress.py --brief. Use brief chat updates without required links or quizzes. V08 retest passed.
 - 入口 / Entry　[安裝與驗收 / Installation](RELEASE.md) · [Skill](skills/vibecoding-for-beginner/SKILL.md)
 - 基準 / Base　001c4ba → VG-02d → RC1 → RC2 → RC3 → RC4 → RC5 → RC6 → RC7 → RC7.1 → RC7.2 → RC7.3 線上候選 / source on GitHub. [比較 / Comparison](PROGRESS.md)

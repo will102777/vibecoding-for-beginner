@@ -1,5 +1,29 @@
 # VibeGuard 2.0 RC7.3 · Vibe Coding for Beginners
 
+## 換電腦或交給 Codex，從這裡接手 / Start here on a new machine
+
+**這個連結代表整個開發專案。** 目標是讓零基礎的人用自然語言持續推進專案，知道 AI 做了什麼、哪些結果有證據、何時需要自己決定。優先交付可開源的雙語 Skill，教學暫停，自主 Agent 是遠期選項。保留 Python 核心可獨立運作，外掛按實測效益選用。
+
+**給接手的 Codex**　使用者提供本儲存庫連結交接時，先讀取完整專案。首次使用可在空白工作區執行下列命令。已有副本時先檢查未提交修改和遠端版本，不覆蓋現有工作。只需開發本專案時，不用先安裝 Skill。
+
+```sh
+git clone https://github.com/will102777/vibecoding-for-beginner.git
+cd vibecoding-for-beginner
+git status -sb
+git log -1 --oneline
+python -B skills/vibecoding-for-beginner/scripts/progress.py STATUS.json --snapshot STATUS-memory.json --brief --lang zh-Hant
+```
+
+1. 先讀 [協作偏好](AGENTS.md)、[短交接](HANDOFF.md)、[完整交接](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) 和 [Skill 主指引](skills/vibecoding-for-beginner/SKILL.md)。無法執行工具時直接核對 [進度表](STATUS.json) 與 [記憶快照](STATUS-memory.json)。能讀首頁不表示已讀全部檔案。
+2. **回覆使用者用繁中，通常一至三句。** 說明所在階段、結果與驗證、下一步。直接在對話說清楚，不要求開網頁、答題或反覆說「繼續」。在已同意範圍內主動完成可逆工作。遇到需要取捨的決定再詢問。產品介面、文件與案例要有繁中及英文，共用相同資料與流程。
+3. **決策和現況分開。** 例如一顆按鈕改成三顆，三顆是目標，一顆可能仍是現況。用途、配色與相依模組要重查，舊測試不能證明新版通過。記憶達門檻時先列出可整理項目，經確認才封存。暫緩後說「繼續」不等於核准。每次改善都更新 [前後比較](PROGRESS.md)。
+4. **接續點**　P0–P4 已完成既定本機驗收。第 09 階段仍待自然觀察新手理解度。第 10 階段已將完整原始碼上線，[提交 308a134 的三平台檢查](https://github.com/will102777/vibecoding-for-beginner/actions/runs/51918329196) 全部通過。接手要查當前提交的檢查結果。正式發行仍需另行決定。交接本身不授權發布。
+5. 這份儲存庫包含可移植的專案偏好、決策、測試與程式碼。私人聊天、帳號憑證、其他專案的記憶和本機工具權限不隨連結搬移。沒有額外的私人交接檔依賴。
+
+**English** · Clone the full repository for development. Review the collaboration rules, handoff, skill instructions and both status files linked above. The goal is a bilingual beginner skill with a modular core. Lessons are paused and autonomous agents are optional. Prefer short Traditional Chinese updates to the owner, with evidence and the next step in chat. Keep both product languages aligned. Continue agreed reversible work without repeated prompts. Separate requirements, observations and verification. Preserve deferred decisions and obtain consent before archiving. Record each improvement. Stage 09 still needs first-time user observations. The linked stage 10 checks passed on Windows, Linux and macOS for that commit. Check the latest revision before release. Personal accounts, private chats, credentials and local permissions are outside this handoff.
+
+---
+
 **[完整交接 / Handoff](docs/VibeGuard-2.0-RC7.3-HANDOFF.md) · [安裝 / Install](RELEASE.md) · [一起修改 / Contribute](CONTRIBUTING.md)**
 
 這個儲存庫的 `main` 是共同維護的版本。從自己的分支修改程式、文件或測試，透過 Pull Request 合併。以前的本機 ZIP 僅供比對，不會自動同步。

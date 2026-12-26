@@ -15,8 +15,8 @@
     "en": "Brief mode added. Default JSON unchanged."
   },
   "limits": {
-    "zh-Hant": "未驗證初次使用者理解度、其他平台或模型使用短版的穩定性。",
-    "en": "First-time comprehension, other platforms and model adoption remain unverified."
+    "zh-Hant": "待驗初次使用者理解度和短版模型表現。正式發行待確認。",
+    "en": "First-time comprehension, model use of brief mode and a stable release remain open."
   },
   "metrics": [
     {
@@ -447,8 +447,8 @@
           "status": "active",
           "revision": "RC7.3",
           "proof": {
-            "zh-Hant": "RC7.3 原始碼納入 GitHub。各平台以該次提交的 Actions 結果為準。",
-            "en": "RC7.3 source on GitHub. See Actions for results by commit."
+            "zh-Hant": "308a134 已通過 Windows、Ubuntu、macOS 檢查。核對後續提交的 Actions。",
+            "en": "Windows, Ubuntu and macOS passed at 308a134. Check newer runs separately."
           },
           "action": {
             "zh-Hant": "核對各平台測試、真人回饋與正式發行範圍。",
